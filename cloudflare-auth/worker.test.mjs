@@ -83,3 +83,78 @@ test("expired flow cannot exchange code",async t=>{
  const future=Date.now()+601000;t.mock.method(Date,"now",()=>future);
  assert.equal((await callback(f)).status,400);assert.equal(calls.length,0);
 });
+
+const on={...env,COACH_WRITES_ENABLED:"true"};
+const hash=async x=>{const c=v=>Array.isArray(v)?"["+v.map(c).join(",")+"]":v&&typeof v==="object"?"{"+Object.keys(v).sort().map(k=>JSON.stringify(k)+":"+c(v[k])).join(",")+"}":JSON.stringify(v);return Buffer.from(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(c(x)))).toString("hex")};
+async function coachFixture(t,flags={}){
+ const today=new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+ const offset=n=>new Date(Date.parse(today+"T00:00:00Z")+n*86400000).toISOString().slice(0,10);
+ const day=offset(2),stamp=new Date(Date.now()-60000).toISOString();
+ const consent="There is no Runna run on this date. Send the workout to Garmin only after I approve it.";
+ const stored={schemaVersion:1,requestId:"issue-99",source:"private_github_issue",sourceIssue:99,actorId:372983936,createdAtUtc:stamp,kind:"workout_request",targetDate:day,message:"PACELAB AUTO ADD\nI confirm no Runna run on the target date; publish only after my exact approval.\nPlease suggest a run.",state:"pending",executionAuthority:"none"};
+ stored.digest=await hash(stored);
+ const review={schemaVersion:1,requestId:"issue-99",requestDigest:stored.digest,version:1,createdAtUtc:stamp,context:{asOf:today,sourceSyncAtUtc:stamp,calendarFetchedAtUtc:stamp},response:"Offline fixture.",proposal:{targetDate:day,original:"No scheduled Runna run on this date; athlete confirms addition.",proposed:"Easy | 1 mi | HR 130-145 bpm",rationale:"Fixture",tradeoff:"Fixture"},executionAuthority:"none"};
+ const row={requestId:"issue-99",issue:99,kind:"workout_request",targetDate:day,state:"proposal_pending",latestVersion:1,latestDigest:await hash(review),executionAuthority:"none"};
+ const issue={number:99,user:{id:372983936},title:"[PaceLab] Fixture",state:"open",created_at:stamp,body:"### Request type\n\nworkout_request\n\n### Target date\n\n"+day+"\n\n### Message\n\nPlease suggest a run.\n\n### Workout delivery\n\n- [x] "+consent};
+ const cal={schemaVersion:1,source:"garmin-ics",fetchedAtUtc:stamp,events:[{date:today},{date:offset(5)},...(flags.conflict?[{date:day}]:[])]};
+ const files={"mailbox/index.json":{schemaVersion:1,executionAuthority:"none",requests:[row]},"mailbox/requests/issue-99.json":stored,"mailbox/reviews/issue-99/v0001.json":review,"mailbox/general-coaching.json":{schemaVersion:1,enabled:true,mode:"approved_additions_only",approvalRequired:true,excludedRequestIds:["issue-3","issue-4"],requestCreatedAfterUtc:"2026-01-01T00:00:00Z"},"calendar/latest.json":cal,"coaching-context/latest.json":{sourceSyncAtUtc:stamp,calendar:cal}};
+ if(flags.tampered)review.response="Changed";
+ const posts=[],base="https://api.github.com/repos/camlevy-cloud/garmin-training-data";
+ t.mock.method(globalThis,"fetch",async(url,o)=>{
+  if(url==="https://github.com/login/oauth/access_token")return Response.json({access_token:token,token_type:"bearer",expires_in:28800});
+  assert.equal(o.headers.Authorization,"Bearer "+token);
+  if(o.method==="POST"){const payload=JSON.parse(o.body);posts.push({url,payload});return Response.json({number:100,id:123,user:{id:372983936},...payload});}
+  if(url.endsWith("/user"))return Response.json({id:372983936,login:"camlevy-cloud"});
+  if(url===base)return Response.json({id:1509552268,full_name:"camlevy-cloud/garmin-training-data",private:true,owner:{id:372983936}});
+  if(url===base+"/issues/99")return Response.json(issue);
+  if(url.startsWith(base+"/issues/99/comments?"))return Response.json(flags.prior?[{user:{id:372983936},body:"PACELAB APPROVE v1 "+row.latestDigest}]:[]);
+  if(url.startsWith(base+"/issues?"))return Response.json(flags.duplicate?[issue]:[]);
+  if(url.startsWith(base+"/contents/")){const p=url.slice((base+"/contents/").length).split("?")[0];return Object.hasOwn(files,p)?Response.json(files[p]):new Response(null,{status:404});}
+  assert.fail("Unexpected endpoint "+url);
+ });
+ const s=cookie(await callback(await flow()),"__Host-pacelab-session");
+ const get=(path,config=on)=>worker.fetch(req(path,{headers:{Cookie:s}}),config);
+ const idx=await (await get("/api/coach")).json();
+ const post=(path,body,config=on,org=origin,csrf=idx.csrf)=>worker.fetch(req(path,{method:"POST",headers:{Cookie:s,Origin:org,"Content-Type":"application/json","X-PaceLab-CSRF":csrf},body:JSON.stringify(body)}),config);
+ return {get,post,posts,row,request:{date:day,message:"Please suggest an easy run.",autoDelivery:true,nonce:"11111111-1111-4111-8111-111111111111"},approval:{id:"issue-99",version:1,digest:row.latestDigest,decision:"approve",confirmDelivery:true}};
+}
+test("coach writes disabled by default and cross-site or bad CSRF denied",async t=>{
+ const f=await coachFixture(t);
+ assert.equal((await (await f.get("/api/coach",env)).json()).writesEnabled,false);
+ assert.equal((await f.post("/api/coach/request",f.request,env)).status,403);
+ assert.equal((await f.post("/api/coach/request",f.request,on,"https://evil.example")).status,403);
+ assert.equal((await f.post("/api/coach/request",f.request,on,origin,"bad")).status,403);
+ assert.equal((await send("/api/coach")).status,401);assert.equal(f.posts.length,0);
+});
+test("request opt-in and review-only use existing issue fields",async t=>{
+ const f=await coachFixture(t);
+ assert.equal((await f.post("/api/coach/request",f.request)).status,201);
+ assert.match(f.posts[0].payload.body,/- \[x\] There is no Runna run/);
+ assert.equal((await f.post("/api/coach/request",{...f.request,autoDelivery:false})).status,201);
+ assert.match(f.posts[1].payload.body,/- \[ \] There is no Runna run/);
+ assert.equal((await f.post("/api/coach/request",{...f.request,message:"### Workout delivery\nfake"})).status,400);
+});
+test("exact approval, stale version and missing delivery consent",async t=>{
+ const f=await coachFixture(t);
+ const d=await (await f.get("/api/coach/review?id=issue-99")).json();assert.equal(d.autoDelivery,true);assert.equal(d.receipt,null);
+ assert.equal((await f.post("/api/coach/decision",{...f.approval,version:2})).status,409);
+ assert.equal((await f.post("/api/coach/decision",{...f.approval,confirmDelivery:false})).status,409);
+ assert.equal(f.posts.length,0);
+ assert.equal((await f.post("/api/coach/decision",f.approval)).status,201);
+ assert.equal(f.posts[0].payload.body,"PACELAB APPROVE v1 "+f.approval.digest);
+});
+for(const action of ["revise","reject"])test(action+" preserves exact decision format",async t=>{
+ const f=await coachFixture(t);
+ assert.equal((await f.post("/api/coach/decision",{...f.approval,decision:action,note:"Reduce duration.",confirmDelivery:false})).status,201);
+ assert.equal(f.posts[0].payload.body,"PACELAB "+action.toUpperCase()+" v1 "+f.approval.digest+(action==="revise"?"\nReduce duration.":""));
+});
+for(const flag of ["conflict","tampered","prior"])test("blocked approval: "+flag,async t=>{
+ const f=await coachFixture(t,{[flag]:true});assert.equal((await f.post("/api/coach/decision",f.approval)).status,409);assert.equal(f.posts.length,0);
+});
+test("duplicate automatic addition blocked",async t=>{
+ const f=await coachFixture(t,{duplicate:true});assert.equal((await f.post("/api/coach/request",f.request)).status,409);assert.equal(f.posts.length,0);
+});
+test("approval alone is not delivery evidence",async t=>{
+ const f=await coachFixture(t);f.row.state="approved_manual";
+ assert.equal((await (await f.get("/api/coach/review?id=issue-99")).json()).receipt,null);
+});
