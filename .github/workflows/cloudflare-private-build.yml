@@ -1,0 +1,29 @@
+name: Build private PaceLab Worker
+on:
+  push:
+    branches: [cloudflare-private-dashboard]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install
+      - run: npm test
+      - run: node --test cloudflare-auth/worker.test.mjs
+      - name: Remove every embedded data file before private build
+        run: rm -rf src/data
+      - run: npm run build
+      - run: node cloudflare-auth/build-worker.mjs
+      - run: node --check cloudflare-auth/deploy/worker.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pacelab-private-worker
+          path: cloudflare-auth/deploy/worker.mjs
+          retention-days: 7

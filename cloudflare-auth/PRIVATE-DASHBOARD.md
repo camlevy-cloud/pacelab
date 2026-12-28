@@ -1,0 +1,5 @@
+# Private PaceLab dashboard
+
+This branch preserves all five React tabs and reads the validated dashboard bundle from the private data repository's pacelab-dashboard branch via an authenticated, fixed-route Worker. It includes no athlete data in the Worker artifact. Existing Pages main deployment is unchanged. No mutation endpoints exist. Request and approval controls still open authenticated GitHub pages. No service worker or private data caching; theme preference only is stored persistently. Reload to retrieve latest validated snapshot; source times remain visible. The data publisher preserves the previous bundle if Garmin/context/FIT validation fails. This is not instantaneous Garmin device sync.
+
+Download the successful Build private PaceLab Worker Actions artifact, unzip worker.mjs, replace the existing production Worker code in Cloudflare, keep the same three bindings and logging disabled, deploy. Test anonymous root, login, all five tabs, account sign-out, and refresh. Roll back by redeploying the prior authentication prototype. No additional Cloudflare tokens or services.

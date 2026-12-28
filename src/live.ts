@@ -1,5 +1,5 @@
-import raw from './data/garmin.json';
-import calendarRaw from './data/calendar.json';
+import {privateData} from './private-data.ts';
+const raw=privateData().garmin, calendarRaw=privateData().calendar;
 import {mergeCalendar} from './calendar.ts';
 import type {CalendarSnapshot} from './calendar.ts';
 import type {Activity,Workout} from './model.ts';

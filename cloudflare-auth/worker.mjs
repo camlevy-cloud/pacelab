@@ -7,6 +7,8 @@ const OWNER_ID = 372983936;
 const STATE = "__Host-pacelab-oauth";
 const SESSION = "__Host-pacelab-session";
 const TTL = 3600;
+const ASSETS = {}; // Filled only by the public-code build; never contains athlete records.
+const DASHBOARD_PATH="/repos/"+REPO+"/contents/pacelab/dashboard.json?ref=pacelab-dashboard";
 const enc = new TextEncoder();
 const dec = new TextDecoder();
 const now = () => Math.floor(Date.now()/1000);
@@ -60,6 +62,26 @@ function redirect(location,cookies=[]) {
   for(const c of cookies)h.append("Set-Cookie",c);
   return new Response(null,{status:303,headers:h});
 }
+function asset(path) {
+  const entry=Object.hasOwn(ASSETS,path)?ASSETS[path]:null;
+  if(!entry)return response("Not found",404);
+  const h=headers();
+  h.set("Content-Type",entry.type);
+  h.set("Content-Security-Policy","default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'");
+  return new Response(entry.binary?unb64(entry.data):entry.data,{headers:h});
+}
+function apiError(status,message) {
+  const h=headers();h.set("Content-Type","application/json; charset=utf-8");
+  return new Response(JSON.stringify({error:message}),{status,headers:h});
+}
+async function dashboard(token) {
+  const r=await fetch("https://api.github.com"+DASHBOARD_PATH,{method:"GET",redirect:"error",cache:"no-store",headers:{
+    "Authorization":"Bearer "+token,"Accept":"application/vnd.github.raw+json","User-Agent":"PaceLab-private-dashboard","X-GitHub-Api-Version":"2026-03-10"
+  }});
+  if(!r.ok||!r.body)return apiError(503,"Validated dashboard snapshot unavailable.");
+  const h=headers();h.set("Content-Type","application/json; charset=utf-8");
+  return new Response(r.body,{status:200,headers:h});
+}
 function escape(s) {
   return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 }
@@ -96,7 +118,8 @@ export default {
     const url=new URL(req.url);
     if(url.origin!==ORIGIN)return response("Not found",404);
     if(req.method!=="GET"&&!(req.method==="POST"&&url.pathname==="/auth/logout"))return response("Method not allowed",405);
-    if(!["/","/auth/start","/auth/callback","/auth/logout"].includes(url.pathname))return response("Not found",404);
+    if(req.method==="GET"&&url.pathname!=="/"&&Object.hasOwn(ASSETS,url.pathname))return asset(url.pathname);
+    if(!["/","/account","/api/dashboard","/auth/start","/auth/callback","/auth/logout"].includes(url.pathname))return response("Not found",404);
     try {
       if(!configured(env))return page("Setup incomplete","<p>Check the three configured Worker bindings.</p>",503);
       await key(env);
@@ -134,11 +157,14 @@ export default {
       }
       const session=await unseal(env,"session",readCookie(req,SESSION));
       if(!session||session.owner!==OWNER_ID||typeof session.csrf!=="string"||!/^ghu_[A-Za-z0-9_]+$/.test(session.token||""))
-        return signin(undefined,200,[clearSession()]);
+        return url.pathname==="/api/dashboard"?apiError(401,"Sign in required."):signin(undefined,200,[clearSession()]);
       const result=await verify(session.token);
-      return page("Connected", "<p>Signed in as <strong>"+escape(result.login)+"</strong></p><p>✓ Authenticated GitHub owner<br>✓ Private training repository accessible<br>✓ Coaching mailbox readable</p><p>Requests in private index: "+result.count+"</p><form method=\"post\" action=\"/auth/logout\"><input type=\"hidden\" name=\"csrf\" value=\""+escape(session.csrf)+"\"><button type=\"submit\">Sign out</button></form>");
+      if(url.pathname==="/api/dashboard")return await dashboard(session.token);
+      if(url.pathname==="/"&&Object.hasOwn(ASSETS,"/"))return asset("/");
+      return page("Connected", "<p>Signed in as <strong>"+escape(result.login)+"</strong></p><p>✓ Authenticated GitHub owner<br>✓ Private training repository accessible<br>✓ Coaching mailbox readable</p><p>Requests in private index: "+result.count+"</p><p><a href=\"/\">Open dashboard</a></p><form method=\"post\" action=\"/auth/logout\"><input type=\"hidden\" name=\"csrf\" value=\""+escape(session.csrf)+"\"><button type=\"submit\">Sign out</button></form>");
     } catch {
       // Never echo provider errors, secrets, token responses, or callback URL.
+      if(url.pathname==="/api/dashboard")return apiError(503,"Private connection could not be verified.");
       return signin("Connection could not be verified. Check the app installation, callback and Worker settings, then sign in again.",503,[clearState(),clearSession()]);
     }
   }

@@ -29,6 +29,7 @@ function mock(t,{wrongUser=false,publicRepo=false,nonExpiring=false,readFail=fal
   assert.equal(opts.method,"GET");assert.equal(opts.headers.Authorization,"Bearer "+token);
   if(url.endsWith("/user"))return Response.json({id:wrongUser?1:372983936,login:"camlevy-cloud"});
   if(url.endsWith("/repos/camlevy-cloud/garmin-training-data"))return Response.json({id:1509552268,full_name:"camlevy-cloud/garmin-training-data",private:!publicRepo,owner:{id:372983936}});
+  if(url.endsWith("/contents/pacelab/dashboard.json?ref=pacelab-dashboard"))return Response.json({schemaVersion:1,privateFixture:true});
   if(url.endsWith("/contents/mailbox/index.json?ref=main"))return readFail?new Response(null,{status:403}):Response.json({schemaVersion:1,executionAuthority:"none",requests:[{private:"DO NOT DISPLAY"}]});
   assert.fail("Unexpected endpoint");
  });
@@ -39,6 +40,7 @@ test("anonymous page is private and rejects unknown and write routes",async()=>{
  assert.match(r.headers.get("cache-control"),/no-store/);
  assert.equal((await send("/api/approve",{method:"POST"})).status,405);
  assert.equal((await send("/api/data")).status,404);
+ assert.equal((await send("/api/dashboard")).status,401);
  assert.equal((await worker.fetch(new Request("https://wrong.example/"),env)).status,404);
 });
 test("valid OAuth, owner and private mailbox; protected session and logout",async t=>{
@@ -51,6 +53,7 @@ test("valid OAuth, owner and private mailbox; protected session and logout",asyn
  assert.match(r.headers.getSetCookie().join(";"),/HttpOnly/);
  const p=await send("/",{headers:{Cookie:s}}),html=await p.text();
  assert.match(html,/Requests in private index: 1/);assert.ok(!html.includes(token));assert.ok(!html.includes("DO NOT DISPLAY"));
+ const data=await send("/api/dashboard",{headers:{Cookie:s}});assert.equal(data.status,200);assert.match(data.headers.get("cache-control"),/no-store/);assert.deepEqual(await data.json(),{schemaVersion:1,privateFixture:true});
  const tampered=s.slice(0,-4)+"ABCD";
  const bad=await send("/",{headers:{Cookie:tampered}});assert.match(await bad.text(),/Sign in with GitHub/);
  assert.equal((await send("/auth/logout",{method:"POST",headers:{Origin:"https://evil.example",Cookie:s}})).status,403);

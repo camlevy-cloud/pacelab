@@ -1,4 +1,5 @@
-import raw from './data/context.json';
+import {privateData} from './private-data.ts';
+const raw=privateData().context;
 import {displayNumber} from './model.ts';
 type Window={start:string;end:string;coverageComplete:boolean;recordedRuns:number|null;miles:number|null;longestMiles:number|null;skatingSessions:number|null;skatingMinutes:number|null};
 type Eff={start:string;end:string;n:number|null;coverageComplete:boolean;lowConfidence:boolean;medianBeatsPerMile:number|null;meanDistanceMiles:number|null};
