@@ -141,7 +141,7 @@ const liveIssue=(token,n)=>ghCoach(token,"/issues/"+n);
 const rowID=r=>plain(r)&&ID.test(r.requestId)&&r.issue===Number(ID.exec(r.requestId)[1])&&r.executionAuthority==="none";
 async function listIndex(token){const idx=await record(token,"mailbox/index.json");check(idx.schemaVersion===1&&idx.executionAuthority==="none"&&Array.isArray(idx.requests),"Mailbox unavailable",503);return idx.requests.filter(rowID);}
 function fields(body){
- const out={};
+ const out=Object.create(null);
  for(const part of String(body||"").split(/^### /m).slice(1)){
   const i=part.indexOf("\n");const k=(i<0?part:part.slice(0,i)).trim();
   check(!Object.hasOwn(out,k),"Duplicate issue fields");
@@ -200,7 +200,48 @@ async function bodyJSON(req,session){
  const text=await req.text();check(text.length<=10000,"Request too large.",413);
  let body;try{body=JSON.parse(text);}catch{throw new CoachError(400,"Invalid request.");}check(plain(body),"Invalid request.",400);return body;
 }
+
+const DIAG_TITLE="[PaceLab diagnostic] Authentication test v1";
+const DIAG_BODY="PaceLab diagnostic v1\n\nThis is a technical identity and event test. No coaching request, target date, workout or delivery authorization exists.";
+const DIAG_DECISION="PACELAB DIAGNOSTIC CONFIRM v1";
+const diagEnabled=env=>env.COACH_DIAGNOSTIC_ENABLED==="true"&&!enabled(env);
+function isDiagnostic(i){return i?.title===DIAG_TITLE&&i.body===DIAG_BODY&&i.user?.id===OWNER_ID&&!i.pull_request&&Number.isSafeInteger(i.number);}
+async function diagnostic(token){
+ const issues=await ghCoach(token,"/issues?state=all&sort=created&direction=desc&per_page=100");
+ check(Array.isArray(issues)&&issues.length<100,"Cannot establish diagnostic uniqueness.",409);
+ const matches=issues.filter(isDiagnostic);
+ check(matches.length<=1,"Multiple diagnostic issues; inspect manually.");
+ const issue=matches[0];
+ if(!issue)return {issue:null,created:false,decisionSubmitted:false,intakeVerified:false,decisionVerified:false};
+ const comments=await latestOwnerComments(token,issue.number);
+ const owner=comments.filter(c=>c.user?.id===OWNER_ID&&c.body===DIAG_DECISION&&c.updated_at===c.created_at);
+ const bot=comments.filter(c=>c.user?.login==="github-actions[bot]"&&c.user?.type==="Bot");
+ const intake=bot.some(c=>c.body==="PaceLab diagnostic v1: authenticated owner issue event verified. No workout authority.");
+ const decision=owner.length===1&&bot.some(c=>c.body==="PaceLab diagnostic v1: authenticated owner decision event verified. No workout authority.");
+ return {issue:issue.number,created:true,decisionSubmitted:owner.length>0,intakeVerified:intake,decisionVerified:decision,open:issue.state==="open"};
+}
+async function diagnosticRoute(req,env,session,url){
+ const path=url.pathname,token=session.token;
+ if(req.method==="GET"&&path==="/api/coach/diagnostic")return coachJSON({enabled:diagEnabled(env),...(await diagnostic(token))});
+ check(diagEnabled(env),"Diagnostic writes are disabled or production writes are enabled.",403);
+ const body=await bodyJSON(req,session);
+ const status=await diagnostic(token);
+ if(path==="/api/coach/diagnostic/create"){
+  check(body.confirm===true,"Confirm the harmless identity test.",400);
+  check(!status.created,"Diagnostic already exists; refresh.");
+  const i=await ghCoach(token,"/issues",{method:"POST",body:{title:DIAG_TITLE,body:DIAG_BODY}});
+  check(isDiagnostic(i),"Diagnostic outcome needs manual verification.",503);
+  return coachJSON({issue:i.number,submitted:true},201);
+ }
+ check(path==="/api/coach/diagnostic/decision"&&body.confirm===true&&body.issue===status.issue&&status.open&&status.intakeVerified&&!status.decisionSubmitted,"Diagnostic intake must be verified and no decision may exist.");
+ const i=await liveIssue(token,status.issue);check(isDiagnostic(i)&&i.state==="open","Diagnostic issue changed.");
+ const posted=await ghCoach(token,"/issues/"+status.issue+"/comments",{method:"POST",body:{body:DIAG_DECISION}});
+ check(posted.user?.id===OWNER_ID&&posted.body===DIAG_DECISION,"Diagnostic decision outcome needs manual verification.",503);
+ return coachJSON({issue:status.issue,submitted:true},201);
+}
+
 async function coachRoute(req,env,session,url){
+ if(url.pathname.startsWith('/api/coach/diagnostic'))return diagnosticRoute(req,env,session,url);
  const token=session.token,path=url.pathname;
  if(req.method==="GET"&&path==="/api/coach"){
   const rows=await listIndex(token);
@@ -268,9 +309,9 @@ export default {
   async fetch(req,env) {
     const url=new URL(req.url);
     if(url.origin!==ORIGIN)return response("Not found",404);
-    if(req.method!=="GET"&&!(req.method==="POST"&&["/auth/logout","/api/coach/request","/api/coach/decision"].includes(url.pathname)))return response("Method not allowed",405);
+    if(req.method!=="GET"&&!(req.method==="POST"&&["/auth/logout","/api/coach/request","/api/coach/decision","/api/coach/diagnostic/create","/api/coach/diagnostic/decision"].includes(url.pathname)))return response("Method not allowed",405);
     if(req.method==="GET"&&url.pathname!=="/"&&Object.hasOwn(ASSETS,url.pathname))return asset(url.pathname);
-    if(!["/","/account","/api/dashboard","/api/coach","/api/coach/review","/api/coach/request","/api/coach/decision","/auth/start","/auth/callback","/auth/logout"].includes(url.pathname))return response("Not found",404);
+    if(!["/","/account","/api/dashboard","/api/coach","/api/coach/review","/api/coach/request","/api/coach/decision","/api/coach/diagnostic","/api/coach/diagnostic/create","/api/coach/diagnostic/decision","/auth/start","/auth/callback","/auth/logout"].includes(url.pathname))return response("Not found",404);
     try {
       if(!configured(env))return page("Setup incomplete","<p>Check the three configured Worker bindings.</p>",503);
       await key(env);

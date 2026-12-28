@@ -13,6 +13,21 @@ async function api<T>(path:string,options?:RequestInit):Promise<T>{
  if(!r.ok)throw Error(data.error||'Request unavailable.');
  return data as T;
 }
+
+type Diagnostic={enabled:boolean;issue:number|null;created:boolean;decisionSubmitted:boolean;intakeVerified:boolean;decisionVerified:boolean;open?:boolean};
+function DiagnosticPanel({csrf}:{csrf:string}){
+ const [d,setD]=useState<Diagnostic|null>(null),[error,setError]=useState(''),[busy,setBusy]=useState(false);
+ const lock=useRef(false);
+ async function refresh(){try{setError('');setD(await api<Diagnostic>('/api/coach/diagnostic'));}catch(e){setError((e as Error).message);}}
+ useEffect(()=>{void refresh()},[]);
+ async function act(action:'create'|'decision'){
+  if(lock.current||!d?.enabled)return;lock.current=true;setBusy(true);setError('');
+  try{await api('/api/coach/diagnostic/'+action,{method:'POST',headers:{'Content-Type':'application/json','X-PaceLab-CSRF':csrf},body:JSON.stringify({confirm:true,issue:d.issue})});await refresh();}catch(e){setError((e as Error).message);}finally{lock.current=false;setBusy(false);}
+ }
+ if(!d?.enabled&&!d?.created&&!error)return null;
+ return <section className="card"><h2>Connection test</h2><p>This isolated test checks your GitHub identity and event delivery. It cannot request, approve or publish a workout.</p>{error&&<p role="alert">{error}</p>}{d&&<><p>Request event: {d.intakeVerified?'Verified':d.created?'Submitted — awaiting verification':'Not started'}</p><p>Decision event: {d.decisionVerified?'Verified':d.decisionSubmitted?'Submitted — awaiting verification':'Not started'}</p>{d.enabled&&!d.created&&<button className="button" disabled={busy} onClick={()=>void act('create')}>Create harmless test</button>}{d.enabled&&d.intakeVerified&&!d.decisionSubmitted&&d.open&&<button className="button" disabled={busy} onClick={()=>void act('decision')}>Confirm test decision</button>}{d.issue&&<p><a href={mailbox+'/'+d.issue} target="_blank" rel="noreferrer">View test evidence</a></p>}</>}<button className="button secondary" disabled={busy} onClick={()=>void refresh()}>Refresh test status</button></section>;
+}
+
 export function InteractiveCoach({mode,setMode,date,setDate,today,eligibleWindow,calendarConflict,requestURL}:{mode:'Recommended'|'Request';setMode:(v:'Recommended'|'Request')=>void;date:string;setDate:(d:string)=>void;today:string;eligibleWindow:boolean;calendarConflict:boolean;requestURL:string}){
  const [idx,setIdx]=useState<Index|null>(null),[selected,setSelected]=useState<string|null>(null),[detail,setDetail]=useState<Review|null>(null),[message,setMessage]=useState(''),[consent,setConsent]=useState(false),[note,setNote]=useState(''),[confirm,setConfirm]=useState<'approve'|'reject'|'revise'|null>(null),[busy,setBusy]=useState(false),[error,setError]=useState(''),[notice,setNotice]=useState(''),[receiptIssue,setReceiptIssue]=useState<number|null>(null);
  const lock=useRef(false),nonce=useRef<string|null>(null),generation=useRef(0);
@@ -27,6 +42,7 @@ export function InteractiveCoach({mode,setMode,date,setDate,today,eligibleWindow
  const disabled=busy||!idx?.writesEnabled;
  return <><h1>Coach</h1><p className="muted">Personal coaching · Private account connected.</p><div className="segment"><button className={mode==='Recommended'?'active':''} onClick={()=>{close();setMode('Recommended')}}>My requests</button><button className={mode==='Request'?'active':''} onClick={()=>{close();setMode('Request')}}>Request workout</button></div>
  {idx&&!idx.writesEnabled&&<section className="card"><b>Preview mode · In-app submissions disabled</b><p>Explore your actual requests and proposals. Use the private GitHub form and existing approval process until live write validation is complete.</p></section>}
+ {idx&&!idx.writesEnabled&&<DiagnosticPanel csrf={idx.csrf}/>}
  {notice&&<section className="card" role="status"><p>{notice}</p>{receiptIssue&&<a href={mailbox+'/'+receiptIssue} target="_blank" rel="noreferrer">View submitted issue</a>}</section>}
  {error&&<section className="card" role="alert"><p>{error}</p><button className="button secondary" onClick={()=>{if(selected)void open(selected);else void refresh()}}>Refresh status</button></section>}
  {mode==='Request'?<section className="card"><h2>Request a workout</h2><label>Target date<input type="date" value={date} min={today} onChange={e=>{setDate(e.target.value);nonce.current=null}} disabled={busy}/></label><label>What would you like to do?<textarea value={message} onChange={e=>{setMessage(e.target.value);nonce.current=null}} maxLength={1800} rows={4} placeholder="I'd like an easy run. Choose the distance and intensity based on my training." disabled={busy}/></label>
