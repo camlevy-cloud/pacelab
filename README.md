@@ -20,3 +20,6 @@ The existing authenticated refresh reads the private FIT archive and activity me
 
 ### Centralized coaching context
 PaceLab reads the private repository's calendar/latest.json and coaching-context/latest.json on its existing two-hour refresh. The public-context allowlist publishes only training aggregates, numeric efficiency/load statistics and sanitized workout schedule fields. It rejects mismatched Garmin source timestamps or calendar snapshots and preserves the previous deployment on failure. Private check-ins, raw activities, names, notes, proposals and mailbox content are never copied by this context exporter. The private data repository now owns calendar retrieval; the PaceLab calendar URL secret is no longer used by the workflow. Existing FIT processing remains in PaceLab. This release does not activate AI request processing or workout publishing.
+
+### Private coaching mailbox
+Coach now opens the authenticated private GitHub issue form, issue list and private status index. The public frontend never reads or stores GitHub credentials or private coaching records. Requests and decisions remain manual; no autonomous workout generation or delivery is enabled. The home check-in remains a local demo.
