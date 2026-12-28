@@ -99,6 +99,10 @@ async function coachFixture(t,flags={}){
  const cal={schemaVersion:1,source:"garmin-ics",fetchedAtUtc:stamp,events:[{date:today},{date:offset(5)},...(flags.conflict?[{date:day}]:[])]};
  const files={"mailbox/index.json":{schemaVersion:1,executionAuthority:"none",requests:[row]},"mailbox/requests/issue-99.json":stored,"mailbox/reviews/issue-99/v0001.json":review,"mailbox/general-coaching.json":{schemaVersion:1,enabled:true,mode:"approved_additions_only",approvalRequired:true,excludedRequestIds:["issue-3","issue-4"],requestCreatedAfterUtc:"2026-01-01T00:00:00Z"},"calendar/latest.json":cal,"coaching-context/latest.json":{sourceSyncAtUtc:stamp,calendar:cal}};
  if(flags.tampered)review.response="Changed";
+ if(flags.receipt)files["mailbox/delivery/issue-99.json"]={schemaVersion:1,requestId:"issue-99",version:flags.receipt==="wrong"?2:1,reviewDigest:row.latestDigest,status:"intervals_verified",executionAuthority:"none",source:"approved_publisher_workflow",pointerCommit:"a".repeat(40),runId:123,runAttempt:1,runUrl:"https://github.com/camlevy-cloud/garmin-training-sync/actions/runs/123",observedAtUtc:stamp,conclusion:"success",gate:"success",readback:flags.receipt==="bad"?"failure":"success"};
+ const diagTitle="[PaceLab diagnostic] Authentication test v1",diagBody="PaceLab diagnostic v1\n\nThis is a technical identity and event test. No coaching request, target date, workout or delivery authorization exists.";
+ const diagIssue={number:101,user:{id:372983936},title:diagTitle,body:diagBody,state:"open"};
+ const intake={user:{login:"github-actions[bot]",type:"Bot"},body:"PaceLab diagnostic v1: authenticated owner issue event verified. No workout authority."};
  const posts=[],base="https://api.github.com/repos/camlevy-cloud/garmin-training-data";
  t.mock.method(globalThis,"fetch",async(url,o)=>{
   if(url==="https://github.com/login/oauth/access_token")return Response.json({access_token:token,token_type:"bearer",expires_in:28800});
@@ -107,8 +111,10 @@ async function coachFixture(t,flags={}){
   if(url.endsWith("/user"))return Response.json({id:372983936,login:"camlevy-cloud"});
   if(url===base)return Response.json({id:1509552268,full_name:"camlevy-cloud/garmin-training-data",private:true,owner:{id:372983936}});
   if(url===base+"/issues/99")return Response.json(issue);
+  if(url===base+"/issues/101")return Response.json(diagIssue);
+  if(url.startsWith(base+"/issues/101/comments?"))return Response.json(flags.diag==="verified"?[intake]:[]);
   if(url.startsWith(base+"/issues/99/comments?"))return Response.json(flags.prior?[{user:{id:372983936},body:"PACELAB APPROVE v1 "+row.latestDigest}]:[]);
-  if(url.startsWith(base+"/issues?"))return Response.json(flags.duplicate?[issue]:[]);
+  if(url.startsWith(base+"/issues?"))return Response.json(flags.duplicate?[issue]:flags.diag?[diagIssue]:[]);
   if(url.startsWith(base+"/contents/")){const p=url.slice((base+"/contents/").length).split("?")[0];return Object.hasOwn(files,p)?Response.json(files[p]):new Response(null,{status:404});}
   assert.fail("Unexpected endpoint "+url);
  });
@@ -157,4 +163,35 @@ test("duplicate automatic addition blocked",async t=>{
 test("approval alone is not delivery evidence",async t=>{
  const f=await coachFixture(t);f.row.state="approved_manual";
  assert.equal((await (await f.get("/api/coach/review?id=issue-99")).json()).receipt,null);
+});
+
+const diagOn={...env,COACH_DIAGNOSTIC_ENABLED:"true"};
+test("diagnostic is disabled by default and mutually exclusive with production",async t=>{
+ const f=await coachFixture(t);
+ assert.equal((await f.post("/api/coach/diagnostic/create",{confirm:true},env)).status,403);
+ assert.equal((await f.post("/api/coach/diagnostic/create",{confirm:true},{...on,COACH_DIAGNOSTIC_ENABLED:"true"})).status,403);
+ assert.equal((await f.post("/api/coach/request",f.request,diagOn)).status,403);
+ assert.equal(f.posts.length,0);
+});
+test("diagnostic writes only a non-mailbox issue",async t=>{
+ const f=await coachFixture(t);
+ const r=await f.post("/api/coach/diagnostic/create",{confirm:true},diagOn);
+ assert.equal(r.status,201);
+ assert.equal(f.posts.length,1);assert.equal(f.posts[0].payload.title,"[PaceLab diagnostic] Authentication test v1");
+ assert.ok(!f.posts[0].payload.title.startsWith("[PaceLab]"));assert.doesNotMatch(f.posts[0].payload.body,/### Request type|PACELAB AUTO ADD|PACELAB APPROVE/);
+});
+test("diagnostic decision requires verified intake; only fixed nonapproval comment",async t=>{
+ const f=await coachFixture(t,{diag:"verified"});
+ assert.equal((await f.post("/api/coach/diagnostic/create",{confirm:true},diagOn)).status,409);
+ const r=await f.post("/api/coach/diagnostic/decision",{confirm:true,issue:101},diagOn);assert.equal(r.status,201);
+ assert.equal(f.posts[0].payload.body,"PACELAB DIAGNOSTIC CONFIRM v1");
+});
+test("diagnostic without intake attestation cannot post decision",async t=>{
+ const f=await coachFixture(t,{diag:"pending"});
+ assert.equal((await f.post("/api/coach/diagnostic/decision",{confirm:true,issue:101},diagOn)).status,409);assert.equal(f.posts.length,0);
+});
+for(const receipt of ["valid","wrong","bad"])test("delivery evidence: "+receipt,async t=>{
+ const f=await coachFixture(t,{receipt});f.row.state="approved_manual";
+ const d=await (await f.get("/api/coach/review?id=issue-99")).json();
+ assert.equal(d.receipt?.status??null,receipt==="valid"?"intervals_verified":null);
 });
