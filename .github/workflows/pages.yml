@@ -22,9 +22,9 @@ jobs:
         env:
           HAS_GARMIN_TOKEN: ${{ secrets.GARMIN_DATA_READ_TOKEN != '' }}
         run: |
-          if [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$HAS_GARMIN_TOKEN" != true ]; then
+          if [ "$HAS_GARMIN_TOKEN" != true ]; then
             echo "ready=false" >> "$GITHUB_OUTPUT"
-            echo "Scheduled refresh skipped: private Garmin read credential is not configured."
+            echo "Deployment skipped: private Garmin read credential is not configured."
           else
             echo "ready=true" >> "$GITHUB_OUTPUT"
           fi
@@ -54,6 +54,8 @@ jobs:
           sparse-checkout: |
             exports
             readiness/latest.json
+            coaching-context/latest.json
+            calendar/latest.json
             activities
             fit
           sparse-checkout-cone-mode: false
@@ -64,21 +66,12 @@ jobs:
         id: fit
         if: steps.source.outputs.enabled == 'true'
         run: node scripts/fit-detail.mjs .garmin-source src/data/garmin.json src/data/activity-details.json
+      - name: Publish allowlisted central context and calendar
+        if: steps.source.outputs.enabled == 'true'
+        run: node scripts/public-context.mjs .garmin-source src/data/garmin.json src/data/context.json src/data/calendar.json
       - name: Remove private source before build
         if: always() && steps.gate.outputs.ready == 'true'
         run: rm -rf .garmin-source
-      - name: Fetch direct Garmin calendar
-        id: calendar
-        if: steps.gate.outputs.ready == 'true'
-        env:
-          GARMIN_CALENDAR_URL: ${{ secrets.GARMIN_CALENDAR_URL }}
-        run: node scripts/sync-calendar.mjs src/data/calendar.json src/data/calendar-reference.json
-      - name: Google Calendar reference matched
-        if: steps.calendar.outputs.reference_status == 'matched'
-        run: echo "Direct Garmin feed matches the dated Google Calendar reference."
-      - name: Google Calendar reference differs
-        if: steps.calendar.outputs.reference_status == 'different'
-        run: echo "Direct feed differs from historical reference; review dates and counts in the job summary."
       - run: npm install
         if: steps.gate.outputs.ready == 'true'
       - run: npm test

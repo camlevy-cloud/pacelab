@@ -1,0 +1,11 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {publicContext} from '../scripts/public-context.mjs';
+const stamp='2026-12-28T05:24:29Z',day='2026-12-28';
+const w={start:'2026-12-22',end:day,coverageComplete:true,recordedRuns:4,miles:24.555,skatingSessions:2,skatingMinutes:159.5};
+const e={start:w.start,end:w.end,n:4,coverageComplete:true,lowConfidence:true,medianBeatsPerMile:1250};
+const cal={schemaVersion:1,source:'garmin-ics',retrievedOn:day,fetchedAtUtc:stamp,events:[{date:'2026-12-29',name:'Easy run',kind:'easy',miles:3.25,private:'HIDDEN'}]};
+const c={schemaVersion:1,asOf:day,sourceSyncAtUtc:stamp,generatedAtUtc:stamp,calendar:cal,training:Object.fromEntries(['rolling7','rolling28','currentWeek','lastCompletedWeek','previousCompletedWeek'].map(k=>[k,w])),completedWeeks:[w],trainingLoad:null,efficiency:{'28':{current:e,previous:e},'56':{current:e,previous:e}},checkins:[{note:'HIDDEN'}],recentActivities:[{name:'HIDDEN'}]};
+const g={asOf:day,sourceSyncAtUtc:stamp};
+test('only allowlisted context and calendar fields enter public app',()=>{const r=publicContext(c,cal,g);assert.equal(r.context.training.rolling7.miles,24.555);assert.equal(r.calendar.events[0].miles,3.25);assert.ok(!JSON.stringify(r).includes('HIDDEN'));assert.ok(!('checkins' in r.context));});
+test('mismatched freshness and calendar snapshots fail closed',()=>{assert.throws(()=>publicContext(c,cal,{...g,sourceSyncAtUtc:'2026-12-29T00:00:00Z'}),/aligned/);assert.throws(()=>publicContext(c,{...cal,events:[]},g),/aligned/);});
