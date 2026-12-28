@@ -101,7 +101,11 @@ export default {
       if(!configured(env))return page("Setup incomplete","<p>Check the three configured Worker bindings.</p>",503);
       await key(env);
       if(url.pathname==="/auth/logout") {
-        if(req.method!=="POST"||req.headers.get("Origin")!==ORIGIN)return response("Forbidden",403);
+        const origin=req.headers.get("Origin");
+        if(req.method!=="POST"||(origin&&origin!=="null"&&origin!==ORIGIN))return response("Forbidden",403);
+        const session=await unseal(env,"session",readCookie(req,SESSION));
+        const form=await req.formData();
+        if(!session||typeof session.csrf!=="string"||form.get("csrf")!==session.csrf)return response("Forbidden",403);
         return redirect("/",[clearSession(),clearState()]);
       }
       if(url.pathname==="/auth/start") {
@@ -124,15 +128,15 @@ export default {
         const ttl=Math.min(TTL,t.expires_in-60);
         // Do not retain refresh tokens. The access token is encrypted in an HttpOnly
         // cookie, never exposed in HTML or script. Session expires after <=1 hour.
-        const value=await seal(env,"session",{token:t.access_token,exp:now()+ttl,owner:OWNER_ID});
+        const value=await seal(env,"session",{token:t.access_token,exp:now()+ttl,owner:OWNER_ID,csrf:random()});
         if(value.length>3500)throw Error("Session too large");
         return redirect("/",[clearState(),cookie(SESSION,value,ttl)]);
       }
       const session=await unseal(env,"session",readCookie(req,SESSION));
-      if(!session||session.owner!==OWNER_ID||!/^ghu_[A-Za-z0-9_]+$/.test(session.token||""))
+      if(!session||session.owner!==OWNER_ID||typeof session.csrf!=="string"||!/^ghu_[A-Za-z0-9_]+$/.test(session.token||""))
         return signin(undefined,200,[clearSession()]);
       const result=await verify(session.token);
-      return page("Connected", "<p>Signed in as <strong>"+escape(result.login)+"</strong></p><p>✓ Authenticated GitHub owner<br>✓ Private training repository accessible<br>✓ Coaching mailbox readable</p><p>Requests in private index: "+result.count+"</p><form method=\"post\" action=\"/auth/logout\"><button type=\"submit\">Sign out</button></form>");
+      return page("Connected", "<p>Signed in as <strong>"+escape(result.login)+"</strong></p><p>✓ Authenticated GitHub owner<br>✓ Private training repository accessible<br>✓ Coaching mailbox readable</p><p>Requests in private index: "+result.count+"</p><form method=\"post\" action=\"/auth/logout\"><input type=\"hidden\" name=\"csrf\" value=\""+escape(session.csrf)+"\"><button type=\"submit\">Sign out</button></form>");
     } catch {
       // Never echo provider errors, secrets, token responses, or callback URL.
       return signin("Connection could not be verified. Check the app installation, callback and Worker settings, then sign in again.",503,[clearState(),clearSession()]);

@@ -54,7 +54,9 @@ test("valid OAuth, owner and private mailbox; protected session and logout",asyn
  const tampered=s.slice(0,-4)+"ABCD";
  const bad=await send("/",{headers:{Cookie:tampered}});assert.match(await bad.text(),/Sign in with GitHub/);
  assert.equal((await send("/auth/logout",{method:"POST",headers:{Origin:"https://evil.example",Cookie:s}})).status,403);
- const out=await send("/auth/logout",{method:"POST",headers:{Origin:origin,Cookie:s}});
+ const csrf=html.match(/name="csrf" value="([^"]+)"/)[1];
+ assert.equal((await send("/auth/logout",{method:"POST",headers:{Origin:origin,Cookie:s},body:new URLSearchParams({csrf:"wrong"})})).status,403);
+ const out=await send("/auth/logout",{method:"POST",headers:{Origin:origin,Cookie:s},body:new URLSearchParams({csrf})});
  assert.equal(out.status,303);assert.match(out.headers.getSetCookie().join(";"),/Max-Age=0/);
 });
 test("mismatched or absent OAuth state never contacts GitHub",async t=>{
@@ -71,4 +73,10 @@ for(const [label,flags] of [["wrong owner",{wrongUser:true}],["public repository
 test("missing or malformed secret fails closed",async()=>{
  assert.equal((await worker.fetch(req("/"),{})).status,503);
  assert.equal((await worker.fetch(req("/"),{...env,SESSION_SECRET:"bad"})).status,503);
+});
+
+test("expired flow cannot exchange code",async t=>{
+ const calls=mock(t),f=await flow();
+ const future=Date.now()+601000;t.mock.method(Date,"now",()=>future);
+ assert.equal((await callback(f)).status,400);assert.equal(calls.length,0);
 });
