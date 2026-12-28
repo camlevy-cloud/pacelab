@@ -1,4 +1,4 @@
-export type Workout = {date:string; name:string; miles:number; kind:'easy'|'tempo'|'intervals'|'long'|'rest'; context?:string};
+export type Workout = {date:string; name:string; miles:number; kind:'easy'|'tempo'|'intervals'|'long'|'rest'; context?:string; source?:'baseline'|'calendar'};
 export type Activity = {id:string;date:string;name:string;sport:'running'|'hockey';meters:number;seconds:number;averageHR:number|null;gainM:number|null};
 export type RequestRecord = {id:string;date:string;message:string;status:'queued'|'cancelled';createdAt:string};
 export type Decision = 'pending'|'declined'|'approved';

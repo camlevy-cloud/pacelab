@@ -61,6 +61,18 @@ jobs:
       - name: Remove private source before build
         if: always() && steps.gate.outputs.ready == 'true'
         run: rm -rf .garmin-source
+      - name: Fetch direct Garmin calendar
+        id: calendar
+        if: steps.gate.outputs.ready == 'true'
+        env:
+          GARMIN_CALENDAR_URL: ${{ secrets.GARMIN_CALENDAR_URL }}
+        run: node scripts/sync-calendar.mjs src/data/calendar.json src/data/calendar-reference.json
+      - name: Google Calendar reference matched
+        if: steps.calendar.outputs.reference_status == 'matched'
+        run: echo "Direct Garmin feed matches the dated Google Calendar reference."
+      - name: Google Calendar reference differs
+        if: steps.calendar.outputs.reference_status == 'different'
+        run: echo "Direct feed differs from historical reference; review dates and counts in the job summary."
       - run: npm install
         if: steps.gate.outputs.ready == 'true'
       - run: npm test

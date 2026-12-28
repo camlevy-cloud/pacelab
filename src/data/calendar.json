@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "source": "google-calendar-reference",
+  "retrievedOn": "2026-12-28",
+  "windowStart": "2026-12-28",
+  "windowEndExclusive": "2027-01-28",
+  "events": [
+    {
+      "date": "2026-12-29",
+      "name": "Tempo 2 Miles",
+      "kind": "tempo",
+      "miles": 5
+    },
+    {
+      "date": "2026-12-30",
+      "name": "1km Repeats",
+      "kind": "intervals",
+      "miles": 6
+    },
+    {
+      "date": "2026-12-31",
+      "name": "5mi Easy Run",
+      "kind": "easy",
+      "miles": 5
+    },
+    {
+      "date": "2027-01-01",
+      "name": "9.5mi Long Run",
+      "kind": "long",
+      "miles": 9.5
+    }
+  ],
+  "fetchedAtUtc": null,
+  "referenceComparison": null
+}

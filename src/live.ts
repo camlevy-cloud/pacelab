@@ -1,4 +1,7 @@
 import raw from './data/garmin.json';
+import calendarRaw from './data/calendar.json';
+import {mergeCalendar} from './calendar.ts';
+import type {CalendarSnapshot} from './calendar.ts';
 import type {Activity,Workout} from './model.ts';
 import {miles,round} from './model.ts';
 import {weeks as baseline} from './fixtures.ts';
@@ -7,7 +10,9 @@ export type Wellness={date:string;sleep:number|null;nap:number|null;hrv:number|n
 export type Snapshot={schemaVersion:number;asOf:string;sourceSyncAtUtc:string;sourceCoverage:{start:string;end:string};sources:Record<string,string>;activities:Activity[];wellness:Wellness[];vo2max:{date:string;value:number}[]};
 export const snapshot=raw as Snapshot;
 export const activities=snapshot.activities;
-export const plan=baseline.slice(0,2).flat();
+export const calendar=calendarRaw as unknown as CalendarSnapshot;
+export const plan=mergeCalendar(baseline.slice(0,2).flat(),calendar.events);
+export const calendarStale=(now=new Date())=>!calendar.fetchedAtUtc||now.getTime()-Date.parse(calendar.fetchedAtUtc)>24*3600000;
 export const easternDate=(date=new Date())=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(date).map(x=>[x.type,x.value]));return p.year+'-'+p.month+'-'+p.day};
 export const offsetDay=(date:string,offset:number)=>{const d=new Date(date+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+offset);return d.toISOString().slice(0,10)};
 export const monday=(date:string)=>offsetDay(date,-((new Date(date+'T00:00:00Z').getUTCDay()+6)%7));
