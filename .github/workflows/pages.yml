@@ -54,10 +54,16 @@ jobs:
           sparse-checkout: |
             exports
             readiness/latest.json
+            activities
+            fit
           sparse-checkout-cone-mode: false
       - name: Normalize and validate data
         if: steps.source.outputs.enabled == 'true'
         run: node scripts/normalize-garmin.mjs .garmin-source src/data/garmin.json
+      - name: Decode and validate FIT activity details
+        id: fit
+        if: steps.source.outputs.enabled == 'true'
+        run: node scripts/fit-detail.mjs .garmin-source src/data/garmin.json src/data/activity-details.json
       - name: Remove private source before build
         if: always() && steps.gate.outputs.ready == 'true'
         run: rm -rf .garmin-source
