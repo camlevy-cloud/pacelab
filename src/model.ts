@@ -5,6 +5,9 @@ export type Decision = 'pending'|'declined'|'approved';
 export const metersPerMile=1609.344;
 export const miles=(meters:number)=>meters/metersPerMile;
 export const round=(x:number,n=2)=>Math.round((x+Number.EPSILON)*10**n)/10**n;
+// Display precision only: keep original observations and calculations unchanged.
+const displayFormatter = new Intl.NumberFormat('en-US',{maximumFractionDigits:1,minimumFractionDigits:0,useGrouping:false});
+export const displayNumber=(value:number|null|undefined)=>value==null||!Number.isFinite(value)?'—':displayFormatter.format(value===0?0:value);
 export const pace=(a:Activity)=>{if(a.sport!=='running'||a.meters<=0)return '—';const s=Math.round(a.seconds/miles(a.meters));return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}/mi`};
 export const duration=(s:number)=>`${Math.floor(s/3600)}:${String(Math.floor(s%3600/60)).padStart(2,'0')}:${String(Math.round(s%60)).padStart(2,'0')}`;
 export const weekProgress=(plan:Workout[],acts:Activity[])=>{const dates=new Set(plan.map(w=>w.date));const completed=acts.filter(a=>a.sport==='running'&&dates.has(a.date));const planned=round(plan.reduce((s,w)=>s+w.miles,0));const actual=round(completed.reduce((s,a)=>s+miles(a.meters),0));return {planned,actual,remaining:round(Math.max(0,planned-actual)),percent:planned?Math.round(actual/planned*100):null,runs:completed.length,plannedRuns:plan.filter(w=>w.miles>0).length}};
