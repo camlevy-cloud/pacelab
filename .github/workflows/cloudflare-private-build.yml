@@ -1,7 +1,7 @@
-name: Build private PaceLab Worker
+name: Build interactive PaceLab Worker
 on:
   push:
-    branches: [cloudflare-private-dashboard]
+    branches: [cloudflare-interactive-coach]
 permissions:
   contents: read
 jobs:

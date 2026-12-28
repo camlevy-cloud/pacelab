@@ -1,4 +1,4 @@
-// PaceLab read-only authentication prototype. No workout mutation endpoints.
+// PaceLab authenticated coaching interface. Writes disabled unless explicitly configured.
 const ORIGIN = "https://pacelab.camlevy.workers.dev";
 const CALLBACK = ORIGIN + "/auth/callback";
 const REPO = "camlevy-cloud/garmin-training-data";
@@ -86,7 +86,7 @@ function escape(s) {
   return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 }
 function page(title,body,status=200,cookies=[]) {
-  return response('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PaceLab | '+escape(title)+'</title><style>:root{color-scheme:light dark;font-family:system-ui,sans-serif}body{margin:0;background:#f1f5f2;color:#18352b}main{max-width:500px;margin:auto;padding:30px 20px}section{border:1px solid #d9e4dc;background:white;border-radius:20px;padding:24px;margin:20px 0}h1{font-size:30px;letter-spacing:-1px}p{line-height:1.55}a,button{display:block;background:#167755;color:white;text-decoration:none;border:0;border-radius:10px;padding:13px 18px;text-align:center;font:inherit;font-weight:650;cursor:pointer}small{color:#52665b}@media(prefers-color-scheme:dark){body{background:#101c18;color:#edf5ef}section{background:#1c2b24;border-color:#38483d}small{color:#a8bbaf}}</style><main><small>PACELAB / AUTHENTICATION PROTOTYPE</small><h1>'+escape(title)+'</h1><section>'+body+'</section><small>Read-only prototype. No training changes, approvals or publishing.</small></main></html>',status,cookies);
+  return response('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PaceLab | '+escape(title)+'</title><style>:root{color-scheme:light dark;font-family:system-ui,sans-serif}body{margin:0;background:#f1f5f2;color:#18352b}main{max-width:500px;margin:auto;padding:30px 20px}section{border:1px solid #d9e4dc;background:white;border-radius:20px;padding:24px;margin:20px 0}h1{font-size:30px;letter-spacing:-1px}p{line-height:1.55}a,button{display:block;background:#167755;color:white;text-decoration:none;border:0;border-radius:10px;padding:13px 18px;text-align:center;font:inherit;font-weight:650;cursor:pointer}small{color:#52665b}@media(prefers-color-scheme:dark){body{background:#101c18;color:#edf5ef}section{background:#1c2b24;border-color:#38483d}small{color:#a8bbaf}}</style><main><small>PACELAB / AUTHENTICATION PROTOTYPE</small><h1>'+escape(title)+'</h1><section>'+body+'</section><small>Private dashboard. No direct Garmin access; coaching controls may be disabled.</small></main></html>',status,cookies);
 }
 const clearState=()=>cookie(STATE,"",0);
 const clearSession=()=>cookie(SESSION,"",0);
@@ -110,6 +110,157 @@ async function verify(token) {
   if(index.schemaVersion!==1||index.executionAuthority!=="none"||!Array.isArray(index.requests))throw Error("Mailbox not verified");
   return {login:user.login,count:index.requests.length};
 }
+
+const COACH_BASE="/repos/"+REPO;
+const MARKER="PACELAB AUTO ADD";
+const CONSENT="I confirm no Runna run on the target date; publish only after my exact approval.";
+const FORM_CONSENT="There is no Runna run on this date. Send the workout to Garmin only after I approve it.";
+const ORIGINAL="No scheduled Runna run on this date; athlete confirms addition.";
+const EXCLUDED=new Set(["issue-3","issue-4"]);
+const SHA=/^[a-f0-9]{64}$/;
+const ID=/^issue-([1-9]\d{0,11})$/;
+const enabled=env=>env.COACH_WRITES_ENABLED==="true";
+const plain=x=>x&&typeof x==="object"&&!Array.isArray(x);
+const dateOK=x=>typeof x==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(x)&&Number.isFinite(Date.parse(x+"T00:00:00Z"))&&new Date(x+"T00:00:00Z").toISOString().slice(0,10)===x;
+const eastern=()=>{const p=Object.fromEntries(new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date()).map(x=>[x.type,x.value]));return p.year+"-"+p.month+"-"+p.day;};
+const days=(a,b)=>(Date.parse(b+"T00:00:00Z")-Date.parse(a+"T00:00:00Z"))/86400000;
+const fresh=x=>typeof x==="string"&&Number.isFinite(Date.parse(x))&&Date.now()-Date.parse(x)>=0&&Date.now()-Date.parse(x)<=86400000;
+const canonical=x=>Array.isArray(x)?"["+x.map(canonical).join(",")+"]":plain(x)?"{"+Object.keys(x).sort().map(k=>JSON.stringify(k)+":"+canonical(x[k])).join(",")+"}":JSON.stringify(x);
+async function digest(x){return Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",enc.encode(canonical(x))))).map(v=>v.toString(16).padStart(2,"0")).join("");}
+const coachJSON=(value,status=200)=>{const h=headers();h.set("Content-Type","application/json; charset=utf-8");return new Response(JSON.stringify(value),{status,headers:h});};
+class CoachError extends Error{constructor(status,message){super(message);this.status=status;}}
+function check(ok,message,status=409){if(!ok)throw new CoachError(status,message);}
+async function ghCoach(token,path,{method="GET",body,raw=false,missing=false}={}){
+  const r=await fetch("https://api.github.com"+COACH_BASE+path,{method,redirect:"error",cache:"no-store",headers:{"Authorization":"Bearer "+token,"Accept":raw?"application/vnd.github.raw+json":"application/vnd.github+json","User-Agent":"PaceLab-coach","X-GitHub-Api-Version":"2026-03-10",...(body?{"Content-Type":"application/json"}:{})},...(body?{body:JSON.stringify(body)}:{})});
+  if(missing&&r.status===404)return null;
+  if(!r.ok)throw new CoachError(503,method==="GET"?"Private coaching records unavailable.":"GitHub did not confirm the write. Check your requests before trying again.");
+  return r.json();
+}
+const record=(token,path,missing=false)=>ghCoach(token,"/contents/"+path+"?ref=main",{raw:true,missing});
+const liveIssue=(token,n)=>ghCoach(token,"/issues/"+n);
+const rowID=r=>plain(r)&&ID.test(r.requestId)&&r.issue===Number(ID.exec(r.requestId)[1])&&r.executionAuthority==="none";
+async function listIndex(token){const idx=await record(token,"mailbox/index.json");check(idx.schemaVersion===1&&idx.executionAuthority==="none"&&Array.isArray(idx.requests),"Mailbox unavailable",503);return idx.requests.filter(rowID);}
+function fields(body){
+ const out={};
+ for(const part of String(body||"").split(/^### /m).slice(1)){
+  const i=part.indexOf("\n");const k=(i<0?part:part.slice(0,i)).trim();
+  check(!Object.hasOwn(out,k),"Duplicate issue fields");
+  out[k]=(i<0?"":part.slice(i+1)).trim();
+ }
+ return out;
+}
+const normalized=f=>f["Request type"]==="workout_request"&&f["Workout delivery"]==="- [x] "+FORM_CONSENT?MARKER+"\n"+CONSENT+"\n"+(f.Message||""):f.Message||"";
+const optIn=m=>typeof m==="string"&&m.startsWith(MARKER+"\n"+CONSENT+"\n");
+const cleanMessage=m=>optIn(m)?m.split("\n").slice(2).join("\n"):m;
+const synthetic=x=>/\b(synthetic|fictional|imaginary|dry.run|test only)\b/i.test(x||"");
+function issueOwner(issue,n){return issue.number===n&&issue.user?.id===OWNER_ID&&!issue.pull_request&&issue.title?.startsWith("[PaceLab]");}
+function autoEligible(req,review,cfg){return req.kind==="workout_request"&&optIn(req.message)&&!synthetic(req.message)&&!synthetic(review.response)&&!EXCLUDED.has(req.requestId)&&cfg?.schemaVersion===1&&cfg.enabled===true&&cfg.mode==="approved_additions_only"&&cfg.approvalRequired===true&&Array.isArray(cfg.excludedRequestIds)&&cfg.excludedRequestIds.join(",")==="issue-3,issue-4"&&Date.parse(req.createdAtUtc)>=Date.parse(cfg.requestCreatedAfterUtc)&&review.proposal?.original===ORIGINAL;}
+async function loadReview(token,id){
+ const match=ID.exec(id);check(match,"Invalid request",400);const n=Number(match[1]);
+ const rows=await listIndex(token),row=rows.find(x=>x.requestId===id);check(row,"Request has not reached the mailbox yet.",404);
+ const req=await record(token,"mailbox/requests/"+id+".json");
+ const {digest:rd,...rest}=req;
+ check(req.schemaVersion===1&&req.requestId===id&&req.sourceIssue===n&&req.actorId===OWNER_ID&&req.source==="private_github_issue"&&req.executionAuthority==="none"&&req.state==="pending"&&SHA.test(rd)&&await digest(rest)===rd,"Request integrity could not be verified.");
+ const issue=await liveIssue(token,n);
+ check(issueOwner(issue,n)&&issue.created_at===req.createdAtUtc,"Request owner mismatch");
+ const f=fields(issue.body);
+ check(f["Request type"]===req.kind&&(f["Target date"]||null)===req.targetDate&&normalized(f)===req.message,"Request was edited; open GitHub for review.");
+ let review=null,decision=null,cfg=null;
+ if(row.latestVersion!==null){
+  const v=row.latestVersion;check(Number.isInteger(v)&&v>=1&&v<=9999&&SHA.test(row.latestDigest),"Invalid review reference");
+  const file="v"+String(v).padStart(4,"0")+".json";
+  review=await record(token,"mailbox/reviews/"+id+"/"+file);
+  check(review.schemaVersion===1&&review.requestId===id&&review.requestDigest===rd&&review.version===v&&review.executionAuthority==="none"&&await digest(review)===row.latestDigest,"Review integrity could not be verified.");
+  decision=await record(token,"mailbox/decisions/"+id+"/"+file,true);
+  if(decision)check(decision.requestId===id&&decision.version===v&&decision.reviewDigest===row.latestDigest&&decision.actorId===OWNER_ID&&decision.executionAuthority==="none","Decision integrity could not be verified.");
+  cfg=await record(token,"mailbox/general-coaching.json");
+ }
+ return {row,req,issue,review,decision,cfg};
+}
+async function eligibleDate(token,date){
+ const today=eastern();check(dateOK(date)&&days(today,date)>=1&&days(today,date)<=7,"Automatic delivery is only available tomorrow through seven days ahead.");
+ const cal=await record(token,"calendar/latest.json"),ctx=await record(token,"coaching-context/latest.json");
+ check(cal.schemaVersion===1&&cal.source==="garmin-ics"&&fresh(cal.fetchedAtUtc)&&fresh(ctx.sourceSyncAtUtc)&&canonical(ctx.calendar)===canonical(cal)&&Array.isArray(cal.events)&&cal.events.length>0,"Current training or calendar data is unavailable. Try review-only.");
+ const dates=cal.events.map(e=>e.date).sort();check(dates.every(dateOK)&&date>=dates[0]&&date<=dates.at(-1)&&!dates.includes(date),"Date is outside verified calendar coverage or already has a Runna workout.");
+}
+async function latestOwnerComments(token,n){
+ const out=[];
+ for(let p=1;p<=5;p++){
+  const rows=await ghCoach(token,"/issues/"+n+"/comments?per_page=100&page="+p);
+  check(Array.isArray(rows),"Comments unavailable",503);out.push(...rows);
+  if(rows.length<100)return out;
+ }
+ throw new CoachError(409,"Comment history too large; use the private mailbox.");
+}
+function textInput(x,max){return typeof x==="string"&&x.trim().length>=3&&Array.from(x.trim()).length<=max&&!/[\u0000-\u0008\u000b-\u001f\u007f]/.test(x)&&!/^### /m.test(x);}
+async function bodyJSON(req,session){
+ check(req.headers.get("Origin")===ORIGIN&&req.headers.get("X-PaceLab-CSRF")===session.csrf,"Request origin or session confirmation invalid.",403);
+ check((req.headers.get("Content-Type")||"").split(";")[0]==="application/json","Expected JSON.",415);
+ const len=Number(req.headers.get("Content-Length")||0);check(len<=10000,"Request too large.",413);
+ const text=await req.text();check(text.length<=10000,"Request too large.",413);
+ let body;try{body=JSON.parse(text);}catch{throw new CoachError(400,"Invalid request.");}check(plain(body),"Invalid request.",400);return body;
+}
+async function coachRoute(req,env,session,url){
+ const token=session.token,path=url.pathname;
+ if(req.method==="GET"&&path==="/api/coach"){
+  const rows=await listIndex(token);
+  return coachJSON({writesEnabled:enabled(env),csrf:session.csrf,requests:rows.slice().sort((a,b)=>b.issue-a.issue).slice(0,50)});
+ }
+ if(req.method==="GET"&&path==="/api/coach/review"){
+  const {row,req:stored,issue,review,decision,cfg}=await loadReview(token,url.searchParams.get("id")||"");
+  const auto=!!review&&autoEligible(stored,review,cfg);
+  // Status evidence is never inferred from approved_manual, calendar or issue title.
+  let receipt=null;
+  if(row.state==="approved_manual"&&auto){
+   const observed=await record(token,"mailbox/delivery/"+row.requestId+".json",true);
+   if(observed&&observed.schemaVersion===1&&observed.requestId===row.requestId&&observed.version===row.latestVersion&&observed.reviewDigest===row.latestDigest&&["queued","publishing","failed","intervals_verified"].includes(observed.status)&&typeof observed.observedAtUtc==="string"&&Number.isFinite(Date.parse(observed.observedAtUtc))&&/^https:\/\/github\.com\/camlevy-cloud\/garmin-training-sync\/actions\/runs\/[1-9]\d*$/.test(observed.runUrl||""))receipt=observed;
+  }
+  return coachJSON({row,message:cleanMessage(stored.message),issueOpen:issue.state==="open",review,decision:decision?{decision:decision.decision,createdAtUtc:decision.createdAtUtc}:null,autoDelivery:auto,receipt,writesEnabled:enabled(env)&&!EXCLUDED.has(row.requestId)});
+ }
+ check(req.method==="POST"&&["/api/coach/request","/api/coach/decision"].includes(path),"Not found",404);
+ check(enabled(env),"In-app writes are disabled until live validation is complete.",403);
+ const input=await bodyJSON(req,session);
+ if(path==="/api/coach/request"){
+  check(dateOK(input.date)&&input.date>=eastern()&&textInput(input.message,1800)&&typeof input.autoDelivery==="boolean"&&/^[a-f0-9-]{36}$/.test(input.nonce||""),"Invalid date or request text.",400);
+  const message=input.message.trim();check(!optIn(message)&&!/^PACELAB /m.test(message),"Use ordinary request text and the delivery checkbox.",400);
+  if(input.autoDelivery){check(!synthetic(message),"Test requests cannot opt into Garmin delivery.",400);await eligibleDate(token,input.date);}
+  // Check recent issues before writing. No retries after an ambiguous POST.
+  const issues=await ghCoach(token,"/issues?state=all&sort=created&direction=desc&per_page=100");
+  check(Array.isArray(issues),"Could not check existing requests.",503);
+  const marker="<!-- pacelab-client:"+input.nonce+" -->";
+  const duplicate=issues.find(i=>issueOwner(i,i.number)&&String(i.body||"").startsWith(marker+"\n"));
+  if(duplicate)return coachJSON({issue:duplicate.number,duplicate:true},200);
+  if(input.autoDelivery)check(!issues.some(i=>issueOwner(i,i.number)&&i.state==="open"&&fields(i.body)["Target date"]===input.date&&optIn(normalized(fields(i.body)))),"An open automatic addition already exists for this date.");
+  const body=marker+"\n\n### Request type\n\nworkout_request\n\n### Target date\n\n"+input.date+"\n\n### Message\n\n"+message+"\n\n### Workout delivery\n\n- ["+(input.autoDelivery?"x":" ")+"] "+FORM_CONSENT;
+  const created=await ghCoach(token,"/issues",{method:"POST",body:{title:"[PaceLab] Workout request — "+input.date,body}});
+  check(Number.isSafeInteger(created.number)&&issueOwner(created,created.number)&&created.body===body,"GitHub write outcome needs manual verification.",503);
+  return coachJSON({issue:created.number,duplicate:false},201);
+ }
+ check(ID.test(input.id||"")&&Number.isInteger(input.version)&&SHA.test(input.digest||"")&&["approve","revise","reject"].includes(input.decision),"Invalid decision.",400);
+ check(!EXCLUDED.has(input.id),"Historical test requests cannot be changed.");
+ const {row,req:stored,issue,review,decision,cfg}=await loadReview(token,input.id);
+ check(issue.state==="open"&&row.state==="proposal_pending"&&!decision&&review?.proposal&&row.latestVersion===input.version&&row.latestDigest===input.digest,"Proposal changed or has already been decided. Refresh first.");
+ const auto=autoEligible(stored,review,cfg);
+ // A legacy auto-opt-in without verified eligible proposal must never be approved here.
+ if(input.decision==="approve"&&optIn(stored.message)){
+  check(auto&&input.confirmDelivery===true,"Automatic delivery needs explicit confirmation of this exact proposal.");
+  check(fresh(review.createdAtUtc)&&fresh(review.context?.sourceSyncAtUtc)&&fresh(review.context?.calendarFetchedAtUtc)&&review.proposal.targetDate===stored.targetDate,"Review or supporting data is stale. Request a revision.");
+  await eligibleDate(token,stored.targetDate);
+ }else if(input.decision==="approve"){check(input.confirmDelivery===false,"Review-only approval cannot authorize delivery.",400);}
+ const note=input.decision==="revise"?input.note?.trim():"";
+ if(input.decision==="revise")check(textInput(note,2000),"Describe what you want changed.",400);
+ const command="PACELAB "+input.decision.toUpperCase()+" v"+input.version+" "+input.digest+(note?"\n"+note:"");
+ const comments=await latestOwnerComments(token,row.issue);
+ check(!comments.some(c=>c.user?.id===OWNER_ID&&new RegExp("^PACELAB (APPROVE|REJECT|REVISE) v"+input.version+" "+input.digest+"(?:\\s|$)").test(c.body||"")),"A decision was already submitted. Refresh the mailbox.");
+ const again=await listIndex(token);const current=again.find(r=>r.requestId===input.id);
+ check(current?.state==="proposal_pending"&&current.latestVersion===input.version&&current.latestDigest===input.digest,"Proposal changed. Refresh first.");
+ const latest=await liveIssue(token,row.issue);
+ check(issueOwner(latest,row.issue)&&latest.state==="open"&&latest.body===issue.body,"Request changed. Refresh first.");
+ const posted=await ghCoach(token,"/issues/"+row.issue+"/comments",{method:"POST",body:{body:command}});
+ check(posted.user?.id===OWNER_ID&&posted.body===command&&Number.isSafeInteger(posted.id),"Comment outcome needs manual verification.",503);
+ return coachJSON({issue:row.issue,commentId:posted.id,decision:input.decision,recorded:false},201);
+}
+
 function configured(env) {
   return typeof env.GITHUB_CLIENT_ID==="string"&&env.GITHUB_CLIENT_ID.length>10&&typeof env.GITHUB_CLIENT_SECRET==="string"&&env.GITHUB_CLIENT_SECRET.length>20&&typeof env.SESSION_SECRET==="string";
 }
@@ -117,9 +268,9 @@ export default {
   async fetch(req,env) {
     const url=new URL(req.url);
     if(url.origin!==ORIGIN)return response("Not found",404);
-    if(req.method!=="GET"&&!(req.method==="POST"&&url.pathname==="/auth/logout"))return response("Method not allowed",405);
+    if(req.method!=="GET"&&!(req.method==="POST"&&["/auth/logout","/api/coach/request","/api/coach/decision"].includes(url.pathname)))return response("Method not allowed",405);
     if(req.method==="GET"&&url.pathname!=="/"&&Object.hasOwn(ASSETS,url.pathname))return asset(url.pathname);
-    if(!["/","/account","/api/dashboard","/auth/start","/auth/callback","/auth/logout"].includes(url.pathname))return response("Not found",404);
+    if(!["/","/account","/api/dashboard","/api/coach","/api/coach/review","/api/coach/request","/api/coach/decision","/auth/start","/auth/callback","/auth/logout"].includes(url.pathname))return response("Not found",404);
     try {
       if(!configured(env))return page("Setup incomplete","<p>Check the three configured Worker bindings.</p>",503);
       await key(env);
@@ -157,14 +308,15 @@ export default {
       }
       const session=await unseal(env,"session",readCookie(req,SESSION));
       if(!session||session.owner!==OWNER_ID||typeof session.csrf!=="string"||!/^ghu_[A-Za-z0-9_]+$/.test(session.token||""))
-        return url.pathname==="/api/dashboard"?apiError(401,"Sign in required."):signin(undefined,200,[clearSession()]);
+        return url.pathname.startsWith("/api/")?apiError(401,"Sign in required."):signin(undefined,200,[clearSession()]);
       const result=await verify(session.token);
       if(url.pathname==="/api/dashboard")return await dashboard(session.token);
+      if(url.pathname.startsWith("/api/coach"))return await coachRoute(req,env,session,url);
       if(url.pathname==="/"&&Object.hasOwn(ASSETS,"/"))return asset("/");
       return page("Connected", "<p>Signed in as <strong>"+escape(result.login)+"</strong></p><p>✓ Authenticated GitHub owner<br>✓ Private training repository accessible<br>✓ Coaching mailbox readable</p><p>Requests in private index: "+result.count+"</p><p><a href=\"/\">Open dashboard</a></p><form method=\"post\" action=\"/auth/logout\"><input type=\"hidden\" name=\"csrf\" value=\""+escape(session.csrf)+"\"><button type=\"submit\">Sign out</button></form>");
-    } catch {
+    } catch (e) {
       // Never echo provider errors, secrets, token responses, or callback URL.
-      if(url.pathname==="/api/dashboard")return apiError(503,"Private connection could not be verified.");
+      if(url.pathname.startsWith("/api/"))return e instanceof CoachError?apiError(e.status,e.message):apiError(503,"Private connection could not be verified. If you submitted a request, check the mailbox before retrying.");
       return signin("Connection could not be verified. Check the app installation, callback and Worker settings, then sign in again.",503,[clearState(),clearSession()]);
     }
   }
