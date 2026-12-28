@@ -1,0 +1,4861 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-28",
+  "sourceSyncAtUtc": "2026-12-28T05:24:29.412Z",
+  "sourceCoverage": {
+    "start": "2025-12-29",
+    "end": "2026-12-28"
+  },
+  "sources": {
+    "garmin_activities": "2026-12-28T05:24:29.412Z",
+    "garmin_hrv": "2026-12-28T05:24:29.412Z",
+    "garmin_sleep": "2026-12-28T05:24:29.412Z",
+    "garmin_daily_wellness": "2026-12-28T05:24:29.412Z",
+    "garmin_body_battery": "2026-12-28T05:24:29.412Z",
+    "garmin_vo2max": "2026-12-28T05:24:29.412Z"
+  },
+  "activities": [
+    {
+      "id": "2026-12-27-1",
+      "date": "2026-12-27",
+      "name": "Run",
+      "sport": "running",
+      "meters": 14491.06,
+      "seconds": 4073.227,
+      "averageHR": 171,
+      "gainM": 16
+    },
+    {
+      "id": "2026-12-26-1",
+      "date": "2026-12-26",
+      "name": "Run",
+      "sport": "running",
+      "meters": 6445.2,
+      "seconds": 2080.968,
+      "averageHR": 143,
+      "gainM": 18
+    },
+    {
+      "id": "2026-12-25-1",
+      "date": "2026-12-25",
+      "name": "Run",
+      "sport": "running",
+      "meters": 7310.46,
+      "seconds": 2033.374,
+      "averageHR": 167,
+      "gainM": 39
+    },
+    {
+      "id": "2026-12-24-1",
+      "date": "2026-12-24",
+      "name": "Skating / hockey",
+      "sport": "hockey",
+      "meters": 0,
+      "seconds": 3229.478,
+      "averageHR": 103,
+      "gainM": null
+    },
+    {
+      "id": "2026-12-23-1",
+      "date": "2026-12-23",
+      "name": "Skating / hockey",
+      "sport": "hockey",
+      "meters": 0,
+      "seconds": 6341.615,
+      "averageHR": 110,
+      "gainM": null
+    },
+    {
+      "id": "2026-12-22-1",
+      "date": "2026-12-22",
+      "name": "Run",
+      "sport": "running",
+      "meters": 11271.52,
+      "seconds": 3390.702,
+      "averageHR": 155,
+      "gainM": 15
+    },
+    {
+      "id": "2026-12-20-1",
+      "date": "2026-12-20",
+      "name": "Run",
+      "sport": "running",
+      "meters": 14492.85,
+      "seconds": 3935.689,
+      "averageHR": 167,
+      "gainM": 19
+    },
+    {
+      "id": "2026-12-18-1",
+      "date": "2026-12-18",
+      "name": "Run",
+      "sport": "running",
+      "meters": 7885.04,
+      "seconds": 2438.657,
+      "averageHR": 157,
+      "gainM": 20
+    },
+    {
+      "id": "2026-12-17-1",
+      "date": "2026-12-17",
+      "name": "Run",
+      "sport": "running",
+      "meters": 8284.69,
+      "seconds": 2456.132,
+      "averageHR": 151,
+      "gainM": 28
+    },
+    {
+      "id": "2026-12-15-1",
+      "date": "2026-12-15",
+      "name": "Run",
+      "sport": "running",
+      "meters": 6701.58,
+      "seconds": 1906.643,
+      "averageHR": 160,
+      "gainM": 16
+    },
+    {
+      "id": "2026-12-13-1",
+      "date": "2026-12-13",
+      "name": "Run",
+      "sport": "running",
+      "meters": 9668.96,
+      "seconds": 2925.078,
+      "averageHR": 155,
+      "gainM": 16
+    },
+    {
+      "id": "2026-12-12-1",
+      "date": "2026-12-12",
+      "name": "Run",
+      "sport": "running",
+      "meters": 11987.25,
+      "seconds": 3672.128,
+      "averageHR": 156,
+      "gainM": 22
+    },
+    {
+      "id": "2026-12-11-1",
+      "date": "2026-12-11",
+      "name": "Skating / hockey",
+      "sport": "hockey",
+      "meters": 0,
+      "seconds": 10800,
+      "averageHR": null,
+      "gainM": null
+    },
+    {
+      "id": "2026-12-10-1",
+      "date": "2026-12-10",
+      "name": "Run",
+      "sport": "running",
+      "meters": 11277.32,
+      "seconds": 3179.183,
+      "averageHR": 169,
+      "gainM": 18
+    },
+    {
+      "id": "2026-12-09-1",
+      "date": "2026-12-09",
+      "name": "Run",
+      "sport": "running",
+      "meters": 8134.56,
+      "seconds": 2206.381,
+      "averageHR": 170,
+      "gainM": 36
+    },
+    {
+      "id": "2026-12-05-1",
+      "date": "2026-12-05",
+      "name": "Treadmill run",
+      "sport": "running",
+      "meters": 5843.28,
+      "seconds": 1749.75,
+      "averageHR": 142,
+      "gainM": null
+    },
+    {
+      "id": "2026-12-05-2",
+      "date": "2026-12-05",
+      "name": "Run",
+      "sport": "running",
+      "meters": 5439.45,
+      "seconds": 2087.097,
+      "averageHR": 127,
+      "gainM": 30
+    },
+    {
+      "id": "2026-12-03-1",
+      "date": "2026-12-03",
+      "name": "Run",
+      "sport": "running",
+      "meters": 12883.37,
+      "seconds": 3376.473,
+      "averageHR": 173,
+      "gainM": 44
+    },
+    {
+      "id": "2026-11-28-1",
+      "date": "2026-11-28",
+      "name": "Run",
+      "sport": "running",
+      "meters": 19318.75,
+      "seconds": 5399.975,
+      "averageHR": 168,
+      "gainM": 68
+    },
+    {
+      "id": "2026-11-25-1",
+      "date": "2026-11-25",
+      "name": "Run",
+      "sport": "running",
+      "meters": 5220.28,
+      "seconds": 1870.651,
+      "averageHR": 140,
+      "gainM": 9
+    },
+    {
+      "id": "2026-11-22-1",
+      "date": "2026-11-22",
+      "name": "Run",
+      "sport": "running",
+      "meters": 16100.99,
+      "seconds": 5125.852,
+      "averageHR": 151,
+      "gainM": 230
+    },
+    {
+      "id": "2026-11-21-1",
+      "date": "2026-11-21",
+      "name": "Treadmill run",
+      "sport": "running",
+      "meters": 4835.65,
+      "seconds": 1391.066,
+      "averageHR": 150,
+      "gainM": null
+    },
+    {
+      "id": "2026-11-18-1",
+      "date": "2026-11-18",
+      "name": "Run",
+      "sport": "running",
+      "meters": 19317.93,
+      "seconds": 5367.901,
+      "averageHR": 162,
+      "gainM": 41
+    },
+    {
+      "id": "2026-11-15-1",
+      "date": "2026-11-15",
+      "name": "Treadmill run",
+      "sport": "running",
+      "meters": 16898.109,
+      "seconds": 4857.359,
+      "averageHR": 151,
+      "gainM": null
+    },
+    {
+      "id": "2026-11-14-1",
+      "date": "2026-11-14",
+      "name": "Run",
+      "sport": "running",
+      "meters": 8188.83,
+      "seconds": 2505.959,
+      "averageHR": 153,
+      "gainM": 40
+    },
+    {
+      "id": "2026-11-13-1",
+      "date": "2026-11-13",
+      "name": "Skating / hockey",
+      "sport": "hockey",
+      "meters": 0,
+      "seconds": 4105.41,
+      "averageHR": 122,
+      "gainM": null
+    },
+    {
+      "id": "2026-11-12-1",
+      "date": "2026-11-12",
+      "name": "Treadmill run",
+      "sport": "running",
+      "meters": 8046.72,
+      "seconds": 2245.293,
+      "averageHR": 158,
+      "gainM": null
+    },
+    {
+      "id": "2026-11-10-1",
+      "date": "2026-11-10",
+      "name": "Treadmill run",
+      "sport": "running",
+      "meters": 8046.72,
+      "seconds": 2652.928,
+      "averageHR": 139,
+      "gainM": null
+    },
+    {
+      "id": "2026-11-08-1",
+      "date": "2026-11-08",
+      "name": "Run",
+      "sport": "running",
+      "meters": 16100.49,
+      "seconds": 5814.446,
+      "averageHR": 140,
+      "gainM": 61
+    },
+    {
+      "id": "2026-11-07-1",
+      "date": "2026-11-07",
+      "name": "Run",
+      "sport": "running",
+      "meters": 8091.38,
+      "seconds": 2415.553,
+      "averageHR": 154,
+      "gainM": 36
+    },
+    {
+      "id": "2026-11-06-1",
+      "date": "2026-11-06",
+      "name": "Run",
+      "sport": "running",
+      "meters": 8394.22,
+      "seconds": 2529.118,
+      "averageHR": 153,
+      "gainM": 25
+    },
+    {
+      "id": "2026-11-04-1",
+      "date": "2026-11-04",
+      "name": "Run",
+      "sport": "running",
+      "meters": 11274.75,
+      "seconds": 3459.717,
+      "averageHR": 148,
+      "gainM": 36
+    },
+    {
+      "id": "2026-11-01-1",
+      "date": "2026-11-01",
+      "name": "Run",
+      "sport": "running",
+      "meters": 16120.38,
+      "seconds": 4587.713,
+      "averageHR": 166,
+      "gainM": 47
+    },
+    {
+      "id": "2026-10-31-1",
+      "date": "2026-10-31",
+      "name": "Run",
+      "sport": "running",
+      "meters": 8977.71,
+      "seconds": 2574.72,
+      "averageHR": 170,
+      "gainM": 24
+    },
+    {
+      "id": "2026-10-30-1",
+      "date": "2026-10-30",
+      "name": "Run",
+      "sport": "running",
+      "meters": 7758.38,
+      "seconds": 2448.411,
+      "averageHR": 151,
+      "gainM": 40
+    },
+    {
+      "id": "2026-10-28-1",
+      "date": "2026-10-28",
+      "name": "Run",
+      "sport": "running",
+      "meters": 6450.86,
+      "seconds": 1967.951,
+      "averageHR": 152,
+      "gainM": 25
+    },
+    {
+      "id": "2026-10-24-1",
+      "date": "2026-10-24",
+      "name": "Run",
+      "sport": "running",
+      "meters": 8632.6,
+      "seconds": 2621.141,
+      "averageHR": 161,
+      "gainM": 25
+    },
+    {
+      "id": "2026-10-23-1",
+      "date": "2026-10-23",
+      "name": "Run",
+      "sport": "running",
+      "meters": 9997.44,
+      "seconds": 2945.023,
+      "averageHR": 154,
+      "gainM": 45
+    },
+    {
+      "id": "2026-10-21-1",
+      "date": "2026-10-21",
+      "name": "Run",
+      "sport": "running",
+      "meters": 16107.2,
+      "seconds": 4672.959,
+      "averageHR": 164,
+      "gainM": 46
+    },
+    {
+      "id": "2026-10-18-1",
+      "date": "2026-10-18",
+      "name": "Run",
+      "sport": "running",
+      "meters": 6440.48,
+      "seconds": 1941.344,
+      "averageHR": 165,
+      "gainM": 27
+    },
+    {
+      "id": "2026-10-17-1",
+      "date": "2026-10-17",
+      "name": "Run",
+      "sport": "running",
+      "meters": 8059.34,
+      "seconds": 2280.608,
+      "averageHR": 175,
+      "gainM": 23
+    },
+    {
+      "id": "2026-10-14-1",
+      "date": "2026-10-14",
+      "name": "Run",
+      "sport": "running",
+      "meters": 1617.49,
+      "seconds": 397.985,
+      "averageHR": 155,
+      "gainM": 16
+    },
+    {
+      "id": "2026-10-07-1",
+      "date": "2026-10-07",
+      "name": "Run",
+      "sport": "running",
+      "meters": 5877.86,
+      "seconds": 1711.137,
+      "averageHR": 172,
+      "gainM": 35
+    },
+    {
+      "id": "2026-10-03-1",
+      "date": "2026-10-03",
+      "name": "Run",
+      "sport": "running",
+      "meters": 10019.85,
+      "seconds": 2848.426,
+      "averageHR": 174,
+      "gainM": 28
+    },
+    {
+      "id": "2026-10-02-1",
+      "date": "2026-10-02",
+      "name": "Run",
+      "sport": "running",
+      "meters": 6754.39,
+      "seconds": 2149.1,
+      "averageHR": 159,
+      "gainM": 21
+    },
+    {
+      "id": "2026-09-25-1",
+      "date": "2026-09-25",
+      "name": "Run",
+      "sport": "running",
+      "meters": 7031.8,
+      "seconds": 2313.531,
+      "averageHR": 151,
+      "gainM": 26
+    },
+    {
+      "id": "2026-09-23-1",
+      "date": "2026-09-23",
+      "name": "Run",
+      "sport": "running",
+      "meters": 5292.82,
+      "seconds": 2143.091,
+      "averageHR": 122,
+      "gainM": 31
+    },
+    {
+      "id": "2026-09-19-1",
+      "date": "2026-09-19",
+      "name": "Run",
+      "sport": "running",
+      "meters": 8198.78,
+      "seconds": 2770.537,
+      "averageHR": 154,
+      "gainM": 19
+    },
+    {
+      "id": "2026-09-12-1",
+      "date": "2026-09-12",
+      "name": "Run",
+      "sport": "running",
+      "meters": 10214.96,
+      "seconds": 3001.013,
+      "averageHR": 170,
+      "gainM": 25
+    },
+    {
+      "id": "2026-09-11-1",
+      "date": "2026-09-11",
+      "name": "Run",
+      "sport": "running",
+      "meters": 6698.09,
+      "seconds": 2037.199,
+      "averageHR": 163,
+      "gainM": 23
+    },
+    {
+      "id": "2026-08-31-1",
+      "date": "2026-08-31",
+      "name": "Run",
+      "sport": "running",
+      "meters": 4993.42,
+      "seconds": 1408.827,
+      "averageHR": 168,
+      "gainM": 16
+    },
+    {
+      "id": "2026-08-29-1",
+      "date": "2026-08-29",
+      "name": "Run",
+      "sport": "running",
+      "meters": 8053.16,
+      "seconds": 2369.393,
+      "averageHR": 168,
+      "gainM": 26
+    },
+    {
+      "id": "2026-08-17-1",
+      "date": "2026-08-17",
+      "name": "Run",
+      "sport": "running",
+      "meters": 7499.07,
+      "seconds": 2531.944,
+      "averageHR": 166,
+      "gainM": 26
+    },
+    {
+      "id": "2026-08-09-1",
+      "date": "2026-08-09",
+      "name": "Run",
+      "sport": "running",
+      "meters": 8051.72,
+      "seconds": 2455.113,
+      "averageHR": 160,
+      "gainM": 20
+    },
+    {
+      "id": "2026-08-02-1",
+      "date": "2026-08-02",
+      "name": "Run",
+      "sport": "running",
+      "meters": 11273.57,
+      "seconds": 3310,
+      "averageHR": 170,
+      "gainM": 28
+    },
+    {
+      "id": "2026-07-31-1",
+      "date": "2026-07-31",
+      "name": "Run",
+      "sport": "running",
+      "meters": 6650.24,
+      "seconds": 2362.788,
+      "averageHR": 146,
+      "gainM": 23
+    },
+    {
+      "id": "2026-07-19-1",
+      "date": "2026-07-19",
+      "name": "Run",
+      "sport": "running",
+      "meters": 5258.39,
+      "seconds": 1556.971,
+      "averageHR": 159,
+      "gainM": 4
+    },
+    {
+      "id": "2026-07-17-1",
+      "date": "2026-07-17",
+      "name": "Treadmill run",
+      "sport": "running",
+      "meters": 11474.623,
+      "seconds": 3600.498,
+      "averageHR": 156,
+      "gainM": null
+    },
+    {
+      "id": "2026-07-16-1",
+      "date": "2026-07-16",
+      "name": "Treadmill run",
+      "sport": "running",
+      "meters": 11265.41,
+      "seconds": 3882.795,
+      "averageHR": 150,
+      "gainM": null
+    },
+    {
+      "id": "2026-07-15-1",
+      "date": "2026-07-15",
+      "name": "Run",
+      "sport": "running",
+      "meters": 11269.8,
+      "seconds": 3358.912,
+      "averageHR": 167,
+      "gainM": 17
+    },
+    {
+      "id": "2026-07-12-1",
+      "date": "2026-07-12",
+      "name": "Run",
+      "sport": "running",
+      "meters": 12883.1,
+      "seconds": 3762.279,
+      "averageHR": 152,
+      "gainM": 24
+    },
+    {
+      "id": "2026-07-09-1",
+      "date": "2026-07-09",
+      "name": "Run",
+      "sport": "running",
+      "meters": 18990.259,
+      "seconds": 5160,
+      "averageHR": null,
+      "gainM": null
+    },
+    {
+      "id": "2026-07-08-1",
+      "date": "2026-07-08",
+      "name": "Run",
+      "sport": "running",
+      "meters": 1672.74,
+      "seconds": 430.005,
+      "averageHR": 163,
+      "gainM": 7
+    },
+    {
+      "id": "2026-07-08-2",
+      "date": "2026-07-08",
+      "name": "Run",
+      "sport": "running",
+      "meters": 10475.86,
+      "seconds": 3056.893,
+      "averageHR": 151,
+      "gainM": 46
+    },
+    {
+      "id": "2026-07-07-1",
+      "date": "2026-07-07",
+      "name": "Run",
+      "sport": "running",
+      "meters": 1617.56,
+      "seconds": 425.076,
+      "averageHR": 165,
+      "gainM": 9
+    },
+    {
+      "id": "2026-07-07-2",
+      "date": "2026-07-07",
+      "name": "Run",
+      "sport": "running",
+      "meters": 3452.67,
+      "seconds": 892.113,
+      "averageHR": 163,
+      "gainM": 6
+    },
+    {
+      "id": "2026-07-03-1",
+      "date": "2026-07-03",
+      "name": "Run",
+      "sport": "running",
+      "meters": 4219.96,
+      "seconds": 1161.246,
+      "averageHR": 163,
+      "gainM": 20
+    },
+    {
+      "id": "2026-07-02-1",
+      "date": "2026-07-02",
+      "name": "Run",
+      "sport": "running",
+      "meters": 10584.28,
+      "seconds": 3091.826,
+      "averageHR": 155,
+      "gainM": 36
+    },
+    {
+      "id": "2026-06-30-1",
+      "date": "2026-06-30",
+      "name": "Run",
+      "sport": "running",
+      "meters": 6456.18,
+      "seconds": 1747.829,
+      "averageHR": 167,
+      "gainM": 16
+    },
+    {
+      "id": "2026-06-30-2",
+      "date": "2026-06-30",
+      "name": "Run",
+      "sport": "running",
+      "meters": 8059.1,
+      "seconds": 2379.58,
+      "averageHR": 159,
+      "gainM": 58
+    },
+    {
+      "id": "2026-06-26-1",
+      "date": "2026-06-26",
+      "name": "Run",
+      "sport": "running",
+      "meters": 8058.06,
+      "seconds": 2449.275,
+      "averageHR": 155,
+      "gainM": 64
+    },
+    {
+      "id": "2026-06-25-1",
+      "date": "2026-06-25",
+      "name": "Run",
+      "sport": "running",
+      "meters": 8453.21,
+      "seconds": 2457.196,
+      "averageHR": 170,
+      "gainM": 57
+    },
+    {
+      "id": "2026-06-25-2",
+      "date": "2026-06-25",
+      "name": "Run",
+      "sport": "running",
+      "meters": 6276.53,
+      "seconds": 1741.662,
+      "averageHR": 173,
+      "gainM": 8
+    },
+    {
+      "id": "2026-06-24-1",
+      "date": "2026-06-24",
+      "name": "Run",
+      "sport": "running",
+      "meters": 11272.98,
+      "seconds": 3435.742,
+      "averageHR": 163,
+      "gainM": 81
+    },
+    {
+      "id": "2026-06-23-1",
+      "date": "2026-06-23",
+      "name": "Run",
+      "sport": "running",
+      "meters": 6437.376,
+      "seconds": 1877,
+      "averageHR": null,
+      "gainM": null
+    },
+    {
+      "id": "2026-06-18-1",
+      "date": "2026-06-18",
+      "name": "Run",
+      "sport": "running",
+      "meters": 7046.55,
+      "seconds": 2184.363,
+      "averageHR": 162,
+      "gainM": 42
+    },
+    {
+      "id": "2026-06-17-1",
+      "date": "2026-06-17",
+      "name": "Run",
+      "sport": "running",
+      "meters": 11273.63,
+      "seconds": 3520.042,
+      "averageHR": 156,
+      "gainM": 63
+    },
+    {
+      "id": "2026-06-16-1",
+      "date": "2026-06-16",
+      "name": "Run",
+      "sport": "running",
+      "meters": 6443.52,
+      "seconds": 2004.524,
+      "averageHR": 151,
+      "gainM": 13
+    },
+    {
+      "id": "2026-06-15-1",
+      "date": "2026-06-15",
+      "name": "Run",
+      "sport": "running",
+      "meters": 7304.34,
+      "seconds": 1935.29,
+      "averageHR": 174,
+      "gainM": 28
+    },
+    {
+      "id": "2026-06-13-1",
+      "date": "2026-06-13",
+      "name": "Run",
+      "sport": "running",
+      "meters": 11967.46,
+      "seconds": 4886.985,
+      "averageHR": 115,
+      "gainM": 44
+    },
+    {
+      "id": "2026-06-11-1",
+      "date": "2026-06-11",
+      "name": "Run",
+      "sport": "running",
+      "meters": 9998.66,
+      "seconds": 2949.793,
+      "averageHR": 167,
+      "gainM": 79
+    },
+    {
+      "id": "2026-06-01-1",
+      "date": "2026-06-01",
+      "name": "Run",
+      "sport": "running",
+      "meters": 6447.26,
+      "seconds": 1937.944,
+      "averageHR": 151,
+      "gainM": 31
+    },
+    {
+      "id": "2026-05-31-1",
+      "date": "2026-05-31",
+      "name": "Run",
+      "sport": "running",
+      "meters": 3229.03,
+      "seconds": 1353.035,
+      "averageHR": 120,
+      "gainM": 8
+    },
+    {
+      "id": "2026-05-30-1",
+      "date": "2026-05-30",
+      "name": "Run",
+      "sport": "running",
+      "meters": 7816.01,
+      "seconds": 2356.193,
+      "averageHR": 158,
+      "gainM": 27
+    },
+    {
+      "id": "2026-05-28-1",
+      "date": "2026-05-28",
+      "name": "Run",
+      "sport": "running",
+      "meters": 9792.47,
+      "seconds": 2633.075,
+      "averageHR": 176,
+      "gainM": 30
+    },
+    {
+      "id": "2026-05-26-1",
+      "date": "2026-05-26",
+      "name": "Run",
+      "sport": "running",
+      "meters": 8300.59,
+      "seconds": 2325.924,
+      "averageHR": 140,
+      "gainM": 11
+    },
+    {
+      "id": "2026-05-22-1",
+      "date": "2026-05-22",
+      "name": "Run",
+      "sport": "running",
+      "meters": 7815.12,
+      "seconds": 2276.031,
+      "averageHR": 165,
+      "gainM": 15
+    },
+    {
+      "id": "2026-05-20-1",
+      "date": "2026-05-20",
+      "name": "Run",
+      "sport": "running",
+      "meters": 8023.11,
+      "seconds": 2379.467,
+      "averageHR": 155,
+      "gainM": 28
+    },
+    {
+      "id": "2026-05-15-1",
+      "date": "2026-05-15",
+      "name": "Run",
+      "sport": "running",
+      "meters": 10739.9,
+      "seconds": 3115.749,
+      "averageHR": 163,
+      "gainM": 58
+    },
+    {
+      "id": "2026-05-09-1",
+      "date": "2026-05-09",
+      "name": "Run",
+      "sport": "running",
+      "meters": 15360.67,
+      "seconds": 4729.572,
+      "averageHR": 161,
+      "gainM": 29
+    },
+    {
+      "id": "2026-05-07-1",
+      "date": "2026-05-07",
+      "name": "Run",
+      "sport": "running",
+      "meters": 8158.53,
+      "seconds": 2455.548,
+      "averageHR": 171,
+      "gainM": 21
+    },
+    {
+      "id": "2026-05-03-1",
+      "date": "2026-05-03",
+      "name": "Run",
+      "sport": "running",
+      "meters": 10870.08,
+      "seconds": 3132.925,
+      "averageHR": 164,
+      "gainM": 46
+    },
+    {
+      "id": "2026-04-26-1",
+      "date": "2026-04-26",
+      "name": "Run",
+      "sport": "running",
+      "meters": 8249.45,
+      "seconds": 2402.579,
+      "averageHR": 166,
+      "gainM": 11
+    },
+    {
+      "id": "2026-04-25-1",
+      "date": "2026-04-25",
+      "name": "Run",
+      "sport": "running",
+      "meters": 7612.91,
+      "seconds": 2219.53,
+      "averageHR": 146,
+      "gainM": 25
+    },
+    {
+      "id": "2026-04-23-1",
+      "date": "2026-04-23",
+      "name": "Run",
+      "sport": "running",
+      "meters": 3005.41,
+      "seconds": 814.971,
+      "averageHR": 150,
+      "gainM": 5
+    },
+    {
+      "id": "2026-04-18-1",
+      "date": "2026-04-18",
+      "name": "Run",
+      "sport": "running",
+      "meters": 8542.28,
+      "seconds": 2483.607,
+      "averageHR": 159,
+      "gainM": 62
+    },
+    {
+      "id": "2026-04-17-1",
+      "date": "2026-04-17",
+      "name": "Run",
+      "sport": "running",
+      "meters": 9981.67,
+      "seconds": 2953.113,
+      "averageHR": 175,
+      "gainM": 80
+    },
+    {
+      "id": "2026-04-05-1",
+      "date": "2026-04-05",
+      "name": "Run",
+      "sport": "running",
+      "meters": 8610.45,
+      "seconds": 2617.447,
+      "averageHR": 165,
+      "gainM": 66
+    },
+    {
+      "id": "2026-04-05-2",
+      "date": "2026-04-05",
+      "name": "Run",
+      "sport": "running",
+      "meters": 9444.26,
+      "seconds": 2872.902,
+      "averageHR": 156,
+      "gainM": 45
+    },
+    {
+      "id": "2026-04-04-1",
+      "date": "2026-04-04",
+      "name": "Run",
+      "sport": "running",
+      "meters": 9984.76,
+      "seconds": 2756.725,
+      "averageHR": 172,
+      "gainM": 71
+    },
+    {
+      "id": "2026-03-31-1",
+      "date": "2026-03-31",
+      "name": "Run",
+      "sport": "running",
+      "meters": 7451.18,
+      "seconds": 2544.097,
+      "averageHR": 153,
+      "gainM": 121
+    },
+    {
+      "id": "2026-03-30-1",
+      "date": "2026-03-30",
+      "name": "Run",
+      "sport": "running",
+      "meters": 4835.65,
+      "seconds": 1323.394,
+      "averageHR": 172,
+      "gainM": 30
+    },
+    {
+      "id": "2026-03-28-1",
+      "date": "2026-03-28",
+      "name": "Run",
+      "sport": "running",
+      "meters": 16099.2,
+      "seconds": 4613.568,
+      "averageHR": 176,
+      "gainM": 68
+    },
+    {
+      "id": "2026-03-25-1",
+      "date": "2026-03-25",
+      "name": "Run",
+      "sport": "running",
+      "meters": 4841.05,
+      "seconds": 1416.832,
+      "averageHR": 161,
+      "gainM": 27
+    },
+    {
+      "id": "2026-03-22-1",
+      "date": "2026-03-22",
+      "name": "Run",
+      "sport": "running",
+      "meters": 12883.08,
+      "seconds": 3727.994,
+      "averageHR": 174,
+      "gainM": 23
+    },
+    {
+      "id": "2026-03-21-1",
+      "date": "2026-03-21",
+      "name": "Run",
+      "sport": "running",
+      "meters": 8080.14,
+      "seconds": 2532.795,
+      "averageHR": 167,
+      "gainM": 57
+    },
+    {
+      "id": "2026-03-18-1",
+      "date": "2026-03-18",
+      "name": "Treadmill run",
+      "sport": "running",
+      "meters": 6533.94,
+      "seconds": 2117.134,
+      "averageHR": 149,
+      "gainM": null
+    },
+    {
+      "id": "2026-03-14-1",
+      "date": "2026-03-14",
+      "name": "Run",
+      "sport": "running",
+      "meters": 16103.63,
+      "seconds": 5233.003,
+      "averageHR": 172,
+      "gainM": 126
+    },
+    {
+      "id": "2026-03-12-1",
+      "date": "2026-03-12",
+      "name": "Run",
+      "sport": "running",
+      "meters": 8074.31,
+      "seconds": 2545.217,
+      "averageHR": 180,
+      "gainM": 59
+    },
+    {
+      "id": "2026-03-08-1",
+      "date": "2026-03-08",
+      "name": "Run",
+      "sport": "running",
+      "meters": 7455.51,
+      "seconds": 2207.4,
+      "averageHR": 177,
+      "gainM": 56
+    },
+    {
+      "id": "2026-03-01-1",
+      "date": "2026-03-01",
+      "name": "Run",
+      "sport": "running",
+      "meters": 8137.99,
+      "seconds": 2490.968,
+      "averageHR": 149,
+      "gainM": 71
+    },
+    {
+      "id": "2026-02-15-1",
+      "date": "2026-02-15",
+      "name": "Run",
+      "sport": "running",
+      "meters": 3356.55,
+      "seconds": 1034.242,
+      "averageHR": 152,
+      "gainM": 17
+    },
+    {
+      "id": "2026-02-13-1",
+      "date": "2026-02-13",
+      "name": "Run",
+      "sport": "running",
+      "meters": 10004.28,
+      "seconds": 3017.151,
+      "averageHR": 167,
+      "gainM": 93
+    },
+    {
+      "id": "2026-02-07-1",
+      "date": "2026-02-07",
+      "name": "Run",
+      "sport": "running",
+      "meters": 9761.45,
+      "seconds": 3021.755,
+      "averageHR": 174,
+      "gainM": 16
+    },
+    {
+      "id": "2026-02-06-1",
+      "date": "2026-02-06",
+      "name": "Run",
+      "sport": "running",
+      "meters": 3226.51,
+      "seconds": 869.39,
+      "averageHR": 174,
+      "gainM": 6
+    },
+    {
+      "id": "2026-01-31-1",
+      "date": "2026-01-31",
+      "name": "Run",
+      "sport": "running",
+      "meters": 10006.5,
+      "seconds": 4242.76,
+      "averageHR": 141,
+      "gainM": 43
+    },
+    {
+      "id": "2026-01-25-1",
+      "date": "2026-01-25",
+      "name": "Run",
+      "sport": "running",
+      "meters": 16099.95,
+      "seconds": 5071.622,
+      "averageHR": 165,
+      "gainM": 27
+    },
+    {
+      "id": "2026-01-19-1",
+      "date": "2026-01-19",
+      "name": "Run",
+      "sport": "running",
+      "meters": 3310.44,
+      "seconds": 919.979,
+      "averageHR": 149,
+      "gainM": 24
+    },
+    {
+      "id": "2026-01-10-1",
+      "date": "2026-01-10",
+      "name": "Run",
+      "sport": "running",
+      "meters": 8054.77,
+      "seconds": 2490.586,
+      "averageHR": 172,
+      "gainM": 56
+    },
+    {
+      "id": "2026-01-05-1",
+      "date": "2026-01-05",
+      "name": "Run",
+      "sport": "running",
+      "meters": 2083.4,
+      "seconds": 652.306,
+      "averageHR": 170,
+      "gainM": 15
+    }
+  ],
+  "wellness": [
+    {
+      "date": "2026-01-01",
+      "sleep": 9.17,
+      "nap": 0,
+      "hrv": 66,
+      "restingHR": 44,
+      "battery": 38,
+      "sleepScore": 93
+    },
+    {
+      "date": "2026-01-02",
+      "sleep": 10.25,
+      "nap": 0,
+      "hrv": 61,
+      "restingHR": 45,
+      "battery": 39,
+      "sleepScore": 53
+    },
+    {
+      "date": "2026-01-03",
+      "sleep": 7.42,
+      "nap": 0,
+      "hrv": 65,
+      "restingHR": 47,
+      "battery": 21,
+      "sleepScore": 88
+    },
+    {
+      "date": "2026-01-04",
+      "sleep": 7.68,
+      "nap": 0,
+      "hrv": 74,
+      "restingHR": 47,
+      "battery": 27,
+      "sleepScore": 88
+    },
+    {
+      "date": "2026-01-05",
+      "sleep": 5.7,
+      "nap": 0,
+      "hrv": 69,
+      "restingHR": 48,
+      "battery": 14,
+      "sleepScore": 72
+    },
+    {
+      "date": "2026-01-06",
+      "sleep": 6.78,
+      "nap": 0,
+      "hrv": 62,
+      "restingHR": 50,
+      "battery": 11,
+      "sleepScore": 75
+    },
+    {
+      "date": "2026-01-07",
+      "sleep": 5.55,
+      "nap": 0,
+      "hrv": 41,
+      "restingHR": 54,
+      "battery": 6,
+      "sleepScore": 67
+    },
+    {
+      "date": "2026-01-08",
+      "sleep": 5.8,
+      "nap": 0,
+      "hrv": 56,
+      "restingHR": 51,
+      "battery": 20,
+      "sleepScore": 72
+    },
+    {
+      "date": "2026-01-09",
+      "sleep": 7.52,
+      "nap": 0,
+      "hrv": 55,
+      "restingHR": 50,
+      "battery": 20,
+      "sleepScore": 74
+    },
+    {
+      "date": "2026-01-10",
+      "sleep": 3.58,
+      "nap": 2.37,
+      "hrv": 45,
+      "restingHR": 52,
+      "battery": 5,
+      "sleepScore": 40
+    },
+    {
+      "date": "2026-01-11",
+      "sleep": 5.36,
+      "nap": 0,
+      "hrv": 54,
+      "restingHR": 51,
+      "battery": 23,
+      "sleepScore": 66
+    },
+    {
+      "date": "2026-01-12",
+      "sleep": null,
+      "nap": null,
+      "hrv": null,
+      "restingHR": null,
+      "battery": null,
+      "sleepScore": null
+    },
+    {
+      "date": "2026-01-13",
+      "sleep": null,
+      "nap": null,
+      "hrv": null,
+      "restingHR": null,
+      "battery": null,
+      "sleepScore": null
+    },
+    {
+      "date": "2026-01-14",
+      "sleep": null,
+      "nap": null,
+      "hrv": null,
+      "restingHR": null,
+      "battery": null,
+      "sleepScore": null
+    },
+    {
+      "date": "2026-01-15",
+      "sleep": null,
+      "nap": null,
+      "hrv": null,
+      "restingHR": 56,
+      "battery": 23,
+      "sleepScore": null
+    },
+    {
+      "date": "2026-01-16",
+      "sleep": 6.35,
+      "nap": 0,
+      "hrv": 55,
+      "restingHR": 50,
+      "battery": 18,
+      "sleepScore": 70
+    },
+    {
+      "date": "2026-01-17",
+      "sleep": 6.4,
+      "nap": 0,
+      "hrv": 63,
+      "restingHR": 48,
+      "battery": 15,
+      "sleepScore": 78
+    },
+    {
+      "date": "2026-01-18",
+      "sleep": 7.32,
+      "nap": 0,
+      "hrv": 60,
+      "restingHR": 48,
+      "battery": 10,
+      "sleepScore": 82
+    },
+    {
+      "date": "2026-01-19",
+      "sleep": 7.43,
+      "nap": 0,
+      "hrv": 66,
+      "restingHR": 49,
+      "battery": 24,
+      "sleepScore": 77
+    },
+    {
+      "date": "2026-01-20",
+      "sleep": 5.72,
+      "nap": 0,
+      "hrv": 61,
+      "restingHR": 49,
+      "battery": 13,
+      "sleepScore": 71
+    },
+    {
+      "date": "2026-01-21",
+      "sleep": 6.02,
+      "nap": 0,
+      "hrv": 70,
+      "restingHR": 47,
+      "battery": 24,
+      "sleepScore": 78
+    },
+    {
+      "date": "2026-01-22",
+      "sleep": 4.72,
+      "nap": 0,
+      "hrv": 57,
+      "restingHR": 46,
+      "battery": 5,
+      "sleepScore": 60
+    },
+    {
+      "date": "2026-01-23",
+      "sleep": 4.8,
+      "nap": 0,
+      "hrv": 50,
+      "restingHR": 51,
+      "battery": 5,
+      "sleepScore": 59
+    },
+    {
+      "date": "2026-01-24",
+      "sleep": null,
+      "nap": null,
+      "hrv": null,
+      "restingHR": 52,
+      "battery": 33,
+      "sleepScore": null
+    },
+    {
+      "date": "2026-01-25",
+      "sleep": 9.63,
+      "nap": 0,
+      "hrv": 45,
+      "restingHR": 52,
+      "battery": 5,
+      "sleepScore": 77
+    },
+    {
+      "date": "2026-01-26",
+      "sleep": 4.37,
+      "nap": 0,
+      "hrv": 40,
+      "restingHR": 54,
+      "battery": 5,
+      "sleepScore": 54
+    },
+    {
+      "date": "2026-01-27",
+      "sleep": 7.52,
+      "nap": 0,
+      "hrv": 51,
+      "restingHR": 51,
+      "battery": 23,
+      "sleepScore": 70
+    },
+    {
+      "date": "2026-01-28",
+      "sleep": 6.11,
+      "nap": 0,
+      "hrv": 55,
+      "restingHR": 54,
+      "battery": 19,
+      "sleepScore": 76
+    },
+    {
+      "date": "2026-01-29",
+      "sleep": 7.02,
+      "nap": 0,
+      "hrv": 55,
+      "restingHR": 49,
+      "battery": 16,
+      "sleepScore": 75
+    },
+    {
+      "date": "2026-01-30",
+      "sleep": 4.3,
+      "nap": 0,
+      "hrv": 53,
+      "restingHR": 55,
+      "battery": 5,
+      "sleepScore": 51
+    },
+    {
+      "date": "2026-01-31",
+      "sleep": 6.17,
+      "nap": 0,
+      "hrv": 48,
+      "restingHR": 56,
+      "battery": 5,
+      "sleepScore": 54
+    },
+    {
+      "date": "2026-02-01",
+      "sleep": 4.67,
+      "nap": 0,
+      "hrv": 36,
+      "restingHR": 57,
+      "battery": 5,
+      "sleepScore": 43
+    },
+    {
+      "date": "2026-02-02",
+      "sleep": 4.43,
+      "nap": 2.35,
+      "hrv": 48,
+      "restingHR": 51,
+      "battery": 65,
+      "sleepScore": 48
+    },
+    {
+      "date": "2026-02-03",
+      "sleep": 9.48,
+      "nap": 0.48,
+      "hrv": 55,
+      "restingHR": 49,
+      "battery": 41,
+      "sleepScore": 67
+    },
+    {
+      "date": "2026-02-04",
+      "sleep": 7.67,
+      "nap": 0,
+      "hrv": 59,
+      "restingHR": 49,
+      "battery": 28,
+      "sleepScore": 92
+    },
+    {
+      "date": "2026-02-05",
+      "sleep": 5.98,
+      "nap": 0,
+      "hrv": 54,
+      "restingHR": 51,
+      "battery": 21,
+      "sleepScore": 61
+    },
+    {
+      "date": "2026-02-06",
+      "sleep": 3.92,
+      "nap": 0,
+      "hrv": 55,
+      "restingHR": 54,
+      "battery": 5,
+      "sleepScore": 36
+    },
+    {
+      "date": "2026-02-07",
+      "sleep": 6.85,
+      "nap": 0.52,
+      "hrv": 45,
+      "restingHR": 55,
+      "battery": 5,
+      "sleepScore": 73
+    },
+    {
+      "date": "2026-02-08",
+      "sleep": 6.52,
+      "nap": 0,
+      "hrv": 41,
+      "restingHR": 56,
+      "battery": 6,
+      "sleepScore": 52
+    },
+    {
+      "date": "2026-02-09",
+      "sleep": 6.13,
+      "nap": 0,
+      "hrv": 53,
+      "restingHR": 53,
+      "battery": 65,
+      "sleepScore": 76
+    },
+    {
+      "date": "2026-02-10",
+      "sleep": null,
+      "nap": null,
+      "hrv": null,
+      "restingHR": null,
+      "battery": null,
+      "sleepScore": null
+    },
+    {
+      "date": "2026-02-11",
+      "sleep": null,
+      "nap": null,
+      "hrv": null,
+      "restingHR": null,
+      "battery": null,
+      "sleepScore": null
+    },
+    {
+      "date": "2026-02-12",
+      "sleep": null,
+      "nap": null,
+      "hrv": null,
+      "restingHR": null,
+      "battery": null,
+      "sleepScore": null
+    },
+    {
+      "date": "2026-02-13",
+      "sleep": null,
+      "nap": null,
+      "hrv": null,
+      "restingHR": 57,
+      "battery": 9,
+      "sleepScore": null
+    },
+    {
+      "date": "2026-02-14",
+      "sleep": null,
+      "nap": null,
+      "hrv": null,
+      "restingHR": 57,
+      "battery": 5,
+      "sleepScore": null
+    },
+    {
+      "date": "2026-02-15",
+      "sleep": 7.72,
+      "nap": 1.45,
+      "hrv": 60,
+      "restingHR": 49,
+      "battery": 43,
+      "sleepScore": 88
+    },
+    {
+      "date": "2026-02-16",
+      "sleep": 4.83,
+      "nap": 0,
+      "hrv": 59,
+      "restingHR": 50,
+      "battery": 17,
+      "sleepScore": 61
+    },
+    {
+      "date": "2026-02-17",
+      "sleep": 4.43,
+      "nap": 0,
+      "hrv": null,
+      "restingHR": 48,
+      "battery": 18,
+      "sleepScore": 65
+    },
+    {
+      "date": "2026-02-18",
+      "sleep": 7.75,
+      "nap": 0,
+      "hrv": 55,
+      "restingHR": 48,
+      "battery": 37,
+      "sleepScore": 85
+    },
+    {
+      "date": "2026-02-19",
+      "sleep": 3.72,
+      "nap": 0,
+      "hrv": 63,
+      "restingHR": 46,
+      "battery": 27,
+      "sleepScore": 50
+    },
+    {
+      "date": "2026-02-20",
+      "sleep": 6.23,
+      "nap": 0,
+      "hrv": 65,
+      "restingHR": 45,
+      "battery": 8,
+      "sleepScore": 79
+    },
+    {
+      "date": "2026-02-21",
+      "sleep": null,
+      "nap": null,
+      "hrv": null,
+      "restingHR": 52,
+      "battery": 5,
+      "sleepScore": null
+    },
+    {
+      "date": "2026-02-22",
+      "sleep": 5.28,
+      "nap": 0,
+      "hrv": 57,
+      "restingHR": 51,
+      "battery": 18,
+      "sleepScore": 58
+    },
+    {
+      "date": "2026-02-23",
+      "sleep": 6.2,
+      "nap": 0.32,
+      "hrv": 64,
+      "restingHR": 47,
+      "battery": 24,
+      "sleepScore": 79
+    },
+    {
+      "date": "2026-02-24",
+      "sleep": 6.25,
+      "nap": 0,
+      "hrv": 63,
+      "restingHR": 48,
+      "battery": 21,
+      "sleepScore": 74
+    },
+    {
+      "date": "2026-02-25",
+      "sleep": 6.38,
+      "nap": 0,
+      "hrv": 60,
+      "restingHR": 45,
+      "battery": 20,
+      "sleepScore": 79
+    },
+    {
+      "date": "2026-02-26",
+      "sleep": 6.47,
+      "nap": 0,
+      "hrv": 65,
+      "restingHR": 48,
+      "battery": 32,
+      "sleepScore": 77
+    },
+    {
+      "date": "2026-02-27",
+      "sleep": 6.2,
+      "nap": 0,
+      "hrv": 59,
+      "restingHR": 47,
+      "battery": 43,
+      "sleepScore": 74
+    },
+    {
+      "date": "2026-02-28",
+      "sleep": null,
+      "nap": null,
+      "hrv": null,
+      "restingHR": null,
+      "battery": null,
+      "sleepScore": null
+    },
+    {
+      "date": "2026-03-01",
+      "sleep": null,
+      "nap": null,
+      "hrv": null,
+      "restingHR": 52,
+      "battery": 16,
+      "sleepScore": null
+    },
+    {
+      "date": "2026-03-02",
+      "sleep": 6.93,
+      "nap": 0,
+      "hrv": 60,
+      "restingHR": 49,
+      "battery": 34,
+      "sleepScore": 79
+    },
+    {
+      "date": "2026-03-03",
+      "sleep": 8.07,
+      "nap": 0,
+      "hrv": 55,
+      "restingHR": 50,
+      "battery": 43,
+      "sleepScore": 84
+    },
+    {
+      "date": "2026-03-04",
+      "sleep": 6.35,
+      "nap": 0,
+      "hrv": 68,
+      "restingHR": 46,
+      "battery": 27,
+      "sleepScore": 79
+    },
+    {
+      "date": "2026-03-05",
+      "sleep": 4.28,
+      "nap": 0,
+      "hrv": 61,
+      "restingHR": 46,
+      "battery": 21,
+      "sleepScore": 56
+    },
+    {
+      "date": "2026-03-06",
+      "sleep": 5.07,
+      "nap": 0,
+      "hrv": 49,
+      "restingHR": 52,
+      "battery": 19,
+      "sleepScore": 61
+    },
+    {
+      "date": "2026-03-07",
+      "sleep": 7.98,
+      "nap": 0,
+      "hrv": 48,
+      "restingHR": 51,
+      "battery": 28,
+      "sleepScore": 74
+    },
+    {
+      "date": "2026-03-08",
+      "sleep": 5.26,
+      "nap": 0,
+      "hrv": 56,
+      "restingHR": 50,
+      "battery": 16,
+      "sleepScore": 66
+    },
+    {
+      "date": "2026-03-09",
+      "sleep": 6.98,
+      "nap": 0,
+      "hrv": 54,
+      "restingHR": 53,
+      "battery": 34,
+      "sleepScore": 65
+    },
+    {
+      "date": "2026-03-10",
+      "sleep": 7.43,
+      "nap": 0,
+      "hrv": 68,
+      "restingHR": 44,
+      "battery": 32,
+      "sleepScore": 87
+    },
+    {
+      "date": "2026-03-11",
+      "sleep": 3.97,
+      "nap": 0.43,
+      "hrv": 58,
+      "restingHR": 47,
+      "battery": 21,
+      "sleepScore": 52
+    },
+    {
+      "date": "2026-03-12",
+      "sleep": 5.32,
+      "nap": 0,
+      "hrv": 44,
+      "restingHR": 52,
+      "battery": 10,
+      "sleepScore": 64
+    },
+    {
+      "date": "2026-03-13",
+      "sleep": 6.17,
+      "nap": 0,
+      "hrv": 52,
+      "restingHR": 53,
+      "battery": 19,
+      "sleepScore": 71
+    },
+    {
+      "date": "2026-03-14",
+      "sleep": 9.17,
+      "nap": 0,
+      "hrv": 53,
+      "restingHR": 50,
+      "battery": 15,
+      "sleepScore": 79
+    },
+    {
+      "date": "2026-03-15",
+      "sleep": 8.03,
+      "nap": 0,
+      "hrv": 61,
+      "restingHR": 50,
+      "battery": 35,
+      "sleepScore": 78
+    },
+    {
+      "date": "2026-03-16",
+      "sleep": 6.25,
+      "nap": 0,
+      "hrv": 61,
+      "restingHR": 47,
+      "battery": 37,
+      "sleepScore": 78
+    },
+    {
+      "date": "2026-03-17",
+      "sleep": 6.72,
+      "nap": 0,
+      "hrv": 67,
+      "restingHR": 44,
+      "battery": 35,
+      "sleepScore": 82
+    },
+    {
+      "date": "2026-03-18",
+      "sleep": 6.38,
+      "nap": 0,
+      "hrv": 66,
+      "restingHR": 50,
+      "battery": 31,
+      "sleepScore": 80
+    },
+    {
+      "date": "2026-03-19",
+      "sleep": 7.5,
+      "nap": 0,
+      "hrv": 70,
+      "restingHR": 46,
+      "battery": 35,
+      "sleepScore": 86
+    },
+    {
+      "date": "2026-03-20",
+      "sleep": 6.12,
+      "nap": 0,
+      "hrv": 72,
+      "restingHR": 45,
+      "battery": 33,
+      "sleepScore": 78
+    },
+    {
+      "date": "2026-03-21",
+      "sleep": 7.37,
+      "nap": 0,
+      "hrv": 58,
+      "restingHR": 48,
+      "battery": 22,
+      "sleepScore": 71
+    },
+    {
+      "date": "2026-03-22",
+      "sleep": 3.27,
+      "nap": 0,
+      "hrv": 54,
+      "restingHR": 51,
+      "battery": 5,
+      "sleepScore": 42
+    },
+    {
+      "date": "2026-03-23",
+      "sleep": 6.52,
+      "nap": 0,
+      "hrv": 64,
+      "restingHR": 48,
+      "battery": 36,
+      "sleepScore": 78
+    },
+    {
+      "date": "2026-03-24",
+      "sleep": 5.83,
+      "nap": 0,
+      "hrv": 58,
+      "restingHR": 48,
+      "battery": 44,
+      "sleepScore": 73
+    },
+    {
+      "date": "2026-03-25",
+      "sleep": 5.23,
+      "nap": 0,
+      "hrv": 61,
+      "restingHR": 50,
+      "battery": 27,
+      "sleepScore": 72
+    },
+    {
+      "date": "2026-03-26",
+      "sleep": null,
+      "nap": null,
+      "hrv": null,
+      "restingHR": null,
+      "battery": null,
+      "sleepScore": null
+    },
+    {
+      "date": "2026-03-27",
+      "sleep": null,
+      "nap": null,
+      "hrv": null,
+      "restingHR": 53,
+      "battery": 16,
+      "sleepScore": null
+    },
+    {
+      "date": "2026-03-28",
+      "sleep": 6.22,
+      "nap": 0,
+      "hrv": 45,
+      "restingHR": 52,
+      "battery": 5,
+      "sleepScore": 71
+    },
+    {
+      "date": "2026-03-29",
+      "sleep": 4.77,
+      "nap": 2.38,
+      "hrv": 51,
+      "restingHR": 50,
+      "battery": 49,
+      "sleepScore": 49
+    },
+    {
+      "date": "2026-03-30",
+      "sleep": 6.95,
+      "nap": 0,
+      "hrv": 69,
+      "restingHR": 45,
+      "battery": 35,
+      "sleepScore": 79
+    },
+    {
+      "date": "2026-03-31",
+      "sleep": 5.13,
+      "nap": 0,
+      "hrv": 57,
+      "restingHR": 49,
+      "battery": 14,
+      "sleepScore": 71
+    },
+    {
+      "date": "2026-04-01",
+      "sleep": 4.88,
+      "nap": 0,
+      "hrv": 61,
+      "restingHR": 47,
+      "battery": 18,
+      "sleepScore": 58
+    },
+    {
+      "date": "2026-04-02",
+      "sleep": 5.75,
+      "nap": 0,
+      "hrv": 60,
+      "restingHR": 46,
+      "battery": 25,
+      "sleepScore": 73
+    },
+    {
+      "date": "2026-04-03",
+      "sleep": null,
+      "nap": null,
+      "hrv": null,
+      "restingHR": null,
+      "battery": null,
+      "sleepScore": null
+    },
+    {
+      "date": "2026-04-04",
+      "sleep": null,
+      "nap": null,
+      "hrv": null,
+      "restingHR": 51,
+      "battery": 15,
+      "sleepScore": null
+    },
+    {
+      "date": "2026-04-05",
+      "sleep": 8,
+      "nap": 0,
+      "hrv": null,
+      "restingHR": 51,
+      "battery": 28,
+      "sleepScore": null
+    },
+    {
+      "date": "2026-04-06",
+      "sleep": 6.9,
+      "nap": 0,
+      "hrv": 67,
+      "restingHR": 45,
+      "battery": 38,
+      "sleepScore": 80
+    },
+    {
+      "date": "2026-04-07",
+      "sleep": 5.93,
+      "nap": 0,
+      "hrv": 64,
+      "restingHR": 47,
+      "battery": 42,
+      "sleepScore": 75
+    },
+    {
+      "date": "2026-04-08",
+      "sleep": 6.62,
+      "nap": 0,
+      "hrv": 68,
+      "restingHR": 41,
+      "battery": 29,
+      "sleepScore": 83
+    },
+    {
+      "date": "2026-04-09",
+      "sleep": 6.65,
+      "nap": 0,
+      "hrv": 67,
+      "restingHR": 46,
+      "battery": 25,
+      "sleepScore": 80
+    },
+    {
+      "date": "2026-04-10",
+      "sleep": 4.28,
+      "nap": 0,
+      "hrv": 57,
+      "restingHR": 47,
+      "battery": 5,
+      "sleepScore": 50
+    },
+    {
+      "date": "2026-04-11",
+      "sleep": 5.15,
+      "nap": 0,
+      "hrv": 56,
+      "restingHR": 50,
+      "battery": 13,
+      "sleepScore": 58
+    },
+    {
+      "date": "2026-04-12",
+      "sleep": 4.3,
+      "nap": 0,
+      "hrv": 59,
+      "restingHR": 52,
+      "battery": 13,
+      "sleepScore": 53
+    },
+    {
+      "date": "2026-04-13",
+      "sleep": 4.7,
+      "nap": 0,
+      "hrv": 59,
+      "restingHR": 46,
+      "battery": 20,
+      "sleepScore": 60
+    },
+    {
+      "date": "2026-04-14",
+      "sleep": 4.07,
+      "nap": 0,
+      "hrv": 68,
+      "restingHR": 47,
+      "battery": 16,
+      "sleepScore": 53
+    },
+    {
+      "date": "2026-04-15",
+      "sleep": 6.33,
+      "nap": 0,
+      "hrv": 56,
+      "restingHR": 48,
+      "battery": 12,
+      "sleepScore": 75
+    },
+    {
+      "date": "2026-04-16",
+      "sleep": 4.6,
+      "nap": 0,
+      "hrv": 68,
+      "restingHR": 46,
+      "battery": 13,
+      "sleepScore": 60
+    },
+    {
+      "date": "2026-04-17",
+      "sleep": 6.7,
+      "nap": 0,
+      "hrv": 44,
+      "restingHR": 50,
+      "battery": 5,
+      "sleepScore": 65
+    },
+    {
+      "date": "2026-04-18",
+      "sleep": 7.35,
+      "nap": 0,
+      "hrv": 50,
+      "restingHR": 51,
+      "battery": 16,
+      "sleepScore": 69
+    },
+    {
+      "date": "2026-04-19",
+      "sleep": 7.99,
+      "nap": 0,
+      "hrv": 58,
+      "restingHR": 48,
+      "battery": 32,
+      "sleepScore": 89
+    },
+    {
+      "date": "2026-04-20",
+      "sleep": 6.23,
+      "nap": 0,
+      "hrv": 62,
+      "restingHR": 47,
+      "battery": 28,
+      "sleepScore": 77
+    },
+    {
+      "date": "2026-04-21",
+      "sleep": 4.63,
+      "nap": 0,
+      "hrv": 65,
+      "restingHR": 46,
+      "battery": 22,
+      "sleepScore": 61
+    },
+    {
+      "date": "2026-04-22",
+      "sleep": null,
+      "nap": null,
+      "hrv": null,
+      "restingHR": 43,
+      "battery": 23,
+      "sleepScore": null
+    },
+    {
+      "date": "2026-04-23",
+      "sleep": 4.17,
+      "nap": 0,
+      "hrv": 67,
+      "restingHR": 47,
+      "battery": 7,
+      "sleepScore": 49
+    },
+    {
+      "date": "2026-04-24",
+      "sleep": 6.18,
+      "nap": 0,
+      "hrv": 71,
+      "restingHR": 44,
+      "battery": 15,
+      "sleepScore": 70
+    },
+    {
+      "date": "2026-04-25",
+      "sleep": 4.72,
+      "nap": 0,
+      "hrv": 67,
+      "restingHR": 48,
+      "battery": 42,
+      "sleepScore": 60
+    },
+    {
+      "date": "2026-04-26",
+      "sleep": 6.63,
+      "nap": 0,
+      "hrv": 70,
+      "restingHR": 46,
+      "battery": 24,
+      "sleepScore": 81
+    },
+    {
+      "date": "2026-04-27",
+      "sleep": 6.45,
+      "nap": 0,
+      "hrv": 71,
+      "restingHR": 45,
+      "battery": 20,
+      "sleepScore": 78
+    },
+    {
+      "date": "2026-04-28",
+      "sleep": 3,
+      "nap": 0,
+      "hrv": 73,
+      "restingHR": 47,
+      "battery": 5,
+      "sleepScore": 40
+    },
+    {
+      "date": "2026-04-29",
+      "sleep": 4.93,
+      "nap": 0,
+      "hrv": 66,
+      "restingHR": 46,
+      "battery": 7,
+      "sleepScore": 62
+    },
+    {
+      "date": "2026-04-30",
+      "sleep": 3.43,
+      "nap": 0,
+      "hrv": 66,
+      "restingHR": 47,
+      "battery": 5,
+      "sleepScore": 46
+    },
+    {
+      "date": "2026-05-01",
+      "sleep": 7.5,
+      "nap": 0,
+      "hrv": 71,
+      "restingHR": 46,
+      "battery": 24,
+      "sleepScore": 86
+    },
+    {
+      "date": "2026-05-02",
+      "sleep": 7.43,
+      "nap": 0,
+      "hrv": 58,
+      "restingHR": 50,
+      "battery": 26,
+      "sleepScore": 70
+    },
+    {
+      "date": "2026-05-03",
+      "sleep": null,
+      "nap": null,
+      "hrv": null,
+      "restingHR": 50,
+      "battery": 11,
+      "sleepScore": null
+    },
+    {
+      "date": "2026-05-04",
+      "sleep": 4.17,
+      "nap": 0,
+      "hrv": 63,
+      "restingHR": 48,
+      "battery": 14,
+      "sleepScore": 55
+    },
+    {
+      "date": "2026-05-05",
+      "sleep": 5.73,
+      "nap": 0,
+      "hrv": 65,
+      "restingHR": 45,
+      "battery": 10,
+      "sleepScore": 76
+    },
+    {
+      "date": "2026-05-06",
+      "sleep": 4.47,
+      "nap": 0,
+      "hrv": 56,
+      "restingHR": 48,
+      "battery": 5,
+      "sleepScore": 52
+    },
+    {
+      "date": "2026-05-07",
+      "sleep": 4.43,
+      "nap": 0,
+      "hrv": 38,
+      "restingHR": 51,
+      "battery": 5,
+      "sleepScore": 47
+    },
+    {
+      "date": "2026-05-08",
+      "sleep": 6.13,
+      "nap": 0,
+      "hrv": 50,
+      "restingHR": 52,
+      "battery": 17,
+      "sleepScore": 66
+    },
+    {
+      "date": "2026-05-09",
+      "sleep": 7.82,
+      "nap": 0,
+      "hrv": 66,
+      "restingHR": 46,
+      "battery": 22,
+      "sleepScore": 91
+    },
+    {
+      "date": "2026-05-10",
+      "sleep": 8.53,
+      "nap": 0,
+      "hrv": 71,
+      "restingHR": 47,
+      "battery": 35,
+      "sleepScore": 92
+    },
+    {
+      "date": "2026-05-11",
+      "sleep": 5.12,
+      "nap": 0,
+      "hrv": 60,
+      "restingHR": 50,
+      "battery": 34,
+      "sleepScore": 63
+    },
+    {
+      "date": "2026-05-12",
+      "sleep": 4.78,
+      "nap": 0,
+      "hrv": 63,
+      "restingHR": 51,
+      "battery": 11,
+      "sleepScore": 60
+    },
+    {
+      "date": "2026-05-13",
+      "sleep": 7.33,
+      "nap": 0,
+      "hrv": 57,
+      "restingHR": 50,
+      "battery": 68,
+      "sleepScore": 79
+    },
+    {
+      "date": "2026-05-14",
+      "sleep": null,
+      "nap": null,
+      "hrv": null,
+      "restingHR": null,
+      "battery": null,
+      "sleepScore": null
+    },
+    {
+      "date": "2026-05-15",
+      "sleep": null,
+      "nap": null,
+      "hrv": null,
+      "restingHR": 53,
+      "battery": 6,
+      "sleepScore": null
+    },
+    {
+      "date": "2026-05-16",
+      "sleep": 5.73,
+      "nap": 0,
+      "hrv": 51,
+      "restingHR": 53,
+      "battery": 16,
+      "sleepScore": 68
+    },
+    {
+      "date": "2026-05-17",
+      "sleep": null,
+      "nap": null,
+      "hrv": null,
+      "restingHR": 55,
+      "battery": 19,
+      "sleepScore": null
+    },
+    {
+      "date": "2026-05-18",
+      "sleep": 3.47,
+      "nap": 0,
+      "hrv": 66,
+      "restingHR": 50,
+      "battery": 7,
+      "sleepScore": 48
+    },
+    {
+      "date": "2026-05-19",
+      "sleep": 4.9,
+      "nap": 0,
+      "hrv": 67,
+      "restingHR": 48,
+      "battery": 5,
+      "sleepScore": 62
+    },
+    {
+      "date": "2026-05-20",
+      "sleep": null,
+      "nap": null,
+      "hrv": null,
+      "restingHR": 57,
+      "battery": 5,
+      "sleepScore": null
+    },
+    {
+      "date": "2026-05-21",
+      "sleep": 4.37,
+      "nap": 0,
+      "hrv": 59,
+      "restingHR": 49,
+      "battery": 5,
+      "sleepScore": 57
+    },
+    {
+      "date": "2026-05-22",
+      "sleep": 3.67,
+      "nap": 0,
+      "hrv": 64,
+      "restingHR": 50,
+      "battery": 5,
+      "sleepScore": 38
+    },
+    {
+      "date": "2026-05-23",
+      "sleep": 5.27,
+      "nap": 0,
+      "hrv": 50,
+      "restingHR": 56,
+      "battery": 5,
+      "sleepScore": 61
+    },
+    {
+      "date": "2026-05-24",
+      "sleep": 5.97,
+      "nap": 0,
+      "hrv": 60,
+      "restingHR": 50,
+      "battery": 18,
+      "sleepScore": 73
+    },
+    {
+      "date": "2026-05-25",
+      "sleep": 4.93,
+      "nap": 0.73,
+      "hrv": 64,
+      "restingHR": 53,
+      "battery": 26,
+      "sleepScore": 65
+    },
+    {
+      "date": "2026-05-26",
+      "sleep": 8.22,
+      "nap": 0,
+      "hrv": 68,
+      "restingHR": 50,
+      "battery": 18,
+      "sleepScore": 81
+    },
+    {
+      "date": "2026-05-27",
+      "sleep": 5.48,
+      "nap": 0,
+      "hrv": 67,
+      "restingHR": 51,
+      "battery": 19,
+      "sleepScore": 69
+    },
+    {
+      "date": "2026-05-28",
+      "sleep": 6.65,
+      "nap": 0,
+      "hrv": 69,
+      "restingHR": 48,
+      "battery": 10,
+      "sleepScore": 72
+    },
+    {
+      "date": "2026-05-29",
+      "sleep": 6.53,
+      "nap": 0.68,
+      "hrv": 64,
+      "restingHR": 48,
+      "battery": 33,
+      "sleepScore": 82
+    },
+    {
+      "date": "2026-05-30",
+      "sleep": null,
+      "nap": null,
+      "hrv": null,
+      "restingHR": 54,
+      "battery": 11,
+      "sleepScore": null
+    },
+    {
+      "date": "2026-05-31",
+      "sleep": 5.1,
+      "nap": 0,
+      "hrv": 53,
+      "restingHR": 52,
+      "battery": 34,
+      "sleepScore": 54
+    },
+    {
+      "date": "2026-06-01",
+      "sleep": 5.95,
+      "nap": 0,
+      "hrv": 64,
+      "restingHR": 48,
+      "battery": 30,
+      "sleepScore": 75
+    },
+    {
+      "date": "2026-06-02",
+      "sleep": 7.43,
+      "nap": 0,
+      "hrv": 69,
+      "restingHR": 48,
+      "battery": 44,
+      "sleepScore": 90
+    },
+    {
+      "date": "2026-06-03",
+      "sleep": 4.68,
+      "nap": 0,
+      "hrv": 72,
+      "restingHR": 44,
+      "battery": 35,
+      "sleepScore": 61
+    },
+    {
+      "date": "2026-06-04",
+      "sleep": 5.18,
+      "nap": 0,
+      "hrv": 66,
+      "restingHR": 46,
+      "battery": 39,
+      "sleepScore": 68
+    },
+    {
+      "date": "2026-06-05",
+      "sleep": 5.87,
+      "nap": 0,
+      "hrv": 71,
+      "restingHR": 42,
+      "battery": 10,
+      "sleepScore": 75
+    },
+    {
+      "date": "2026-06-06",
+      "sleep": 5.97,
+      "nap": 0,
+      "hrv": 56,
+      "restingHR": 50,
+      "battery": 6,
+      "sleepScore": 63
+    },
+    {
+      "date": "2026-06-07",
+      "sleep": 7.47,
+      "nap": 0,
+      "hrv": 65,
+      "restingHR": 50,
+      "battery": 15,
+      "sleepScore": 68
+    },
+    {
+      "date": "2026-06-08",
+      "sleep": 7.07,
+      "nap": 0,
+      "hrv": 59,
+      "restingHR": 48,
+      "battery": 24,
+      "sleepScore": 74
+    },
+    {
+      "date": "2026-06-09",
+      "sleep": 8.02,
+      "nap": 0,
+      "hrv": 64,
+      "restingHR": 51,
+      "battery": 29,
+      "sleepScore": 84
+    },
+    {
+      "date": "2026-06-10",
+      "sleep": 7.42,
+      "nap": 0,
+      "hrv": 68,
+      "restingHR": 45,
+      "battery": 18,
+      "sleepScore": 91
+    },
+    {
+      "date": "2026-06-11",
+      "sleep": 7.1,
+      "nap": 0,
+      "hrv": 57,
+      "restingHR": 52,
+      "battery": 18,
+      "sleepScore": 75
+    },
+    {
+      "date": "2026-06-12",
+      "sleep": 7.15,
+      "nap": 0,
+      "hrv": 65,
+      "restingHR": 48,
+      "battery": 28,
+      "sleepScore": 70
+    },
+    {
+      "date": "2026-06-13",
+      "sleep": 7.2,
+      "nap": 0,
+      "hrv": 66,
+      "restingHR": 45,
+      "battery": 16,
+      "sleepScore": 82
+    },
+    {
+      "date": "2026-06-14",
+      "sleep": 4.06,
+      "nap": 0,
+      "hrv": 65,
+      "restingHR": 50,
+      "battery": 13,
+      "sleepScore": 43
+    },
+    {
+      "date": "2026-06-15",
+      "sleep": 8.7,
+      "nap": 0,
+      "hrv": 70,
+      "restingHR": 42,
+      "battery": 17,
+      "sleepScore": 97
+    },
+    {
+      "date": "2026-06-16",
+      "sleep": 5.98,
+      "nap": 0,
+      "hrv": 62,
+      "restingHR": 50,
+      "battery": 19,
+      "sleepScore": 61
+    },
+    {
+      "date": "2026-06-17",
+      "sleep": 3.27,
+      "nap": 4.28,
+      "hrv": 73,
+      "restingHR": 48,
+      "battery": 5,
+      "sleepScore": 38
+    },
+    {
+      "date": "2026-06-18",
+      "sleep": 5.77,
+      "nap": 0,
+      "hrv": 65,
+      "restingHR": 51,
+      "battery": 5,
+      "sleepScore": 70
+    },
+    {
+      "date": "2026-06-19",
+      "sleep": 6.87,
+      "nap": 0,
+      "hrv": 62,
+      "restingHR": 48,
+      "battery": 24,
+      "sleepScore": 67
+    },
+    {
+      "date": "2026-06-20",
+      "sleep": null,
+      "nap": null,
+      "hrv": null,
+      "restingHR": null,
+      "battery": null,
+      "sleepScore": null
+    },
+    {
+      "date": "2026-06-21",
+      "sleep": null,
+      "nap": null,
+      "hrv": null,
+      "restingHR": null,
+      "battery": null,
+      "sleepScore": null
+    },
+    {
+      "date": "2026-06-22",
+      "sleep": null,
+      "nap": null,
+      "hrv": null,
+      "restingHR": null,
+      "battery": null,
+      "sleepScore": null
+    },
+    {
+      "date": "2026-06-23",
+      "sleep": null,
+      "nap": null,
+      "hrv": null,
+      "restingHR": null,
+      "battery": null,
+      "sleepScore": null
+    },
+    {
+      "date": "2026-06-24",
+      "sleep": null,
+      "nap": null,
+      "hrv": null,
+      "restingHR": 52,
+      "battery": 17,
+      "sleepScore": null
+    },
+    {
+      "date": "2026-06-25",
+      "sleep": 7.88,
+      "nap": 0,
+      "hrv": 66,
+      "restingHR": 49,
+      "battery": 25,
+      "sleepScore": 84
+    },
+    {
+      "date": "2026-06-26",
+      "sleep": 6.52,
+      "nap": 0,
+      "hrv": 67,
+      "restingHR": 47,
+      "battery": 22,
+      "sleepScore": 80
+    },
+    {
+      "date": "2026-06-27",
+      "sleep": 7.92,
+      "nap": 0,
+      "hrv": 77,
+      "restingHR": 47,
+      "battery": 38,
+      "sleepScore": 88
+    },
+    {
+      "date": "2026-06-28",
+      "sleep": 5.93,
+      "nap": 0,
+      "hrv": 74,
+      "restingHR": 43,
+      "battery": 50,
+      "sleepScore": 73
+    },
+    {
+      "date": "2026-06-29",
+      "sleep": 5.65,
+      "nap": 0,
+      "hrv": 70,
+      "restingHR": 43,
+      "battery": 24,
+      "sleepScore": 71
+    },
+    {
+      "date": "2026-06-30",
+      "sleep": 7.65,
+      "nap": 0,
+      "hrv": 75,
+      "restingHR": 45,
+      "battery": 26,
+      "sleepScore": 82
+    },
+    {
+      "date": "2026-07-01",
+      "sleep": 2.85,
+      "nap": 0,
+      "hrv": 75,
+      "restingHR": 44,
+      "battery": 15,
+      "sleepScore": 36
+    },
+    {
+      "date": "2026-07-02",
+      "sleep": 9.77,
+      "nap": 0,
+      "hrv": 71,
+      "restingHR": 42,
+      "battery": 28,
+      "sleepScore": 86
+    },
+    {
+      "date": "2026-07-03",
+      "sleep": 1.97,
+      "nap": 0,
+      "hrv": 62,
+      "restingHR": 51,
+      "battery": 5,
+      "sleepScore": 25
+    },
+    {
+      "date": "2026-07-04",
+      "sleep": 4.98,
+      "nap": 0,
+      "hrv": 48,
+      "restingHR": 56,
+      "battery": 5,
+      "sleepScore": 35
+    },
+    {
+      "date": "2026-07-05",
+      "sleep": 4.1,
+      "nap": 0,
+      "hrv": 51,
+      "restingHR": 49,
+      "battery": 6,
+      "sleepScore": 48
+    },
+    {
+      "date": "2026-07-06",
+      "sleep": 6.81,
+      "nap": 0,
+      "hrv": 67,
+      "restingHR": 45,
+      "battery": 23,
+      "sleepScore": 78
+    },
+    {
+      "date": "2026-07-07",
+      "sleep": 7.4,
+      "nap": 0,
+      "hrv": 62,
+      "restingHR": 49,
+      "battery": 24,
+      "sleepScore": 81
+    },
+    {
+      "date": "2026-07-08",
+      "sleep": 8.73,
+      "nap": 0,
+      "hrv": 67,
+      "restingHR": 48,
+      "battery": 25,
+      "sleepScore": 80
+    },
+    {
+      "date": "2026-07-09",
+      "sleep": 8.08,
+      "nap": 0,
+      "hrv": 69,
+      "restingHR": 47,
+      "battery": 84,
+      "sleepScore": 76
+    },
+    {
+      "date": "2026-07-10",
+      "sleep": null,
+      "nap": null,
+      "hrv": null,
+      "restingHR": 53,
+      "battery": 25,
+      "sleepScore": null
+    },
+    {
+      "date": "2026-07-11",
+      "sleep": 5.37,
+      "nap": 0,
+      "hrv": 65,
+      "restingHR": 48,
+      "battery": 17,
+      "sleepScore": 47
+    },
+    {
+      "date": "2026-07-12",
+      "sleep": 5.13,
+      "nap": 0,
+      "hrv": 66,
+      "restingHR": 48,
+      "battery": 25,
+      "sleepScore": 54
+    },
+    {
+      "date": "2026-07-13",
+      "sleep": 11.43,
+      "nap": 0,
+      "hrv": 76,
+      "restingHR": 48,
+      "battery": 35,
+      "sleepScore": 53
+    },
+    {
+      "date": "2026-07-14",
+      "sleep": 2.7,
+      "nap": 0,
+      "hrv": 73,
+      "restingHR": 45,
+      "battery": 24,
+      "sleepScore": 34
+    },
+    {
+      "date": "2026-07-15",
+      "sleep": 6.67,
+      "nap": 2.18,
+      "hrv": 76,
+      "restingHR": 47,
+      "battery": 25,
+      "sleepScore": 76
+    },
+    {
+      "date": "2026-07-16",
+      "sleep": 8.7,
+      "nap": 0,
+      "hrv": 69,
+      "restingHR": 49,
+      "battery": 30,
+      "sleepScore": 83
+    },
+    {
+      "date": "2026-07-17",
+      "sleep": 8.95,
+      "nap": 0,
+      "hrv": 62,
+      "restingHR": 48,
+      "battery": 29,
+      "sleepScore": 80
+    },
+    {
+      "date": "2026-07-18",
+      "sleep": 8.38,
+      "nap": 0,
+      "hrv": 60,
+      "restingHR": 50,
+      "battery": 44,
+      "sleepScore": 60
+    },
+    {
+      "date": "2026-07-19",
+      "sleep": 6.06,
+      "nap": 0,
+      "hrv": 59,
+      "restingHR": 49,
+      "battery": 22,
+      "sleepScore": 72
+    },
+    {
+      "date": "2026-07-20",
+      "sleep": 8.97,
+      "nap": 0,
+      "hrv": 62,
+      "restingHR": 47,
+      "battery": 41,
+      "sleepScore": 83
+    },
+    {
+      "date": "2026-07-21",
+      "sleep": 6.91,
+      "nap": 0,
+      "hrv": 71,
+      "restingHR": 46,
+      "battery": 29,
+      "sleepScore": 67
+    },
+    {
+      "date": "2026-07-22",
+      "sleep": 8.52,
+      "nap": 0,
+      "hrv": 60,
+      "restingHR": 50,
+      "battery": 31,
+      "sleepScore": 77
+    },
+    {
+      "date": "2026-07-23",
+      "sleep": 8.49,
+      "nap": 1.02,
+      "hrv": 65,
+      "restingHR": 49,
+      "battery": 43,
+      "sleepScore": 76
+    },
+    {
+      "date": "2026-07-24",
+      "sleep": 8.45,
+      "nap": 0,
+      "hrv": 62,
+      "restingHR": 48,
+      "battery": 46,
+      "sleepScore": 67
+    },
+    {
+      "date": "2026-07-25",
+      "sleep": 5.48,
+      "nap": 0,
+      "hrv": 60,
+      "restingHR": 49,
+      "battery": 18,
+      "sleepScore": 71
+    },
+    {
+      "date": "2026-07-26",
+      "sleep": 5.05,
+      "nap": 0,
+      "hrv": 58,
+      "restingHR": 49,
+      "battery": 11,
+      "sleepScore": 62
+    },
+    {
+      "date": "2026-07-27",
+      "sleep": 3.82,
+      "nap": 0,
+      "hrv": 55,
+      "restingHR": 50,
+      "battery": 5,
+      "sleepScore": 49
+    },
+    {
+      "date": "2026-07-28",
+      "sleep": 6.63,
+      "nap": 0,
+      "hrv": 57,
+      "restingHR": 48,
+      "battery": 17,
+      "sleepScore": 76
+    },
+    {
+      "date": "2026-07-29",
+      "sleep": 6.42,
+      "nap": 0,
+      "hrv": 51,
+      "restingHR": 53,
+      "battery": 13,
+      "sleepScore": 66
+    },
+    {
+      "date": "2026-07-30",
+      "sleep": 5.88,
+      "nap": 0,
+      "hrv": 42,
+      "restingHR": 57,
+      "battery": 20,
+      "sleepScore": 60
+    },
+    {
+      "date": "2026-07-31",
+      "sleep": null,
+      "nap": null,
+      "hrv": null,
+      "restingHR": 55,
+      "battery": 5,
+      "sleepScore": null
+    },
+    {
+      "date": "2026-08-01",
+      "sleep": 6.8,
+      "nap": 0,
+      "hrv": 58,
+      "restingHR": 51,
+      "battery": 22,
+      "sleepScore": 74
+    },
+    {
+      "date": "2026-08-02",
+      "sleep": 5.77,
+      "nap": 0,
+      "hrv": 58,
+      "restingHR": 50,
+      "battery": 8,
+      "sleepScore": 71
+    },
+    {
+      "date": "2026-08-03",
+      "sleep": 6.23,
+      "nap": 0,
+      "hrv": 58,
+      "restingHR": 48,
+      "battery": 27,
+      "sleepScore": 74
+    },
+    {
+      "date": "2026-08-04",
+      "sleep": 6.62,
+      "nap": 0,
+      "hrv": 75,
+      "restingHR": 44,
+      "battery": 22,
+      "sleepScore": 78
+    },
+    {
+      "date": "2026-08-05",
+      "sleep": 7.77,
+      "nap": 0,
+      "hrv": 63,
+      "restingHR": 46,
+      "battery": 26,
+      "sleepScore": 89
+    },
+    {
+      "date": "2026-08-06",
+      "sleep": 6.28,
+      "nap": 0,
+      "hrv": 61,
+      "restingHR": 46,
+      "battery": 30,
+      "sleepScore": 75
+    },
+    {
+      "date": "2026-08-07",
+      "sleep": 4.8,
+      "nap": 0,
+      "hrv": 68,
+      "restingHR": 44,
+      "battery": 19,
+      "sleepScore": 58
+    },
+    {
+      "date": "2026-08-08",
+      "sleep": 4.8,
+      "nap": 1.7,
+      "hrv": 61,
+      "restingHR": 44,
+      "battery": 10,
+      "sleepScore": 56
+    },
+    {
+      "date": "2026-08-09",
+      "sleep": 6.02,
+      "nap": 0,
+      "hrv": 65,
+      "restingHR": 48,
+      "battery": 20,
+      "sleepScore": 67
+    },
+    {
+      "date": "2026-08-10",
+      "sleep": 4.03,
+      "nap": 0,
+      "hrv": 65,
+      "restingHR": 46,
+      "battery": 21,
+      "sleepScore": 59
+    },
+    {
+      "date": "2026-08-11",
+      "sleep": 5.18,
+      "nap": 0,
+      "hrv": 62,
+      "restingHR": 47,
+      "battery": 8,
+      "sleepScore": 52
+    },
+    {
+      "date": "2026-08-12",
+      "sleep": 5.21,
+      "nap": 0,
+      "hrv": 64,
+      "restingHR": 48,
+      "battery": 13,
+      "sleepScore": 60
+    },
+    {
+      "date": "2026-08-13",
+      "sleep": 5.72,
+      "nap": 0,
+      "hrv": 62,
+      "restingHR": 48,
+      "battery": 39,
+      "sleepScore": 69
+    },
+    {
+      "date": "2026-08-14",
+      "sleep": null,
+      "nap": null,
+      "hrv": null,
+      "restingHR": 50,
+      "battery": 19,
+      "sleepScore": null
+    },
+    {
+      "date": "2026-08-15",
+      "sleep": 7.5,
+      "nap": 0,
+      "hrv": 68,
+      "restingHR": 50,
+      "battery": 36,
+      "sleepScore": 78
+    },
+    {
+      "date": "2026-08-16",
+      "sleep": 5.78,
+      "nap": 0,
+      "hrv": 68,
+      "restingHR": 44,
+      "battery": 27,
+      "sleepScore": 74
+    },
+    {
+      "date": "2026-08-17",
+      "sleep": 6.7,
+      "nap": 0,
+      "hrv": 67,
+      "restingHR": 49,
+      "battery": 18,
+      "sleepScore": 77
+    },
+    {
+      "date": "2026-08-18",
+      "sleep": 8.1,
+      "nap": 2.07,
+      "hrv": 65,
+      "restingHR": 48,
+      "battery": 28,
+      "sleepScore": 79
+    },
+    {
+      "date": "2026-08-19",
+      "sleep": 6.14,
+      "nap": 0,
+      "hrv": 73,
+      "restingHR": 47,
+      "battery": 5,
+      "sleepScore": 77
+    },
+    {
+      "date": "2026-08-20",
+      "sleep": 5.1,
+      "nap": 0,
+      "hrv": 55,
+      "restingHR": 55,
+      "battery": 5,
+      "sleepScore": 57
+    },
+    {
+      "date": "2026-08-21",
+      "sleep": 6.48,
+      "nap": 0,
+      "hrv": 58,
+      "restingHR": 52,
+      "battery": 5,
+      "sleepScore": 76
+    },
+    {
+      "date": "2026-08-22",
+      "sleep": 7.77,
+      "nap": 0,
+      "hrv": 55,
+      "restingHR": 52,
+      "battery": 25,
+      "sleepScore": 53
+    },
+    {
+      "date": "2026-08-23",
+      "sleep": 4.45,
+      "nap": 0,
+      "hrv": 64,
+      "restingHR": 49,
+      "battery": 9,
+      "sleepScore": 55
+    },
+    {
+      "date": "2026-08-24",
+      "sleep": 5.53,
+      "nap": 0,
+      "hrv": 46,
+      "restingHR": 56,
+      "battery": 12,
+      "sleepScore": 57
+    },
+    {
+      "date": "2026-08-25",
+      "sleep": null,
+      "nap": null,
+      "hrv": null,
+      "restingHR": 52,
+      "battery": 12,
+      "sleepScore": null
+    },
+    {
+      "date": "2026-08-26",
+      "sleep": 6.23,
+      "nap": 0,
+      "hrv": 42,
+      "restingHR": 55,
+      "battery": 16,
+      "sleepScore": 60
+    },
+    {
+      "date": "2026-08-27",
+      "sleep": 6.77,
+      "nap": 0,
+      "hrv": 62,
+      "restingHR": 49,
+      "battery": 10,
+      "sleepScore": 73
+    },
+    {
+      "date": "2026-08-28",
+      "sleep": 5.65,
+      "nap": 1.2,
+      "hrv": 50,
+      "restingHR": 48,
+      "battery": 30,
+      "sleepScore": 66
+    },
+    {
+      "date": "2026-08-29",
+      "sleep": 4.8,
+      "nap": 0,
+      "hrv": 61,
+      "restingHR": 49,
+      "battery": 12,
+      "sleepScore": 60
+    },
+    {
+      "date": "2026-08-30",
+      "sleep": 7.53,
+      "nap": 0,
+      "hrv": 66,
+      "restingHR": 48,
+      "battery": 34,
+      "sleepScore": 77
+    },
+    {
+      "date": "2026-08-31",
+      "sleep": 6.75,
+      "nap": 0,
+      "hrv": 65,
+      "restingHR": 43,
+      "battery": 21,
+      "sleepScore": 84
+    },
+    {
+      "date": "2026-09-01",
+      "sleep": 5.88,
+      "nap": 0,
+      "hrv": 65,
+      "restingHR": 48,
+      "battery": 18,
+      "sleepScore": 71
+    },
+    {
+      "date": "2026-09-02",
+      "sleep": 5.73,
+      "nap": 0,
+      "hrv": 64,
+      "restingHR": 48,
+      "battery": 32,
+      "sleepScore": 72
+    },
+    {
+      "date": "2026-09-03",
+      "sleep": 4.7,
+      "nap": 0,
+      "hrv": 64,
+      "restingHR": 50,
+      "battery": 13,
+      "sleepScore": 59
+    },
+    {
+      "date": "2026-09-04",
+      "sleep": 4.65,
+      "nap": 0,
+      "hrv": 71,
+      "restingHR": 48,
+      "battery": 39,
+      "sleepScore": 53
+    },
+    {
+      "date": "2026-09-05",
+      "sleep": null,
+      "nap": null,
+      "hrv": null,
+      "restingHR": null,
+      "battery": null,
+      "sleepScore": null
+    },
+    {
+      "date": "2026-09-06",
+      "sleep": null,
+      "nap": null,
+      "hrv": null,
+      "restingHR": null,
+      "battery": null,
+      "sleepScore": null
+    },
+    {
+      "date": "2026-09-07",
+      "sleep": null,
+      "nap": null,
+      "hrv": null,
+      "restingHR": null,
+      "battery": null,
+      "sleepScore": null
+    },
+    {
+      "date": "2026-09-08",
+      "sleep": null,
+      "nap": null,
+      "hrv": null,
+      "restingHR": 52,
+      "battery": 25,
+      "sleepScore": null
+    },
+    {
+      "date": "2026-09-09",
+      "sleep": 6.67,
+      "nap": 2.45,
+      "hrv": 67,
+      "restingHR": 46,
+      "battery": 49,
+      "sleepScore": 81
+    },
+    {
+      "date": "2026-09-10",
+      "sleep": 6.03,
+      "nap": 0,
+      "hrv": 66,
+      "restingHR": 49,
+      "battery": 22,
+      "sleepScore": 64
+    },
+    {
+      "date": "2026-09-11",
+      "sleep": 5.88,
+      "nap": 0.67,
+      "hrv": 59,
+      "restingHR": 50,
+      "battery": 17,
+      "sleepScore": 62
+    },
+    {
+      "date": "2026-09-12",
+      "sleep": 5.25,
+      "nap": 0,
+      "hrv": 62,
+      "restingHR": 50,
+      "battery": 10,
+      "sleepScore": 65
+    },
+    {
+      "date": "2026-09-13",
+      "sleep": 7.32,
+      "nap": 0,
+      "hrv": 62,
+      "restingHR": 50,
+      "battery": 44,
+      "sleepScore": 71
+    },
+    {
+      "date": "2026-09-14",
+      "sleep": 5.8,
+      "nap": 0,
+      "hrv": 72,
+      "restingHR": 43,
+      "battery": 33,
+      "sleepScore": 76
+    },
+    {
+      "date": "2026-09-15",
+      "sleep": 6.77,
+      "nap": 0,
+      "hrv": null,
+      "restingHR": 44,
+      "battery": 41,
+      "sleepScore": 78
+    },
+    {
+      "date": "2026-09-16",
+      "sleep": 7.05,
+      "nap": 0,
+      "hrv": null,
+      "restingHR": 42,
+      "battery": 34,
+      "sleepScore": 87
+    },
+    {
+      "date": "2026-09-17",
+      "sleep": 5.28,
+      "nap": 0,
+      "hrv": null,
+      "restingHR": 46,
+      "battery": 12,
+      "sleepScore": 62
+    },
+    {
+      "date": "2026-09-18",
+      "sleep": 1.9,
+      "nap": 0,
+      "hrv": null,
+      "restingHR": 52,
+      "battery": 5,
+      "sleepScore": 19
+    },
+    {
+      "date": "2026-09-19",
+      "sleep": null,
+      "nap": null,
+      "hrv": null,
+      "restingHR": 50,
+      "battery": 46,
+      "sleepScore": null
+    },
+    {
+      "date": "2026-09-20",
+      "sleep": null,
+      "nap": null,
+      "hrv": null,
+      "restingHR": null,
+      "battery": null,
+      "sleepScore": null
+    },
+    {
+      "date": "2026-09-21",
+      "sleep": null,
+      "nap": null,
+      "hrv": null,
+      "restingHR": null,
+      "battery": null,
+      "sleepScore": null
+    },
+    {
+      "date": "2026-09-22",
+      "sleep": null,
+      "nap": null,
+      "hrv": null,
+      "restingHR": 50,
+      "battery": 37,
+      "sleepScore": null
+    },
+    {
+      "date": "2026-09-23",
+      "sleep": 7.37,
+      "nap": 0,
+      "hrv": 82,
+      "restingHR": 40,
+      "battery": 34,
+      "sleepScore": 91
+    },
+    {
+      "date": "2026-09-24",
+      "sleep": 5.67,
+      "nap": 0,
+      "hrv": 86,
+      "restingHR": 40,
+      "battery": 23,
+      "sleepScore": 75
+    },
+    {
+      "date": "2026-09-25",
+      "sleep": 7.8,
+      "nap": 0,
+      "hrv": 72,
+      "restingHR": 41,
+      "battery": 30,
+      "sleepScore": 88
+    },
+    {
+      "date": "2026-09-26",
+      "sleep": 5.28,
+      "nap": 0,
+      "hrv": 70,
+      "restingHR": 44,
+      "battery": 23,
+      "sleepScore": 66
+    },
+    {
+      "date": "2026-09-27",
+      "sleep": 8.8,
+      "nap": 0,
+      "hrv": 75,
+      "restingHR": 41,
+      "battery": 26,
+      "sleepScore": 81
+    },
+    {
+      "date": "2026-09-28",
+      "sleep": 5.83,
+      "nap": 0,
+      "hrv": 42,
+      "restingHR": 45,
+      "battery": 27,
+      "sleepScore": 69
+    },
+    {
+      "date": "2026-09-29",
+      "sleep": 7.35,
+      "nap": 0,
+      "hrv": 76,
+      "restingHR": 41,
+      "battery": 30,
+      "sleepScore": 90
+    },
+    {
+      "date": "2026-09-30",
+      "sleep": 5.15,
+      "nap": 0,
+      "hrv": 60,
+      "restingHR": 48,
+      "battery": 6,
+      "sleepScore": 44
+    },
+    {
+      "date": "2026-10-01",
+      "sleep": null,
+      "nap": null,
+      "hrv": null,
+      "restingHR": 47,
+      "battery": 23,
+      "sleepScore": null
+    },
+    {
+      "date": "2026-10-02",
+      "sleep": null,
+      "nap": null,
+      "hrv": null,
+      "restingHR": 48,
+      "battery": 27,
+      "sleepScore": null
+    },
+    {
+      "date": "2026-10-03",
+      "sleep": 5.2,
+      "nap": 0,
+      "hrv": 70,
+      "restingHR": 46,
+      "battery": 25,
+      "sleepScore": 55
+    },
+    {
+      "date": "2026-10-04",
+      "sleep": 5.67,
+      "nap": 0,
+      "hrv": 64,
+      "restingHR": 48,
+      "battery": 36,
+      "sleepScore": 61
+    },
+    {
+      "date": "2026-10-05",
+      "sleep": 5.5,
+      "nap": 0,
+      "hrv": 76,
+      "restingHR": 43,
+      "battery": 36,
+      "sleepScore": 69
+    },
+    {
+      "date": "2026-10-06",
+      "sleep": 7.48,
+      "nap": 0,
+      "hrv": 67,
+      "restingHR": 44,
+      "battery": 35,
+      "sleepScore": 83
+    },
+    {
+      "date": "2026-10-07",
+      "sleep": 6.92,
+      "nap": 0,
+      "hrv": 74,
+      "restingHR": 43,
+      "battery": 16,
+      "sleepScore": 78
+    },
+    {
+      "date": "2026-10-08",
+      "sleep": 4.3,
+      "nap": 0,
+      "hrv": 62,
+      "restingHR": 49,
+      "battery": 9,
+      "sleepScore": 52
+    },
+    {
+      "date": "2026-10-09",
+      "sleep": 6.9,
+      "nap": 0,
+      "hrv": 62,
+      "restingHR": 48,
+      "battery": 24,
+      "sleepScore": 79
+    },
+    {
+      "date": "2026-10-10",
+      "sleep": 1.43,
+      "nap": 0,
+      "hrv": 67,
+      "restingHR": 45,
+      "battery": 16,
+      "sleepScore": 29
+    },
+    {
+      "date": "2026-10-11",
+      "sleep": 4.25,
+      "nap": 0,
+      "hrv": 70,
+      "restingHR": 48,
+      "battery": null,
+      "sleepScore": 52
+    },
+    {
+      "date": "2026-10-12",
+      "sleep": null,
+      "nap": null,
+      "hrv": null,
+      "restingHR": 50,
+      "battery": 20,
+      "sleepScore": null
+    },
+    {
+      "date": "2026-10-13",
+      "sleep": 8.1,
+      "nap": 0,
+      "hrv": 64,
+      "restingHR": 46,
+      "battery": 25,
+      "sleepScore": 84
+    },
+    {
+      "date": "2026-10-14",
+      "sleep": 3.87,
+      "nap": 0,
+      "hrv": 66,
+      "restingHR": 44,
+      "battery": 5,
+      "sleepScore": 50
+    },
+    {
+      "date": "2026-10-15",
+      "sleep": 6.18,
+      "nap": 0,
+      "hrv": 53,
+      "restingHR": 49,
+      "battery": 7,
+      "sleepScore": 73
+    },
+    {
+      "date": "2026-10-16",
+      "sleep": 1.47,
+      "nap": 0.85,
+      "hrv": 64,
+      "restingHR": 50,
+      "battery": 21,
+      "sleepScore": 27
+    },
+    {
+      "date": "2026-10-17",
+      "sleep": 9.33,
+      "nap": 0,
+      "hrv": 61,
+      "restingHR": 48,
+      "battery": 23,
+      "sleepScore": 89
+    },
+    {
+      "date": "2026-10-18",
+      "sleep": 5.38,
+      "nap": 1.1,
+      "hrv": 62,
+      "restingHR": 51,
+      "battery": 15,
+      "sleepScore": 65
+    },
+    {
+      "date": "2026-10-19",
+      "sleep": 7.1,
+      "nap": 0,
+      "hrv": 62,
+      "restingHR": 49,
+      "battery": 10,
+      "sleepScore": 75
+    },
+    {
+      "date": "2026-10-20",
+      "sleep": 6.3,
+      "nap": 0,
+      "hrv": 57,
+      "restingHR": 52,
+      "battery": 38,
+      "sleepScore": 69
+    },
+    {
+      "date": "2026-10-21",
+      "sleep": null,
+      "nap": null,
+      "hrv": null,
+      "restingHR": 53,
+      "battery": 19,
+      "sleepScore": null
+    },
+    {
+      "date": "2026-10-22",
+      "sleep": 6.47,
+      "nap": 0,
+      "hrv": 61,
+      "restingHR": 50,
+      "battery": 35,
+      "sleepScore": 74
+    },
+    {
+      "date": "2026-10-23",
+      "sleep": null,
+      "nap": null,
+      "hrv": null,
+      "restingHR": 54,
+      "battery": 16,
+      "sleepScore": null
+    },
+    {
+      "date": "2026-10-24",
+      "sleep": 7.55,
+      "nap": 0,
+      "hrv": 66,
+      "restingHR": 46,
+      "battery": 60,
+      "sleepScore": 80
+    },
+    {
+      "date": "2026-10-25",
+      "sleep": null,
+      "nap": null,
+      "hrv": null,
+      "restingHR": null,
+      "battery": null,
+      "sleepScore": null
+    },
+    {
+      "date": "2026-10-26",
+      "sleep": null,
+      "nap": null,
+      "hrv": null,
+      "restingHR": 55,
+      "battery": 14,
+      "sleepScore": null
+    },
+    {
+      "date": "2026-10-27",
+      "sleep": 6.47,
+      "nap": 0,
+      "hrv": 55,
+      "restingHR": 53,
+      "battery": 5,
+      "sleepScore": 58
+    },
+    {
+      "date": "2026-10-28",
+      "sleep": 6.92,
+      "nap": 0,
+      "hrv": 62,
+      "restingHR": 49,
+      "battery": 18,
+      "sleepScore": 77
+    },
+    {
+      "date": "2026-10-29",
+      "sleep": 5.42,
+      "nap": 0,
+      "hrv": 66,
+      "restingHR": 46,
+      "battery": 27,
+      "sleepScore": 67
+    },
+    {
+      "date": "2026-10-30",
+      "sleep": 5.25,
+      "nap": 0,
+      "hrv": 66,
+      "restingHR": 45,
+      "battery": 12,
+      "sleepScore": 63
+    },
+    {
+      "date": "2026-10-31",
+      "sleep": 5.51,
+      "nap": 1.08,
+      "hrv": 65,
+      "restingHR": 48,
+      "battery": 63,
+      "sleepScore": 66
+    },
+    {
+      "date": "2026-11-01",
+      "sleep": 6.93,
+      "nap": 0,
+      "hrv": 63,
+      "restingHR": 49,
+      "battery": 10,
+      "sleepScore": 73
+    },
+    {
+      "date": "2026-11-02",
+      "sleep": 6.19,
+      "nap": 0.77,
+      "hrv": 60,
+      "restingHR": 47,
+      "battery": 32,
+      "sleepScore": 62
+    },
+    {
+      "date": "2026-11-03",
+      "sleep": 7.02,
+      "nap": 0,
+      "hrv": 78,
+      "restingHR": 44,
+      "battery": 53,
+      "sleepScore": 84
+    },
+    {
+      "date": "2026-11-04",
+      "sleep": null,
+      "nap": null,
+      "hrv": null,
+      "restingHR": 51,
+      "battery": 12,
+      "sleepScore": null
+    },
+    {
+      "date": "2026-11-05",
+      "sleep": 6.88,
+      "nap": 0,
+      "hrv": 64,
+      "restingHR": 47,
+      "battery": 32,
+      "sleepScore": 73
+    },
+    {
+      "date": "2026-11-06",
+      "sleep": 7.23,
+      "nap": 0,
+      "hrv": 70,
+      "restingHR": 43,
+      "battery": 18,
+      "sleepScore": 54
+    },
+    {
+      "date": "2026-11-07",
+      "sleep": 5.97,
+      "nap": 0,
+      "hrv": 63,
+      "restingHR": 45,
+      "battery": 36,
+      "sleepScore": 60
+    },
+    {
+      "date": "2026-11-08",
+      "sleep": 6.97,
+      "nap": 0,
+      "hrv": 69,
+      "restingHR": 47,
+      "battery": 18,
+      "sleepScore": 82
+    },
+    {
+      "date": "2026-11-09",
+      "sleep": 7.23,
+      "nap": 0,
+      "hrv": 72,
+      "restingHR": 41,
+      "battery": 45,
+      "sleepScore": 87
+    },
+    {
+      "date": "2026-11-10",
+      "sleep": 8.5,
+      "nap": 0,
+      "hrv": 74,
+      "restingHR": 41,
+      "battery": 41,
+      "sleepScore": 78
+    },
+    {
+      "date": "2026-11-11",
+      "sleep": 3.87,
+      "nap": 0,
+      "hrv": 62,
+      "restingHR": 45,
+      "battery": 7,
+      "sleepScore": 49
+    },
+    {
+      "date": "2026-11-12",
+      "sleep": 7.75,
+      "nap": 0,
+      "hrv": 64,
+      "restingHR": 48,
+      "battery": 19,
+      "sleepScore": 59
+    },
+    {
+      "date": "2026-11-13",
+      "sleep": 4.77,
+      "nap": 0,
+      "hrv": 56,
+      "restingHR": 48,
+      "battery": 9,
+      "sleepScore": 58
+    },
+    {
+      "date": "2026-11-14",
+      "sleep": 5.95,
+      "nap": 0,
+      "hrv": 61,
+      "restingHR": 48,
+      "battery": 16,
+      "sleepScore": 69
+    },
+    {
+      "date": "2026-11-15",
+      "sleep": 6.95,
+      "nap": 0,
+      "hrv": 68,
+      "restingHR": 42,
+      "battery": 16,
+      "sleepScore": 72
+    },
+    {
+      "date": "2026-11-16",
+      "sleep": 6.5,
+      "nap": 0,
+      "hrv": 69,
+      "restingHR": 47,
+      "battery": 14,
+      "sleepScore": 75
+    },
+    {
+      "date": "2026-11-17",
+      "sleep": 6.48,
+      "nap": 0,
+      "hrv": 71,
+      "restingHR": 46,
+      "battery": 31,
+      "sleepScore": 72
+    },
+    {
+      "date": "2026-11-18",
+      "sleep": 6.85,
+      "nap": 0,
+      "hrv": 66,
+      "restingHR": 45,
+      "battery": 12,
+      "sleepScore": 74
+    },
+    {
+      "date": "2026-11-19",
+      "sleep": 5.73,
+      "nap": 0,
+      "hrv": 62,
+      "restingHR": 47,
+      "battery": 19,
+      "sleepScore": 70
+    },
+    {
+      "date": "2026-11-20",
+      "sleep": 4.32,
+      "nap": 0,
+      "hrv": 61,
+      "restingHR": 46,
+      "battery": 12,
+      "sleepScore": 54
+    },
+    {
+      "date": "2026-11-21",
+      "sleep": 6.25,
+      "nap": 0,
+      "hrv": 52,
+      "restingHR": 50,
+      "battery": 5,
+      "sleepScore": 56
+    },
+    {
+      "date": "2026-11-22",
+      "sleep": 5.2,
+      "nap": 0,
+      "hrv": 47,
+      "restingHR": 50,
+      "battery": 5,
+      "sleepScore": 48
+    },
+    {
+      "date": "2026-11-23",
+      "sleep": 6.65,
+      "nap": 0,
+      "hrv": 69,
+      "restingHR": 46,
+      "battery": 9,
+      "sleepScore": 79
+    },
+    {
+      "date": "2026-11-24",
+      "sleep": 3.72,
+      "nap": 0,
+      "hrv": 59,
+      "restingHR": 51,
+      "battery": 5,
+      "sleepScore": 45
+    },
+    {
+      "date": "2026-11-25",
+      "sleep": 6.77,
+      "nap": 0,
+      "hrv": 71,
+      "restingHR": 47,
+      "battery": 11,
+      "sleepScore": 79
+    },
+    {
+      "date": "2026-11-26",
+      "sleep": null,
+      "nap": null,
+      "hrv": null,
+      "restingHR": 48,
+      "battery": 36,
+      "sleepScore": null
+    },
+    {
+      "date": "2026-11-27",
+      "sleep": 10.5,
+      "nap": 0,
+      "hrv": 73,
+      "restingHR": 48,
+      "battery": 44,
+      "sleepScore": 81
+    },
+    {
+      "date": "2026-11-28",
+      "sleep": 8.93,
+      "nap": 0,
+      "hrv": 67,
+      "restingHR": 45,
+      "battery": 15,
+      "sleepScore": 89
+    },
+    {
+      "date": "2026-11-29",
+      "sleep": 8,
+      "nap": 0,
+      "hrv": 71,
+      "restingHR": 48,
+      "battery": 31,
+      "sleepScore": 88
+    },
+    {
+      "date": "2026-11-30",
+      "sleep": 5.78,
+      "nap": 0,
+      "hrv": 72,
+      "restingHR": 44,
+      "battery": 11,
+      "sleepScore": 63
+    },
+    {
+      "date": "2026-12-01",
+      "sleep": 3.9,
+      "nap": 0,
+      "hrv": 56,
+      "restingHR": 49,
+      "battery": 21,
+      "sleepScore": 41
+    },
+    {
+      "date": "2026-12-02",
+      "sleep": 7.03,
+      "nap": 0,
+      "hrv": 71,
+      "restingHR": 45,
+      "battery": 21,
+      "sleepScore": 76
+    },
+    {
+      "date": "2026-12-03",
+      "sleep": null,
+      "nap": null,
+      "hrv": null,
+      "restingHR": 51,
+      "battery": 13,
+      "sleepScore": null
+    },
+    {
+      "date": "2026-12-04",
+      "sleep": 5.55,
+      "nap": 0,
+      "hrv": 59,
+      "restingHR": 50,
+      "battery": 20,
+      "sleepScore": 62
+    },
+    {
+      "date": "2026-12-05",
+      "sleep": 4.92,
+      "nap": 0.5,
+      "hrv": 67,
+      "restingHR": 46,
+      "battery": 23,
+      "sleepScore": 62
+    },
+    {
+      "date": "2026-12-06",
+      "sleep": 6.9,
+      "nap": 0,
+      "hrv": 75,
+      "restingHR": 46,
+      "battery": 36,
+      "sleepScore": 72
+    },
+    {
+      "date": "2026-12-07",
+      "sleep": 7.78,
+      "nap": 0,
+      "hrv": 71,
+      "restingHR": 43,
+      "battery": 35,
+      "sleepScore": 91
+    },
+    {
+      "date": "2026-12-08",
+      "sleep": 5.78,
+      "nap": 0,
+      "hrv": 73,
+      "restingHR": 44,
+      "battery": 26,
+      "sleepScore": 72
+    },
+    {
+      "date": "2026-12-09",
+      "sleep": 7.73,
+      "nap": 0,
+      "hrv": 73,
+      "restingHR": 44,
+      "battery": 36,
+      "sleepScore": 81
+    },
+    {
+      "date": "2026-12-10",
+      "sleep": 7.4,
+      "nap": 0,
+      "hrv": 79,
+      "restingHR": 45,
+      "battery": 20,
+      "sleepScore": 84
+    },
+    {
+      "date": "2026-12-11",
+      "sleep": 8.55,
+      "nap": 0,
+      "hrv": 67,
+      "restingHR": 48,
+      "battery": 20,
+      "sleepScore": 83
+    },
+    {
+      "date": "2026-12-12",
+      "sleep": 6.85,
+      "nap": 0,
+      "hrv": 76,
+      "restingHR": 46,
+      "battery": 30,
+      "sleepScore": 81
+    },
+    {
+      "date": "2026-12-13",
+      "sleep": 5.96,
+      "nap": 0,
+      "hrv": 67,
+      "restingHR": 49,
+      "battery": 23,
+      "sleepScore": 53
+    },
+    {
+      "date": "2026-12-14",
+      "sleep": 7.63,
+      "nap": 0,
+      "hrv": 67,
+      "restingHR": 48,
+      "battery": 34,
+      "sleepScore": 74
+    },
+    {
+      "date": "2026-12-15",
+      "sleep": 9.5,
+      "nap": 0,
+      "hrv": 71,
+      "restingHR": 43,
+      "battery": 46,
+      "sleepScore": 67
+    },
+    {
+      "date": "2026-12-16",
+      "sleep": 10.66,
+      "nap": 0,
+      "hrv": 68,
+      "restingHR": 43,
+      "battery": 52,
+      "sleepScore": 81
+    },
+    {
+      "date": "2026-12-17",
+      "sleep": null,
+      "nap": null,
+      "hrv": null,
+      "restingHR": 45,
+      "battery": 46,
+      "sleepScore": null
+    },
+    {
+      "date": "2026-12-18",
+      "sleep": 8.65,
+      "nap": 0,
+      "hrv": 80,
+      "restingHR": 50,
+      "battery": 37,
+      "sleepScore": 83
+    },
+    {
+      "date": "2026-12-19",
+      "sleep": 6.35,
+      "nap": 0,
+      "hrv": 79,
+      "restingHR": 41,
+      "battery": 56,
+      "sleepScore": 82
+    },
+    {
+      "date": "2026-12-20",
+      "sleep": 10.38,
+      "nap": 0,
+      "hrv": 79,
+      "restingHR": 38,
+      "battery": 35,
+      "sleepScore": 94
+    },
+    {
+      "date": "2026-12-21",
+      "sleep": 6.28,
+      "nap": 1.47,
+      "hrv": 72,
+      "restingHR": 44,
+      "battery": 46,
+      "sleepScore": 67
+    },
+    {
+      "date": "2026-12-22",
+      "sleep": 5.35,
+      "nap": 0,
+      "hrv": 77,
+      "restingHR": 40,
+      "battery": 40,
+      "sleepScore": 85
+    },
+    {
+      "date": "2026-12-23",
+      "sleep": 10.05,
+      "nap": 0,
+      "hrv": 82,
+      "restingHR": 41,
+      "battery": 48,
+      "sleepScore": 86
+    },
+    {
+      "date": "2026-12-24",
+      "sleep": 4.18,
+      "nap": 2.12,
+      "hrv": 68,
+      "restingHR": 44,
+      "battery": 35,
+      "sleepScore": 47
+    },
+    {
+      "date": "2026-12-25",
+      "sleep": 8.18,
+      "nap": 0,
+      "hrv": 75,
+      "restingHR": 42,
+      "battery": 50,
+      "sleepScore": 82
+    },
+    {
+      "date": "2026-12-26",
+      "sleep": 10.27,
+      "nap": 0,
+      "hrv": 80,
+      "restingHR": 39,
+      "battery": 34,
+      "sleepScore": 86
+    },
+    {
+      "date": "2026-12-27",
+      "sleep": 7.41,
+      "nap": 0,
+      "hrv": 75,
+      "restingHR": 40,
+      "battery": 51,
+      "sleepScore": 90
+    },
+    {
+      "date": "2026-12-28",
+      "sleep": null,
+      "nap": null,
+      "hrv": null,
+      "restingHR": null,
+      "battery": null,
+      "sleepScore": null
+    }
+  ],
+  "vo2max": [
+    {
+      "date": "2026-01-10",
+      "value": 58.8
+    },
+    {
+      "date": "2026-01-19",
+      "value": 59.5
+    },
+    {
+      "date": "2026-01-25",
+      "value": 59.7
+    },
+    {
+      "date": "2026-01-31",
+      "value": 59.4
+    },
+    {
+      "date": "2026-02-06",
+      "value": 57.8
+    },
+    {
+      "date": "2026-02-07",
+      "value": 57.4
+    },
+    {
+      "date": "2026-02-13",
+      "value": 57.5
+    },
+    {
+      "date": "2026-02-15",
+      "value": 57.7
+    },
+    {
+      "date": "2026-03-08",
+      "value": 57.4
+    },
+    {
+      "date": "2026-03-12",
+      "value": 57.2
+    },
+    {
+      "date": "2026-03-14",
+      "value": 56.8
+    },
+    {
+      "date": "2026-03-21",
+      "value": 56.4
+    },
+    {
+      "date": "2026-03-22",
+      "value": 56.3
+    },
+    {
+      "date": "2026-03-25",
+      "value": 57.1
+    },
+    {
+      "date": "2026-03-28",
+      "value": 57
+    },
+    {
+      "date": "2026-03-30",
+      "value": 57.1
+    },
+    {
+      "date": "2026-03-31",
+      "value": 57.1
+    },
+    {
+      "date": "2026-04-04",
+      "value": 57.1
+    },
+    {
+      "date": "2026-04-05",
+      "value": 57.3
+    },
+    {
+      "date": "2026-04-17",
+      "value": 57.4
+    },
+    {
+      "date": "2026-04-18",
+      "value": 57.4
+    },
+    {
+      "date": "2026-04-25",
+      "value": 58.1
+    },
+    {
+      "date": "2026-04-26",
+      "value": 58.2
+    },
+    {
+      "date": "2026-05-03",
+      "value": 58.2
+    },
+    {
+      "date": "2026-05-07",
+      "value": 57.7
+    },
+    {
+      "date": "2026-05-09",
+      "value": 57.6
+    },
+    {
+      "date": "2026-05-15",
+      "value": 57.3
+    },
+    {
+      "date": "2026-05-20",
+      "value": 57.7
+    },
+    {
+      "date": "2026-05-22",
+      "value": 57.6
+    },
+    {
+      "date": "2026-05-26",
+      "value": 57.5
+    },
+    {
+      "date": "2026-05-28",
+      "value": 57.1
+    },
+    {
+      "date": "2026-05-30",
+      "value": 57.4
+    },
+    {
+      "date": "2026-06-01",
+      "value": 57.6
+    },
+    {
+      "date": "2026-06-11",
+      "value": 57.2
+    },
+    {
+      "date": "2026-06-15",
+      "value": 57.1
+    },
+    {
+      "date": "2026-06-16",
+      "value": 57.1
+    },
+    {
+      "date": "2026-06-17",
+      "value": 57.1
+    },
+    {
+      "date": "2026-06-18",
+      "value": 57.2
+    },
+    {
+      "date": "2026-06-24",
+      "value": 57.2
+    },
+    {
+      "date": "2026-06-25",
+      "value": 57.3
+    },
+    {
+      "date": "2026-06-26",
+      "value": 57.3
+    },
+    {
+      "date": "2026-06-30",
+      "value": 57.7
+    },
+    {
+      "date": "2026-07-02",
+      "value": 57.8
+    },
+    {
+      "date": "2026-07-03",
+      "value": 57.4
+    },
+    {
+      "date": "2026-07-07",
+      "value": 58.3
+    },
+    {
+      "date": "2026-07-08",
+      "value": 58.8
+    },
+    {
+      "date": "2026-07-12",
+      "value": 58.8
+    },
+    {
+      "date": "2026-07-15",
+      "value": 58.7
+    },
+    {
+      "date": "2026-07-19",
+      "value": 58.8
+    },
+    {
+      "date": "2026-07-31",
+      "value": 58
+    },
+    {
+      "date": "2026-08-02",
+      "value": 57.6
+    },
+    {
+      "date": "2026-08-09",
+      "value": 57.3
+    },
+    {
+      "date": "2026-08-17",
+      "value": 56.7
+    },
+    {
+      "date": "2026-08-29",
+      "value": 56.8
+    },
+    {
+      "date": "2026-08-31",
+      "value": 56.1
+    },
+    {
+      "date": "2026-09-11",
+      "value": 56
+    },
+    {
+      "date": "2026-09-12",
+      "value": 55.9
+    },
+    {
+      "date": "2026-09-19",
+      "value": 55.8
+    },
+    {
+      "date": "2026-09-25",
+      "value": 56.1
+    },
+    {
+      "date": "2026-10-02",
+      "value": 55.9
+    },
+    {
+      "date": "2026-10-03",
+      "value": 55.9
+    },
+    {
+      "date": "2026-10-07",
+      "value": 55.9
+    },
+    {
+      "date": "2026-10-14",
+      "value": 57.8
+    },
+    {
+      "date": "2026-10-17",
+      "value": 56.3
+    },
+    {
+      "date": "2026-10-18",
+      "value": 56
+    },
+    {
+      "date": "2026-10-21",
+      "value": 56.1
+    },
+    {
+      "date": "2026-10-23",
+      "value": 56.3
+    },
+    {
+      "date": "2026-10-24",
+      "value": 56.5
+    },
+    {
+      "date": "2026-10-28",
+      "value": 56.7
+    },
+    {
+      "date": "2026-10-30",
+      "value": 56.9
+    },
+    {
+      "date": "2026-10-31",
+      "value": 56.7
+    },
+    {
+      "date": "2026-11-01",
+      "value": 56.8
+    },
+    {
+      "date": "2026-11-04",
+      "value": 57.1
+    },
+    {
+      "date": "2026-11-06",
+      "value": 57.2
+    },
+    {
+      "date": "2026-11-07",
+      "value": 57.4
+    },
+    {
+      "date": "2026-11-08",
+      "value": 57.4
+    },
+    {
+      "date": "2026-11-14",
+      "value": 57.7
+    },
+    {
+      "date": "2026-11-18",
+      "value": 57.9
+    },
+    {
+      "date": "2026-11-22",
+      "value": 57.3
+    },
+    {
+      "date": "2026-11-25",
+      "value": 57.9
+    },
+    {
+      "date": "2026-11-28",
+      "value": 58.6
+    },
+    {
+      "date": "2026-12-03",
+      "value": 58.2
+    },
+    {
+      "date": "2026-12-05",
+      "value": 58.2
+    },
+    {
+      "date": "2026-12-09",
+      "value": 57.9
+    },
+    {
+      "date": "2026-12-10",
+      "value": 57.9
+    },
+    {
+      "date": "2026-12-12",
+      "value": 57.9
+    },
+    {
+      "date": "2026-12-13",
+      "value": 57.9
+    },
+    {
+      "date": "2026-12-15",
+      "value": 58
+    },
+    {
+      "date": "2026-12-17",
+      "value": 58.1
+    },
+    {
+      "date": "2026-12-18",
+      "value": 58.2
+    },
+    {
+      "date": "2026-12-20",
+      "value": 58.1
+    },
+    {
+      "date": "2026-12-22",
+      "value": 58.2
+    },
+    {
+      "date": "2026-12-25",
+      "value": 58
+    },
+    {
+      "date": "2026-12-26",
+      "value": 58.1
+    },
+    {
+      "date": "2026-12-27",
+      "value": 57.9
+    }
+  ]
+}

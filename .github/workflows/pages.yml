@@ -3,30 +3,79 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '23 */2 * * *'
 permissions:
   contents: read
   pages: write
   id-token: write
 concurrency:
   group: pacelab-pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      ready: ${{ steps.gate.outputs.ready }}
     steps:
+      - id: gate
+        env:
+          HAS_GARMIN_TOKEN: ${{ secrets.GARMIN_DATA_READ_TOKEN != '' }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$HAS_GARMIN_TOKEN" != true ]; then
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "Scheduled refresh skipped: private Garmin read credential is not configured."
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/checkout@v4
+        if: steps.gate.outputs.ready == 'true'
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
+        if: steps.gate.outputs.ready == 'true'
         with:
           node-version: '22'
+      - name: Check whether private source is authorized
+        if: steps.gate.outputs.ready == 'true'
+        id: source
+        env:
+          HAS_GARMIN_TOKEN: ${{ secrets.GARMIN_DATA_READ_TOKEN != '' }}
+        run: echo "enabled=$HAS_GARMIN_TOKEN" >> "$GITHUB_OUTPUT"
+      - name: Read private Garmin source
+        if: steps.source.outputs.enabled == 'true'
+        uses: actions/checkout@v4
+        with:
+          repository: camlevy-cloud/garmin-training-data
+          ref: main
+          token: ${{ secrets.GARMIN_DATA_READ_TOKEN }}
+          path: .garmin-source
+          persist-credentials: false
+          sparse-checkout: |
+            exports
+            readiness/latest.json
+          sparse-checkout-cone-mode: false
+      - name: Normalize and validate data
+        if: steps.source.outputs.enabled == 'true'
+        run: node scripts/normalize-garmin.mjs .garmin-source src/data/garmin.json
+      - name: Remove private source before build
+        if: always() && steps.gate.outputs.ready == 'true'
+        run: rm -rf .garmin-source
       - run: npm install
+        if: steps.gate.outputs.ready == 'true'
       - run: npm test
+        if: steps.gate.outputs.ready == 'true'
       - run: npm run build
+        if: steps.gate.outputs.ready == 'true'
       - uses: actions/configure-pages@v5
+        if: steps.gate.outputs.ready == 'true'
       - uses: actions/upload-pages-artifact@v3
+        if: steps.gate.outputs.ready == 'true'
         with:
           path: dist
   deploy:
     needs: build
+    if: needs.build.outputs.ready == 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
