@@ -115,7 +115,7 @@ async function coachFixture(t,flags={}){
   if(url===base+"/issues/101")return Response.json(diagIssue);
   if(url.startsWith(base+"/issues/101/comments?"))return Response.json(flags.diag==="verified"?[intake]:[]);
   if(url.startsWith(base+"/issues/99/comments?"))return Response.json(flags.prior?[{user:{id:372983936},body:"PACELAB APPROVE v1 "+row.latestDigest}]:[]);
-  if(url.startsWith(base+"/issues?"))return Response.json(flags.duplicate?[issue]:flags.diag?[diagIssue]:[]);
+  if(url.startsWith(base+"/issues?"))return Response.json(flags.nonceMatch?[{...issue,body:"<!-- pacelab-client:11111111-1111-4111-8111-111111111111 -->\n\n### Request type\n\nworkout_request\n\n### Target date\n\n"+day+"\n\n### Message\n\nPlease suggest an easy run.\n\n### Workout delivery\n\n- [x] "+consent}]:flags.duplicate?[issue]:flags.diag?[diagIssue]:[]);
   if(url.startsWith(base+"/contents/")){const p=url.slice((base+"/contents/").length).split("?")[0];return Object.hasOwn(files,p)?Response.json(files[p]):new Response(null,{status:404});}
   assert.fail("Unexpected endpoint "+url);
  });
@@ -158,9 +158,10 @@ for(const action of ["revise","reject"])test(action+" preserves exact decision f
 for(const flag of ["conflict","tampered","prior"])test("blocked approval: "+flag,async t=>{
  const f=await coachFixture(t,{[flag]:true});assert.equal((await f.post("/api/coach/decision",f.approval)).status,409);assert.equal(f.posts.length,0);
 });
-test("duplicate automatic addition blocked",async t=>{
- const f=await coachFixture(t,{duplicate:true});const response=await f.post("/api/coach/request",f.request);assert.equal(response.status,409);assert.deepEqual((await response.json()).conflicts,[{id:"issue-99",issue:99}]);assert.equal(f.posts.length,0);
- assert.equal((await f.post("/api/coach/request",{...f.request,autoDelivery:false})).status,201);assert.match(f.posts[0].payload.body,/- \[ \] There is no Runna run/);
+test("separate automatic requests may share a date",async t=>{
+ const f=await coachFixture(t,{duplicate:true});
+ assert.equal((await f.post("/api/coach/request",f.request)).status,201);
+ assert.equal(f.posts.length,1);
 });
 test("approval alone is not delivery evidence",async t=>{
  const f=await coachFixture(t);f.row.state="approved_manual";
@@ -213,20 +214,17 @@ test("pending proposal must use its existing revision control",async t=>{
  const f=await coachFixture(t);assert.equal((await f.post("/api/coach/request",{...f.request,autoDelivery:false,followupOf:"issue-99"})).status,409);assert.equal(f.posts.length,0);
 });
 
-test("verified terminal advisory does not reserve an automatic addition date",async t=>{
+test("a terminal advisory, approved request or existing proposal on the date is not a date lock",async t=>{
  const f=await coachFixture(t,{duplicate:true,advisory:true});
- const response=await f.post("/api/coach/request",f.request);
- assert.equal(response.status,201);
- assert.equal(f.posts.length,1);
- assert.match(f.posts[0].payload.body,/- \[x\] There is no Runna run/);
+ assert.equal((await f.post("/api/coach/request",f.request)).status,201);
+ f.row.state="approved_manual";
+ assert.equal((await f.post("/api/coach/request",{...f.request,nonce:"22222222-2222-4222-8222-222222222222"})).status,201);
+ assert.equal(f.posts.length,2);
 });
-test("tampered terminal advisory cannot release a date",async t=>{
- const f=await coachFixture(t,{duplicate:true,advisory:true,tampered:true});
- assert.equal((await f.post("/api/coach/request",f.request)).status,409);
- assert.equal(f.posts.length,0);
-});
-test("approved automatic addition still blocks same-date submission",async t=>{
- const f=await coachFixture(t,{duplicate:true});f.row.state="approved_manual";
- assert.equal((await f.post("/api/coach/request",f.request)).status,409);
+test("same nonce returns existing request and cannot write different content",async t=>{
+ const f=await coachFixture(t,{nonceMatch:true});
+ const r=await f.post("/api/coach/request",f.request);
+ assert.equal(r.status,200);assert.equal((await r.json()).issue,99);
+ assert.equal((await f.post("/api/coach/request",{...f.request,message:"Different workout"})).status,409);
  assert.equal(f.posts.length,0);
 });

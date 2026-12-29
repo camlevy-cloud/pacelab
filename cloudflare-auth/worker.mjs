@@ -273,29 +273,23 @@ async function coachRoute(req,env,session,url){
    check(prior.req.kind==="workout_request"&&prior.req.targetDate===input.date&&prior.review,"Follow-up date must match the reviewed request.");
   }
   if(input.autoDelivery){check(!synthetic(message),"Test requests cannot opt into Garmin delivery.",400);await eligibleDate(token,input.date);}
-  // Check recent issues before writing. No retries after an ambiguous POST.
-  const issues=await ghCoach(token,"/issues?state=all&sort=created&direction=desc&per_page=100");
-  check(Array.isArray(issues),"Could not check existing requests.",503);
+  // Distinct authenticated submissions may share a date. Deduplicate only the same client nonce.
+  // Search the full bounded history; never turn an ambiguous write into a new request.
   const marker="<!-- pacelab-client:"+input.nonce+" -->";
-  const duplicate=issues.find(i=>issueOwner(i,i.number)&&String(i.body||"").startsWith(marker+"\n"));
-  if(duplicate)return coachJSON({issue:duplicate.number,duplicate:true},200);
-  if(input.autoDelivery){
-   check(issues.length<100,"Cannot establish uniqueness from recent requests. Submit review-only or inspect the private mailbox.");
-   const candidates=issues.filter(i=>Number.isSafeInteger(i.number)&&issueOwner(i,i.number)&&i.state==="open"&&fields(i.body)["Target date"]===input.date&&optIn(normalized(fields(i.body))));
-   const rows=await listIndex(token),conflicts=[];
-   for(const i of candidates){
-    const id="issue-"+i.number,row=rows.find(r=>r.requestId===id);
-    // A verified final advisory without a proposal or decision cannot ever authorize delivery.
-    // Keep missing, unverified, active, approved and historical records conservative.
-    if(row?.state==="responded"&&!EXCLUDED.has(id)){
-     const prior=await loadReview(token,id);
-     if(prior.row.state==="responded"&&prior.issue.body===i.body&&prior.req.targetDate===input.date&&prior.review?.proposal===null&&!prior.decision)continue;
-    }
-    conflicts.push({id,issue:i.number});
-   }
-   if(conflicts.length)return coachJSON({error:"An active or unresolved automatic addition request already exists for this date. This is a request conflict, not proof of a scheduled workout.",code:"automatic_addition_conflict",conflicts},409);
-  }
   const body=marker+(parent?"\n<!-- pacelab-followup:"+parent+" -->":"")+"\n\n### Request type\n\nworkout_request\n\n### Target date\n\n"+input.date+"\n\n### Message\n\n"+message+"\n\n### Workout delivery\n\n- ["+(input.autoDelivery?"x":" ")+"] "+FORM_CONSENT;
+  let complete=false;
+  for(let page=1;page<=20;page++){
+   const issues=await ghCoach(token,"/issues?state=all&sort=created&direction=desc&per_page=100&page="+page);
+   check(Array.isArray(issues),"Could not check existing request identities.",503);
+   const matches=issues.filter(i=>issueOwner(i,i.number)&&String(i.body||"").startsWith(marker+"\n"));
+   check(matches.length<=1,"Duplicate request identity; inspect the mailbox.");
+   if(matches.length===1){
+    check(matches[0].body===body,"This submission identity already belongs to a different request. Refresh before submitting.");
+    return coachJSON({issue:matches[0].number,duplicate:true},200);
+   }
+   if(issues.length<100){complete=true;break;}
+  }
+  check(complete,"Cannot verify request identity across the mailbox. Inspect before submitting.",503);
   const created=await ghCoach(token,"/issues",{method:"POST",body:{title:"[PaceLab] Workout request — "+input.date,body}});
   check(Number.isSafeInteger(created.number)&&issueOwner(created,created.number)&&created.body===body,"GitHub write outcome needs manual verification.",503);
   return coachJSON({issue:created.number,duplicate:false},201);
