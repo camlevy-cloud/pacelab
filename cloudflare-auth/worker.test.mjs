@@ -98,6 +98,14 @@ async function coachFixture(t,flags={}){
  const issue={number:99,user:{id:372983936},title:"[PaceLab] Fixture",state:"open",created_at:stamp,body:"### Request type\n\nworkout_request\n\n### Target date\n\n"+day+"\n\n### Message\n\nPlease suggest a run.\n\n### Workout delivery\n\n- [x] "+consent};
  const cal={schemaVersion:1,source:"garmin-ics",fetchedAtUtc:stamp,events:[{date:today},{date:offset(5)},...(flags.conflict?[{date:day}]:[])]};
  const files={"mailbox/index.json":{schemaVersion:1,executionAuthority:"none",requests:[row]},"mailbox/requests/issue-99.json":stored,"mailbox/reviews/issue-99/v0001.json":review,"mailbox/general-coaching.json":{schemaVersion:1,enabled:true,mode:"approved_additions_only",approvalRequired:true,excludedRequestIds:["issue-3","issue-4"],requestCreatedAfterUtc:"2026-01-01T00:00:00Z"},"calendar/latest.json":cal,"coaching-context/latest.json":{sourceSyncAtUtc:stamp,calendar:cal}};
+ if(flags.insights){
+  const brief={schemaVersion:2,kind:"daily",date:today,createdAtUtc:stamp,context:{asOf:today,sourceSyncAtUtc:stamp,calendarFetchedAtUtc:stamp},summary:"Private fixture",dataQuality:"verified",proposals:[],executionAuthority:"none"};
+  const path="briefings/daily/"+today+".json";
+  files["mailbox/"+path]=brief;
+  files["mailbox/briefing-index.json"]={schemaVersion:1,executionAuthority:"none",archive:[{kind:"daily",date:today,path,digest:await hash(brief),executionAuthority:"none"}]};
+  if(flags.badInsight)brief.summary="Tampered fixture";
+ }
+ if(flags.checkinSaved)files["checkins/"+today+".json"]={schemaVersion:1,date:today,energy:4,soreness:3,kneePain:0,mentalStress:1,notes:""};
  if(flags.submissionConfig||flags.submissionRequest)files["mailbox/submission-publishing.json"]={schemaVersion:1,enabled:true,mode:"submission_authorized_additions",requestCreatedAfterUtc:"2026-01-01T00:00:00Z",authorization:"I authorize automatic delivery of this requested workout; preserve my explicit parameters.",excludedRequestIds:["issue-3","issue-4"]};
  if(flags.submissionRequest){
   stored.message="PACELAB SUBMIT AND PUBLISH V1\nI authorize automatic delivery of this requested workout; preserve my explicit parameters.\n"+"Please suggest a run.";
@@ -259,4 +267,39 @@ test("insight endpoints remain authenticated and never expose a generic private 
  assert.equal((await send("/api/insights/checkin",{method:"POST"})).status,401);
  assert.equal((await send("/api/insights/activity",{method:"POST"})).status,405);
  assert.equal((await send("/api/insights/anything")).status,404);
+});
+
+test("authenticated briefing detail verifies digest and restricts file paths",async t=>{
+ const f=await coachFixture(t,{insights:true});
+ const idx=await (await f.get("/api/insights")).json();
+ assert.equal(idx.archive.length,1);
+ const r=await f.get("/api/insights/briefing?path="+encodeURIComponent(idx.archive[0].path));
+ assert.equal(r.status,200);assert.equal((await r.json()).summary,"Private fixture");
+ assert.equal((await f.get("/api/insights/briefing?path=../../exports/garmin_activities.json")).status,404);
+});
+test("tampered briefing is not returned",async t=>{
+ const f=await coachFixture(t,{insights:true,badInsight:true});
+ const idx=await (await f.get("/api/insights")).json();
+ assert.equal((await f.get("/api/insights/briefing?path="+encodeURIComponent(idx.archive[0].path))).status,503);
+});
+test("check-in requires explicit scores, origin, csrf, and write flag",async t=>{
+ const f=await coachFixture(t);
+ const check=await (await f.get("/api/insights/checkin")).json();
+ const body={schemaVersion:1,date:check.date,energy:4,soreness:3,kneePain:0,mentalStress:1,notes:""};
+ assert.equal((await f.post("/api/insights/checkin",{...body,kneePain:null})).status,400);
+ assert.equal((await f.post("/api/insights/checkin",body,env)).status,403);
+ assert.equal((await f.post("/api/insights/checkin",body,on,"https://evil.example")).status,403);
+ assert.equal((await f.post("/api/insights/checkin",body,on,origin,"invalid")).status,403);
+ assert.equal(f.posts.length,0);
+ const r=await f.post("/api/insights/checkin",body);
+ assert.equal(r.status,201);const result=await r.json();assert.equal(result.recorded,false);assert.equal(result.pendingIssue,100);
+ assert.equal(f.posts.length,1);assert.equal(f.posts[0].payload.title,"[PaceLab check-in] "+check.date);
+ assert.deepEqual(JSON.parse(f.posts[0].payload.body),body);
+});
+test("existing dated check-in remains immutable",async t=>{
+ const f=await coachFixture(t,{checkinSaved:true});
+ const check=await (await f.get("/api/insights/checkin")).json();
+ const body={schemaVersion:1,date:check.date,energy:9,soreness:3,kneePain:0,mentalStress:1,notes:""};
+ const r=await f.post("/api/insights/checkin",body);
+ assert.equal(r.status,200);assert.equal((await r.json()).record.energy,4);assert.equal(f.posts.length,0);
 });

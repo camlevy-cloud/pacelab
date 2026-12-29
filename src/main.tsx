@@ -64,7 +64,7 @@ function App(){
  const showInsight=(k:InsightKind)=>{go('Coach');setCoachView('insights');setInsightKind(k)};
  const stableRef=(a:Activity)=>insights.index?.tracker.sourceSyncAtUtc===snapshot.sourceSyncAtUtc?insights.index.refs.find(r=>r.dashboardActivityId===a.id):undefined;
  const openActivityInsight=(id:string)=>{const a=insights.index?.tracker.sourceSyncAtUtc===snapshot.sourceSyncAtUtc?activities.find(x=>stableRef(x)?.activityId===id):undefined;if(a){go('Training');open({type:'activity',item:a})}else{showInsight('activity')}};
- const openLatest=()=>{const r=insights.index?.refs[0];if(r)openActivityInsight(r.activityId);else showInsight('activity')};
+ const openLatest=()=>{const r=insights.index?.refs[0];if(r&&insights.index?.tracker.sourceSyncAtUtc===snapshot.sourceSyncAtUtc){openActivityInsight(r.activityId)}else if(activities[0]){go('Training');open({type:'activity',item:activities[0]})}else showInsight('activity')};
  const kindFor=(a:Activity)=>stableRef(a)?.kind??'unknown';
  const additions=insights.index?.additions??[];
  const requestURL=()=>{const params=new URLSearchParams({template:'pacelab-request.yml',title:'[PaceLab] Workout request',date:date||today});return 'https://github.com/camlevy-cloud/garmin-training-data/issues/new?'+params.toString()};
