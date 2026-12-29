@@ -1,0 +1,5 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {parsePreview,previewWidths} from '../src/workout-preview-model.ts';
+test('mixed HR and pace with mixed units uses schematic, exact targets preserved',()=>{const rows=parsePreview('Warmup | 1 mi | HR 100-200 bpm\nInterval | 800 m | Pace 6:20-6:40 /mi\nRecovery | 2 min | HR 130-145 bpm')!;assert.equal(rows.length,3);assert.equal(rows[0].selfPaced,true);assert.equal(rows[1].target,'Pace 6:20-6:40 /mi');assert.equal(previewWidths(rows).mode,'Schematic')});
+test('proportional distance and time, malformed text fails to exact text fallback',()=>{assert.equal(previewWidths(parsePreview('Easy | 1 mi | HR 130-145 bpm\nInterval | 800 m | Pace 6:20-6:40 /mi')!).mode,'Distance');assert.equal(previewWidths(parsePreview('Easy | 5 min | HR 130-145 bpm')!).mode,'Duration');for(const value of ['unknown','Easy | 30 mi | HR 130-145 bpm','Easy | 1 mi | HR 130-200 bpm','Tempo | 1 mi | Pace 7:00-6:00 /mi'])assert.equal(parsePreview(value),null)});

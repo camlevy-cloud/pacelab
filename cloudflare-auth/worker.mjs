@@ -334,6 +334,77 @@ async function coachRoute(req,env,session,url){
  return coachJSON({issue:row.issue,commentId:posted.id,decision:input.decision,recorded:false},201);
 }
 
+
+const activityID=/^[1-9]\d{0,19}$/;
+const briefingPath=/^briefings\/(daily|weekly)\/(\d{4}-\d{2}-\d{2})(?:--\d{8}T\d{6}Z)?\.json$/;
+const insightPath=/^activity-insights\/([1-9]\d{0,19})\/v\d{4}\.json$/;
+const safeBriefRow=r=>plain(r)&&["daily","weekly"].includes(r.kind)&&dateOK(r.date)&&SHA.test(r.digest||"")&&r.executionAuthority==="none"&&briefingPath.test(r.path||"")&&r.path.startsWith("briefings/"+r.kind+"/"+r.date);
+const safeActivityRow=r=>plain(r)&&activityID.test(r.activityId||"")&&dateOK(r.activityDate)&&SHA.test(r.digest||"")&&r.executionAuthority==="none"&&insightPath.test(r.path||"")&&r.path.startsWith("activity-insights/"+r.activityId+"/");
+async function insightRecord(token,row,activity=false){
+ check(activity?safeActivityRow(row):safeBriefRow(row),"Invalid private insight reference",404);
+ const v=await record(token,"mailbox/"+row.path);
+ check(v?.executionAuthority==="none"&&await digest(v)===row.digest,"Insight integrity could not be verified",503);
+ if(activity)check(v.schemaVersion===1&&v.activityId===row.activityId&&v.activityDate===row.activityDate&&typeof v.headline==="string"&&typeof v.summary==="string"&&typeof v.recoveryImplications==="string","Invalid activity insight",503);
+ else check([1,2].includes(v.schemaVersion)&&v.kind===row.kind&&v.date===row.date&&typeof v.summary==="string","Invalid briefing",503);
+ return v;
+}
+async function optionalRead(token,path){try{return await record(token,path,true)}catch{return null}}
+const checkinKeys=["energy","soreness","kneePain","mentalStress"];
+const validCheckin=v=>plain(v)&&v.schemaVersion===1&&dateOK(v.date)&&checkinKeys.every(k=>Number.isInteger(v[k])&&v[k]>=0&&v[k]<=10);
+async function checkinState(token,day){
+ const v=await record(token,"checkins/"+day+".json",true);
+ if(v!==null){check(validCheckin(v)&&v.date===day,"Existing check-in requires manual review",503);return {record:v,pendingIssue:null};}
+ const title="[PaceLab check-in] "+day;
+ // Bounded owner issue scan: do not submit a duplicate if the queue cannot be checked.
+ for(let page=1;page<=20;page++){
+   const rows=await ghCoach(token,"/issues?state=all&sort=created&direction=desc&per_page=100&page="+page);
+   check(Array.isArray(rows),"Check-in queue unavailable",503);
+   const existing=rows.find(i=>i.title===title&&i.user?.id===OWNER_ID&&!i.pull_request);
+   if(existing)return {record:null,pendingIssue:existing.number};
+   if(rows.length<100)return {record:null,pendingIssue:null};
+ }
+ throw new CoachError(503,"Check-in history exceeds safe scan limit.");
+}
+async function insightsRoute(req,env,session,url){
+ const token=session.token,path=url.pathname;
+ if(path==="/api/insights/checkin"){
+   const day=eastern();
+   if(req.method==="GET")return coachJSON({...await checkinState(token,day),date:day,csrf:session.csrf,writesEnabled:enabled(env)});
+   check(req.method==="POST"&&enabled(env),"Check-in writes unavailable",403);
+   const v=await bodyJSON(req,session);
+   check(Object.keys(v).sort().join(",")==="date,energy,kneePain,mentalStress,notes,schemaVersion,soreness"&&validCheckin(v)&&v.date===day&&typeof v.notes==="string"&&v.notes.length<=1000,"Enter all four scores for today.",400);
+   const existing=await checkinState(token,day);
+   if(existing.record||existing.pendingIssue)return coachJSON({...existing,date:day,recorded:!!existing.record},200);
+   const title="[PaceLab check-in] "+day,body=JSON.stringify(v);
+   const issue=await ghCoach(token,"/issues",{method:"POST",body:{title,body}});
+   check(issue.user?.id===OWNER_ID&&issue.title===title&&issue.body===body&&Number.isSafeInteger(issue.number),"Check-in outcome needs manual verification",503);
+   return coachJSON({record:null,pendingIssue:issue.number,date:day,recorded:false},201);
+ }
+ check(req.method==="GET","Not found",404);
+ if(path==="/api/insights/briefing"){
+   const idx=await record(token,"mailbox/briefing-index.json");
+   const requested=url.searchParams.get("path")||"",row=idx?.archive?.find(r=>safeBriefRow(r)&&r.path===requested);
+   return coachJSON(await insightRecord(token,row));
+ }
+ if(path==="/api/insights/activity"){
+   const idx=await record(token,"mailbox/ai-refresh-index.json");
+   const id=url.searchParams.get("id")||"",version=url.searchParams.get("version");
+   check(activityID.test(id),"Invalid activity",400);
+   const row=idx?.activityArchive?.find(r=>safeActivityRow(r)&&r.activityId===id&&(!version||String(r.version)===version));
+   return coachJSON(await insightRecord(token,row,true));
+ }
+ if(path==="/api/insights"){
+   const [briefs,tracker,ctx]=await Promise.all([optionalRead(token,"mailbox/briefing-index.json"),optionalRead(token,"mailbox/ai-refresh-index.json"),optionalRead(token,"coaching-context/latest.json")]);
+   const archive=briefs?.executionAuthority==="none"&&Array.isArray(briefs.archive)?briefs.archive.filter(safeBriefRow).slice(0,300):[];
+   const activities=tracker?.executionAuthority==="none"&&Array.isArray(tracker.activityArchive)?tracker.activityArchive.filter(safeActivityRow).slice(0,500):[];
+   const refs=tracker?.executionAuthority==="none"&&Array.isArray(tracker.activityRefs)?tracker.activityRefs.filter(r=>activityID.test(r.activityId||"")&&dateOK(r.activityDate)&&["running","hockey","other"].includes(r.sport)&&(r.dashboardActivityId===null||/^\d{4}-\d{2}-\d{2}-[1-9]\d*$/.test(r.dashboardActivityId||""))).slice(0,1000):[];
+   const load=ctx?.trainingLoad;
+   const daily=Array.isArray(load?.daily)?load.daily.slice(-56).filter(r=>dateOK(r.date)).map(r=>({date:r.date,knownLoad:Number.isFinite(r.knownLoad)?r.knownLoad:null,missingActivities:Number.isInteger(r.missingActivities)?r.missingActivities:null,knownCtlProxy:Number.isFinite(r.knownCtlProxy)?r.knownCtlProxy:null,knownAtlProxy:Number.isFinite(r.knownAtlProxy)?r.knownAtlProxy:null})):[];
+   return coachJSON({archive,activities,refs,tracker:{available:!!tracker,sourceSyncAtUtc:tracker?.sourceSyncAtUtc??null,asOf:tracker?.asOf??null,pending:Array.isArray(tracker?.activityPending)?tracker.activityPending.length:null,briefingsAvailable:!!briefs},load:{sourceSyncAtUtc:ctx?.sourceSyncAtUtc??null,coverageComplete:load?.coverageComplete===true,daily}});
+ }
+ throw new CoachError(404,"Not found");
+}
+
 function configured(env) {
   return typeof env.GITHUB_CLIENT_ID==="string"&&env.GITHUB_CLIENT_ID.length>10&&typeof env.GITHUB_CLIENT_SECRET==="string"&&env.GITHUB_CLIENT_SECRET.length>20&&typeof env.SESSION_SECRET==="string";
 }
@@ -341,9 +412,9 @@ export default {
   async fetch(req,env) {
     const url=new URL(req.url);
     if(url.origin!==ORIGIN)return response("Not found",404);
-    if(req.method!=="GET"&&!(req.method==="POST"&&["/auth/logout","/api/coach/request","/api/coach/decision","/api/coach/diagnostic/create","/api/coach/diagnostic/decision"].includes(url.pathname)))return response("Method not allowed",405);
+    if(req.method!=="GET"&&!(req.method==="POST"&&["/auth/logout","/api/coach/request","/api/coach/decision","/api/coach/diagnostic/create","/api/coach/diagnostic/decision","/api/insights/checkin"].includes(url.pathname)))return response("Method not allowed",405);
     if(req.method==="GET"&&url.pathname!=="/"&&Object.hasOwn(ASSETS,url.pathname))return asset(url.pathname);
-    if(!["/","/account","/api/dashboard","/api/coach","/api/coach/review","/api/coach/request","/api/coach/decision","/api/coach/diagnostic","/api/coach/diagnostic/create","/api/coach/diagnostic/decision","/auth/start","/auth/callback","/auth/logout"].includes(url.pathname))return response("Not found",404);
+    if(!["/","/account","/api/dashboard","/api/coach","/api/coach/review","/api/coach/request","/api/coach/decision","/api/coach/diagnostic","/api/coach/diagnostic/create","/api/coach/diagnostic/decision","/auth/start","/auth/callback","/auth/logout","/api/insights","/api/insights/briefing","/api/insights/activity","/api/insights/checkin"].includes(url.pathname))return response("Not found",404);
     try {
       if(!configured(env))return page("Setup incomplete","<p>Check the three configured Worker bindings.</p>",503);
       await key(env);
@@ -385,6 +456,7 @@ export default {
       const result=await verify(session.token);
       if(url.pathname==="/api/dashboard")return await dashboard(session.token);
       if(url.pathname.startsWith("/api/coach"))return await coachRoute(req,env,session,url);
+      if(url.pathname.startsWith("/api/insights"))return await insightsRoute(req,env,session,url);
       if(url.pathname==="/"&&Object.hasOwn(ASSETS,"/"))return asset("/");
       return page("Connected", "<p>Signed in as <strong>"+escape(result.login)+"</strong></p><p>✓ Authenticated GitHub owner<br>✓ Private training repository accessible<br>✓ Coaching mailbox readable</p><p>Requests in private index: "+result.count+"</p><p><a href=\"/\">Open dashboard</a></p><form method=\"post\" action=\"/auth/logout\"><input type=\"hidden\" name=\"csrf\" value=\""+escape(session.csrf)+"\"><button type=\"submit\">Sign out</button></form>");
     } catch (e) {

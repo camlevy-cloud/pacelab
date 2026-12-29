@@ -253,3 +253,10 @@ test("submitted review needs no decision and exposes delivery state",async t=>{
  assert.equal(d.submissionAuthorized,true);assert.equal(d.row.state,"submission_ready");assert.equal(d.receipt.status,"intervals_verified");
  assert.equal((await f.post("/api/coach/decision",f.approval)).status,409);assert.equal(f.posts.length,0);
 });
+
+test("insight endpoints remain authenticated and never expose a generic private proxy",async()=>{
+ for(const path of ["/api/insights","/api/insights/briefing?path=../../exports/garmin_activities.json","/api/insights/activity?id=123","/api/insights/checkin"])assert.equal((await send(path)).status,401);
+ assert.equal((await send("/api/insights/checkin",{method:"POST"})).status,401);
+ assert.equal((await send("/api/insights/activity",{method:"POST"})).status,405);
+ assert.equal((await send("/api/insights/anything")).status,404);
+});
