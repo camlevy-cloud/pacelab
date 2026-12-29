@@ -281,8 +281,19 @@ async function coachRoute(req,env,session,url){
   if(duplicate)return coachJSON({issue:duplicate.number,duplicate:true},200);
   if(input.autoDelivery){
    check(issues.length<100,"Cannot establish uniqueness from recent requests. Submit review-only or inspect the private mailbox.");
-   const conflicts=issues.filter(i=>Number.isSafeInteger(i.number)&&issueOwner(i,i.number)&&i.state==="open"&&fields(i.body)["Target date"]===input.date&&optIn(normalized(fields(i.body)))).map(i=>({id:"issue-"+i.number,issue:i.number}));
-   if(conflicts.length)return coachJSON({error:"An open automatic addition request already exists for this date. This is a request conflict, not proof of a scheduled workout.",code:"automatic_addition_conflict",conflicts},409);
+   const candidates=issues.filter(i=>Number.isSafeInteger(i.number)&&issueOwner(i,i.number)&&i.state==="open"&&fields(i.body)["Target date"]===input.date&&optIn(normalized(fields(i.body))));
+   const rows=await listIndex(token),conflicts=[];
+   for(const i of candidates){
+    const id="issue-"+i.number,row=rows.find(r=>r.requestId===id);
+    // A verified final advisory without a proposal or decision cannot ever authorize delivery.
+    // Keep missing, unverified, active, approved and historical records conservative.
+    if(row?.state==="responded"&&!EXCLUDED.has(id)){
+     const prior=await loadReview(token,id);
+     if(prior.row.state==="responded"&&prior.issue.body===i.body&&prior.req.targetDate===input.date&&prior.review?.proposal===null&&!prior.decision)continue;
+    }
+    conflicts.push({id,issue:i.number});
+   }
+   if(conflicts.length)return coachJSON({error:"An active or unresolved automatic addition request already exists for this date. This is a request conflict, not proof of a scheduled workout.",code:"automatic_addition_conflict",conflicts},409);
   }
   const body=marker+(parent?"\n<!-- pacelab-followup:"+parent+" -->":"")+"\n\n### Request type\n\nworkout_request\n\n### Target date\n\n"+input.date+"\n\n### Message\n\n"+message+"\n\n### Workout delivery\n\n- ["+(input.autoDelivery?"x":" ")+"] "+FORM_CONSENT;
   const created=await ghCoach(token,"/issues",{method:"POST",body:{title:"[PaceLab] Workout request — "+input.date,body}});

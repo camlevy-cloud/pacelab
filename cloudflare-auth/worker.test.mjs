@@ -98,6 +98,7 @@ async function coachFixture(t,flags={}){
  const issue={number:99,user:{id:372983936},title:"[PaceLab] Fixture",state:"open",created_at:stamp,body:"### Request type\n\nworkout_request\n\n### Target date\n\n"+day+"\n\n### Message\n\nPlease suggest a run.\n\n### Workout delivery\n\n- [x] "+consent};
  const cal={schemaVersion:1,source:"garmin-ics",fetchedAtUtc:stamp,events:[{date:today},{date:offset(5)},...(flags.conflict?[{date:day}]:[])]};
  const files={"mailbox/index.json":{schemaVersion:1,executionAuthority:"none",requests:[row]},"mailbox/requests/issue-99.json":stored,"mailbox/reviews/issue-99/v0001.json":review,"mailbox/general-coaching.json":{schemaVersion:1,enabled:true,mode:"approved_additions_only",approvalRequired:true,excludedRequestIds:["issue-3","issue-4"],requestCreatedAfterUtc:"2026-01-01T00:00:00Z"},"calendar/latest.json":cal,"coaching-context/latest.json":{sourceSyncAtUtc:stamp,calendar:cal}};
+ if(flags.advisory){review.proposal=null;row.state="responded";row.latestDigest=await hash(review);}
  if(flags.tampered)review.response="Changed";
  if(flags.receipt)files["mailbox/delivery/issue-99.json"]={schemaVersion:1,requestId:"issue-99",version:flags.receipt==="wrong"?2:1,reviewDigest:row.latestDigest,status:"intervals_verified",executionAuthority:"none",source:"approved_publisher_workflow",pointerCommit:"a".repeat(40),runId:123,runAttempt:1,runUrl:"https://github.com/camlevy-cloud/garmin-training-sync/actions/runs/123",observedAtUtc:stamp,conclusion:"success",gate:"success",readback:flags.receipt==="bad"?"failure":"success"};
  const diagTitle="[PaceLab diagnostic] Authentication test v1",diagBody="PaceLab diagnostic v1\n\nThis is a technical identity and event test. No coaching request, target date, workout or delivery authorization exists.";
@@ -210,4 +211,22 @@ test("linked follow-up is review-only and preserves original date",async t=>{
 });
 test("pending proposal must use its existing revision control",async t=>{
  const f=await coachFixture(t);assert.equal((await f.post("/api/coach/request",{...f.request,autoDelivery:false,followupOf:"issue-99"})).status,409);assert.equal(f.posts.length,0);
+});
+
+test("verified terminal advisory does not reserve an automatic addition date",async t=>{
+ const f=await coachFixture(t,{duplicate:true,advisory:true});
+ const response=await f.post("/api/coach/request",f.request);
+ assert.equal(response.status,201);
+ assert.equal(f.posts.length,1);
+ assert.match(f.posts[0].payload.body,/- \[x\] There is no Runna run/);
+});
+test("tampered terminal advisory cannot release a date",async t=>{
+ const f=await coachFixture(t,{duplicate:true,advisory:true,tampered:true});
+ assert.equal((await f.post("/api/coach/request",f.request)).status,409);
+ assert.equal(f.posts.length,0);
+});
+test("approved automatic addition still blocks same-date submission",async t=>{
+ const f=await coachFixture(t,{duplicate:true});f.row.state="approved_manual";
+ assert.equal((await f.post("/api/coach/request",f.request)).status,409);
+ assert.equal(f.posts.length,0);
 });
