@@ -98,6 +98,13 @@ async function coachFixture(t,flags={}){
  const issue={number:99,user:{id:372983936},title:"[PaceLab] Fixture",state:"open",created_at:stamp,body:"### Request type\n\nworkout_request\n\n### Target date\n\n"+day+"\n\n### Message\n\nPlease suggest a run.\n\n### Workout delivery\n\n- [x] "+consent};
  const cal={schemaVersion:1,source:"garmin-ics",fetchedAtUtc:stamp,events:[{date:today},{date:offset(5)},...(flags.conflict?[{date:day}]:[])]};
  const files={"mailbox/index.json":{schemaVersion:1,executionAuthority:"none",requests:[row]},"mailbox/requests/issue-99.json":stored,"mailbox/reviews/issue-99/v0001.json":review,"mailbox/general-coaching.json":{schemaVersion:1,enabled:true,mode:"approved_additions_only",approvalRequired:true,excludedRequestIds:["issue-3","issue-4"],requestCreatedAfterUtc:"2026-01-01T00:00:00Z"},"calendar/latest.json":cal,"coaching-context/latest.json":{sourceSyncAtUtc:stamp,calendar:cal}};
+ if(flags.submissionConfig||flags.submissionRequest)files["mailbox/submission-publishing.json"]={schemaVersion:1,enabled:true,mode:"submission_authorized_additions",requestCreatedAfterUtc:"2026-01-01T00:00:00Z",authorization:"I authorize automatic delivery of this requested workout; preserve my explicit parameters.",excludedRequestIds:["issue-3","issue-4"]};
+ if(flags.submissionRequest){
+  stored.message="PACELAB SUBMIT AND PUBLISH V1\nI authorize automatic delivery of this requested workout; preserve my explicit parameters.\n"+"Please suggest a run.";
+  stored.digest=await hash(Object.fromEntries(Object.entries(stored).filter(([k])=>k!=="digest")));
+  review.requestDigest=stored.digest;review.proposal.original="Athlete-authorized addition; existing workouts remain unchanged.";row.state="submission_ready";row.latestDigest=await hash(review);
+  issue.body=issue.body.replace("### Workout delivery\n\n- [x] "+consent,"### Publish authorization\n\n"+"I authorize automatic delivery of this requested workout; preserve my explicit parameters.");
+ }
  if(flags.advisory){review.proposal=null;row.state="responded";row.latestDigest=await hash(review);}
  if(flags.tampered)review.response="Changed";
  if(flags.receipt)files["mailbox/delivery/issue-99.json"]={schemaVersion:1,requestId:"issue-99",version:flags.receipt==="wrong"?2:1,reviewDigest:row.latestDigest,status:"intervals_verified",executionAuthority:"none",source:"approved_publisher_workflow",pointerCommit:"a".repeat(40),runId:123,runAttempt:1,runUrl:"https://github.com/camlevy-cloud/garmin-training-sync/actions/runs/123",observedAtUtc:stamp,conclusion:"success",gate:"success",readback:flags.receipt==="bad"?"failure":"success"};
@@ -227,4 +234,22 @@ test("same nonce returns existing request and cannot write different content",as
  assert.equal(r.status,200);assert.equal((await r.json()).issue,99);
  assert.equal((await f.post("/api/coach/request",{...f.request,message:"Different workout"})).status,409);
  assert.equal(f.posts.length,0);
+});
+
+test("new submission authorization allows far dates and requires no Runna checkbox",async t=>{
+ const f=await coachFixture(t,{submissionConfig:true,conflict:true});
+ const date=new Date(Date.parse(f.request.date)+90*86400000).toISOString().slice(0,10);
+ const r=await f.post("/api/coach/request",{...f.request,date,autoDelivery:false,submissionAuthorized:true});
+ assert.equal(r.status,201);assert.equal(f.posts.length,1);
+ assert.match(f.posts[0].payload.body,/### Publish authorization\n\nI authorize automatic delivery/);
+ assert.doesNotMatch(f.posts[0].payload.body,/### Workout delivery/);
+});
+test("submission is blocked without enabled release config",async t=>{
+ const f=await coachFixture(t);assert.equal((await f.post("/api/coach/request",{...f.request,autoDelivery:false,submissionAuthorized:true})).status,503);assert.equal(f.posts.length,0);
+});
+test("submitted review needs no decision and exposes delivery state",async t=>{
+ const f=await coachFixture(t,{submissionRequest:true,receipt:"valid"});
+ const d=await (await f.get("/api/coach/review?id=issue-99")).json();
+ assert.equal(d.submissionAuthorized,true);assert.equal(d.row.state,"submission_ready");assert.equal(d.receipt.status,"intervals_verified");
+ assert.equal((await f.post("/api/coach/decision",f.approval)).status,409);assert.equal(f.posts.length,0);
 });

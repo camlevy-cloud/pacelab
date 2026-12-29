@@ -149,9 +149,14 @@ function fields(body){
  }
  return out;
 }
-const normalized=f=>f["Request type"]==="workout_request"&&f["Workout delivery"]==="- [x] "+FORM_CONSENT?MARKER+"\n"+CONSENT+"\n"+(f.Message||""):f.Message||"";
+const SUBMISSION_CONSENT="I authorize automatic delivery of this requested workout; preserve my explicit parameters.";
+const SUBMISSION_PREFIX="PACELAB SUBMIT AND PUBLISH V1\nI authorize automatic delivery of this requested workout; preserve my explicit parameters.\n";
+const SUBMISSION_ORIGINAL="Athlete-authorized addition; existing workouts remain unchanged.";
+const submitted=m=>typeof m==="string"&&m.startsWith(SUBMISSION_PREFIX);
+const submissionConfig=c=>c?.schemaVersion===1&&c.enabled===true&&c.mode==="submission_authorized_additions"&&c.authorization===SUBMISSION_CONSENT&&Array.isArray(c.excludedRequestIds)&&c.excludedRequestIds.join(",")==="issue-3,issue-4"&&Number.isFinite(Date.parse(c.requestCreatedAfterUtc));
+const normalized=f=>f["Request type"]==="workout_request"&&f["Publish authorization"]===SUBMISSION_CONSENT&&!Object.hasOwn(f,"Workout delivery")?SUBMISSION_PREFIX+(f.Message||""):f["Request type"]==="workout_request"&&f["Workout delivery"]==="- [x] "+FORM_CONSENT?MARKER+"\n"+CONSENT+"\n"+(f.Message||""):f.Message||"";
 const optIn=m=>typeof m==="string"&&m.startsWith(MARKER+"\n"+CONSENT+"\n");
-const cleanMessage=m=>optIn(m)?m.split("\n").slice(2).join("\n"):m;
+const cleanMessage=m=>optIn(m)||submitted(m)?m.split("\n").slice(2).join("\n"):m;
 const synthetic=x=>/\b(synthetic|fictional|imaginary|dry.run|test only)\b/i.test(x||"");
 function issueOwner(issue,n){return issue.number===n&&issue.user?.id===OWNER_ID&&!issue.pull_request&&issue.title?.startsWith("[PaceLab]");}
 function autoEligible(req,review,cfg){return req.kind==="workout_request"&&optIn(req.message)&&!synthetic(req.message)&&!synthetic(review.response)&&!EXCLUDED.has(req.requestId)&&cfg?.schemaVersion===1&&cfg.enabled===true&&cfg.mode==="approved_additions_only"&&cfg.approvalRequired===true&&Array.isArray(cfg.excludedRequestIds)&&cfg.excludedRequestIds.join(",")==="issue-3,issue-4"&&Date.parse(req.createdAtUtc)>=Date.parse(cfg.requestCreatedAfterUtc)&&review.proposal?.original===ORIGINAL;}
@@ -245,19 +250,21 @@ async function coachRoute(req,env,session,url){
  const token=session.token,path=url.pathname;
  if(req.method==="GET"&&path==="/api/coach"){
   const rows=await listIndex(token);
-  return coachJSON({writesEnabled:enabled(env),csrf:session.csrf,requests:rows.slice().sort((a,b)=>b.issue-a.issue).slice(0,50)});
+  const sc=await record(token,"mailbox/submission-publishing.json",true);
+  return coachJSON({writesEnabled:enabled(env),submissionEnabled:enabled(env)&&submissionConfig(sc)&&Date.now()>=Date.parse(sc.requestCreatedAfterUtc),csrf:session.csrf,requests:rows.slice().sort((a,b)=>b.issue-a.issue).slice(0,50)});
  }
  if(req.method==="GET"&&path==="/api/coach/review"){
   const {row,req:stored,issue,review,decision,cfg}=await loadReview(token,url.searchParams.get("id")||"");
   const auto=!!review&&autoEligible(stored,review,cfg);
+  const submission=submitted(stored.message);
   // Status evidence is never inferred from approved_manual, calendar or issue title.
   let receipt=null;
-  if(row.state==="approved_manual"&&auto){
+  if((row.state==="approved_manual"&&auto)||(row.state==="submission_ready"&&submission&&review?.proposal?.original===SUBMISSION_ORIGINAL)){
    const observed=await record(token,"mailbox/delivery/"+row.requestId+".json",true);
    if(observed&&observed.schemaVersion===1&&observed.requestId===row.requestId&&observed.version===row.latestVersion&&observed.reviewDigest===row.latestDigest&&["failed","intervals_verified"].includes(observed.status)&&observed.executionAuthority==="none"&&observed.source==="approved_publisher_workflow"&&/^[a-f0-9]{40}$/.test(observed.pointerCommit||"")&&Number.isSafeInteger(observed.runId)&&observed.runId>0&&observed.runAttempt===1&&observed.runUrl==="https://github.com/camlevy-cloud/garmin-training-sync/actions/runs/"+observed.runId&&typeof observed.observedAtUtc==="string"&&Number.isFinite(Date.parse(observed.observedAtUtc))&&Date.parse(observed.observedAtUtc)<=Date.now()&&(observed.status==="intervals_verified"?observed.conclusion==="success"&&observed.gate==="success"&&observed.readback==="success":["failure","cancelled","timed_out"].includes(observed.conclusion)))receipt=observed;
   }
   const followupMatch=/^<!-- pacelab-followup:(issue-[1-9]\d{0,11}) -->$/m.exec(String(issue.body||"").split(/^### /m)[0]);
-  return coachJSON({row,message:cleanMessage(stored.message),followupOf:followupMatch?.[1]??null,issueOpen:issue.state==="open",review,decision:decision?{decision:decision.decision,createdAtUtc:decision.createdAtUtc}:null,autoDelivery:auto,receipt,writesEnabled:enabled(env)&&!EXCLUDED.has(row.requestId)});
+  return coachJSON({row,message:cleanMessage(stored.message),followupOf:followupMatch?.[1]??null,issueOpen:issue.state==="open",review,decision:decision?{decision:decision.decision,createdAtUtc:decision.createdAtUtc}:null,autoDelivery:auto,submissionAuthorized:submission,receipt,writesEnabled:enabled(env)&&!EXCLUDED.has(row.requestId)});
  }
  check(req.method==="POST"&&["/api/coach/request","/api/coach/decision"].includes(path),"Not found",404);
  check(enabled(env),"In-app writes are disabled until live validation is complete.",403);
@@ -265,6 +272,13 @@ async function coachRoute(req,env,session,url){
  if(path==="/api/coach/request"){
   check(dateOK(input.date)&&input.date>=eastern()&&textInput(input.message,1800)&&typeof input.autoDelivery==="boolean"&&/^[a-f0-9-]{36}$/.test(input.nonce||""),"Invalid date or request text.",400);
   const message=input.message.trim();check(!optIn(message)&&!/^PACELAB /m.test(message),"Use ordinary request text and the delivery checkbox.",400);
+  const direct=input.submissionAuthorized===true;
+  if(Object.hasOwn(input,"submissionAuthorized"))check(typeof input.submissionAuthorized==="boolean","Invalid submission authorization.",400);
+  if(direct){
+   check(input.autoDelivery===false&&!input.followupOf&&!synthetic(message),"Invalid direct publishing request.",400);
+   const sc=await record(token,"mailbox/submission-publishing.json",true);
+   check(submissionConfig(sc)&&Date.now()>=Date.parse(sc.requestCreatedAfterUtc),"Automatic submission publishing is not yet enabled.",503);
+  }
   const parent=input.followupOf??null;
   if(parent!==null){
    check(typeof parent==="string"&&ID.test(parent)&&!EXCLUDED.has(parent)&&input.autoDelivery===false,"Follow-ups are review-only and must refer to a nonhistorical request.",400);
@@ -276,7 +290,7 @@ async function coachRoute(req,env,session,url){
   // Distinct authenticated submissions may share a date. Deduplicate only the same client nonce.
   // Search the full bounded history; never turn an ambiguous write into a new request.
   const marker="<!-- pacelab-client:"+input.nonce+" -->";
-  const body=marker+(parent?"\n<!-- pacelab-followup:"+parent+" -->":"")+"\n\n### Request type\n\nworkout_request\n\n### Target date\n\n"+input.date+"\n\n### Message\n\n"+message+"\n\n### Workout delivery\n\n- ["+(input.autoDelivery?"x":" ")+"] "+FORM_CONSENT;
+  const body=marker+(parent?"\n<!-- pacelab-followup:"+parent+" -->":"")+"\n\n### Request type\n\nworkout_request\n\n### Target date\n\n"+input.date+"\n\n### Message\n\n"+message+(direct?"\n\n### Publish authorization\n\n"+SUBMISSION_CONSENT:"\n\n### Workout delivery\n\n- ["+(input.autoDelivery?"x":" ")+"] "+FORM_CONSENT);
   let complete=false;
   for(let page=1;page<=20;page++){
    const issues=await ghCoach(token,"/issues?state=all&sort=created&direction=desc&per_page=100&page="+page);
@@ -297,6 +311,7 @@ async function coachRoute(req,env,session,url){
  check(ID.test(input.id||"")&&Number.isInteger(input.version)&&SHA.test(input.digest||"")&&["approve","revise","reject"].includes(input.decision),"Invalid decision.",400);
  check(!EXCLUDED.has(input.id),"Historical test requests cannot be changed.");
  const {row,req:stored,issue,review,decision,cfg}=await loadReview(token,input.id);
+ check(!submitted(stored.message),"This request was authorized at submission; no separate approval is needed.");
  check(issue.state==="open"&&row.state==="proposal_pending"&&!decision&&review?.proposal&&row.latestVersion===input.version&&row.latestDigest===input.digest,"Proposal changed or has already been decided. Refresh first.");
  const auto=autoEligible(stored,review,cfg);
  // A legacy auto-opt-in without verified eligible proposal must never be approved here.
