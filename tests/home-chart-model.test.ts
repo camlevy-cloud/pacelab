@@ -1,0 +1,6 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {alignedBaseline,recordedPaceBars,paceLabel,currentBriefReady,briefExcerpt} from '../src/home-chart-model.ts';
+test('HRV baseline is date matched, never forward filled',()=>{assert.deepEqual(alignedBaseline(['2026-12-28','2026-12-29'],[{date:'2026-12-28',low:63,high:78}]),[{date:'2026-12-28',low:63,high:78},null])});
+test('pace chart uses actual distance and time, partial mile scales width',()=>{const v=recordedPaceBars([{meters:1609.344,seconds:450},{meters:804.672,seconds:240,partial:true}]);assert.equal(v[0].pace,450);assert.equal(v[1].pace,480);assert.equal(v[1].end,1.5);assert.equal(paceLabel(480),'8:00');assert.deepEqual(recordedPaceBars(null),[])});
+test('unverified or old brief does not become today’s recommendation',()=>{assert.equal(currentBriefReady({date:'2026-12-29',dataQuality:'limited',context:{asOf:'2026-12-29'}},'2026-12-29'),false);assert.equal(currentBriefReady({date:'2026-12-29',dataQuality:'verified',context:{asOf:'2026-12-28'}},'2026-12-29'),false);assert.equal(currentBriefReady({date:'2026-12-29',dataQuality:'verified',context:{asOf:'2026-12-29'}},'2026-12-29'),true);assert.equal(briefExcerpt('Keep the run easy.\n\nSource details.'),'Keep the run easy.')});
