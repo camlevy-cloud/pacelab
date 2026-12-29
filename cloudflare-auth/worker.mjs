@@ -256,7 +256,8 @@ async function coachRoute(req,env,session,url){
    const observed=await record(token,"mailbox/delivery/"+row.requestId+".json",true);
    if(observed&&observed.schemaVersion===1&&observed.requestId===row.requestId&&observed.version===row.latestVersion&&observed.reviewDigest===row.latestDigest&&["failed","intervals_verified"].includes(observed.status)&&observed.executionAuthority==="none"&&observed.source==="approved_publisher_workflow"&&/^[a-f0-9]{40}$/.test(observed.pointerCommit||"")&&Number.isSafeInteger(observed.runId)&&observed.runId>0&&observed.runAttempt===1&&observed.runUrl==="https://github.com/camlevy-cloud/garmin-training-sync/actions/runs/"+observed.runId&&typeof observed.observedAtUtc==="string"&&Number.isFinite(Date.parse(observed.observedAtUtc))&&Date.parse(observed.observedAtUtc)<=Date.now()&&(observed.status==="intervals_verified"?observed.conclusion==="success"&&observed.gate==="success"&&observed.readback==="success":["failure","cancelled","timed_out"].includes(observed.conclusion)))receipt=observed;
   }
-  return coachJSON({row,message:cleanMessage(stored.message),issueOpen:issue.state==="open",review,decision:decision?{decision:decision.decision,createdAtUtc:decision.createdAtUtc}:null,autoDelivery:auto,receipt,writesEnabled:enabled(env)&&!EXCLUDED.has(row.requestId)});
+  const followupMatch=/^<!-- pacelab-followup:(issue-[1-9]\d{0,11}) -->$/m.exec(String(issue.body||"").split(/^### /m)[0]);
+  return coachJSON({row,message:cleanMessage(stored.message),followupOf:followupMatch?.[1]??null,issueOpen:issue.state==="open",review,decision:decision?{decision:decision.decision,createdAtUtc:decision.createdAtUtc}:null,autoDelivery:auto,receipt,writesEnabled:enabled(env)&&!EXCLUDED.has(row.requestId)});
  }
  check(req.method==="POST"&&["/api/coach/request","/api/coach/decision"].includes(path),"Not found",404);
  check(enabled(env),"In-app writes are disabled until live validation is complete.",403);
@@ -264,6 +265,13 @@ async function coachRoute(req,env,session,url){
  if(path==="/api/coach/request"){
   check(dateOK(input.date)&&input.date>=eastern()&&textInput(input.message,1800)&&typeof input.autoDelivery==="boolean"&&/^[a-f0-9-]{36}$/.test(input.nonce||""),"Invalid date or request text.",400);
   const message=input.message.trim();check(!optIn(message)&&!/^PACELAB /m.test(message),"Use ordinary request text and the delivery checkbox.",400);
+  const parent=input.followupOf??null;
+  if(parent!==null){
+   check(typeof parent==="string"&&ID.test(parent)&&!EXCLUDED.has(parent)&&input.autoDelivery===false,"Follow-ups are review-only and must refer to a nonhistorical request.",400);
+   const prior=await loadReview(token,parent);
+   check(prior.row.state==="responded"||prior.row.state==="rejected","Original request changed; open it and use its available decision controls.");
+   check(prior.req.kind==="workout_request"&&prior.req.targetDate===input.date&&prior.review,"Follow-up date must match the reviewed request.");
+  }
   if(input.autoDelivery){check(!synthetic(message),"Test requests cannot opt into Garmin delivery.",400);await eligibleDate(token,input.date);}
   // Check recent issues before writing. No retries after an ambiguous POST.
   const issues=await ghCoach(token,"/issues?state=all&sort=created&direction=desc&per_page=100");
@@ -271,8 +279,12 @@ async function coachRoute(req,env,session,url){
   const marker="<!-- pacelab-client:"+input.nonce+" -->";
   const duplicate=issues.find(i=>issueOwner(i,i.number)&&String(i.body||"").startsWith(marker+"\n"));
   if(duplicate)return coachJSON({issue:duplicate.number,duplicate:true},200);
-  if(input.autoDelivery)check(!issues.some(i=>issueOwner(i,i.number)&&i.state==="open"&&fields(i.body)["Target date"]===input.date&&optIn(normalized(fields(i.body)))),"An open automatic addition already exists for this date.");
-  const body=marker+"\n\n### Request type\n\nworkout_request\n\n### Target date\n\n"+input.date+"\n\n### Message\n\n"+message+"\n\n### Workout delivery\n\n- ["+(input.autoDelivery?"x":" ")+"] "+FORM_CONSENT;
+  if(input.autoDelivery){
+   check(issues.length<100,"Cannot establish uniqueness from recent requests. Submit review-only or inspect the private mailbox.");
+   const conflicts=issues.filter(i=>Number.isSafeInteger(i.number)&&issueOwner(i,i.number)&&i.state==="open"&&fields(i.body)["Target date"]===input.date&&optIn(normalized(fields(i.body)))).map(i=>({id:"issue-"+i.number,issue:i.number}));
+   if(conflicts.length)return coachJSON({error:"An open automatic addition request already exists for this date. This is a request conflict, not proof of a scheduled workout.",code:"automatic_addition_conflict",conflicts},409);
+  }
+  const body=marker+(parent?"\n<!-- pacelab-followup:"+parent+" -->":"")+"\n\n### Request type\n\nworkout_request\n\n### Target date\n\n"+input.date+"\n\n### Message\n\n"+message+"\n\n### Workout delivery\n\n- ["+(input.autoDelivery?"x":" ")+"] "+FORM_CONSENT;
   const created=await ghCoach(token,"/issues",{method:"POST",body:{title:"[PaceLab] Workout request — "+input.date,body}});
   check(Number.isSafeInteger(created.number)&&issueOwner(created,created.number)&&created.body===body,"GitHub write outcome needs manual verification.",503);
   return coachJSON({issue:created.number,duplicate:false},201);

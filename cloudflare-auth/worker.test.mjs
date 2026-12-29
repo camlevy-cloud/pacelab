@@ -158,7 +158,8 @@ for(const flag of ["conflict","tampered","prior"])test("blocked approval: "+flag
  const f=await coachFixture(t,{[flag]:true});assert.equal((await f.post("/api/coach/decision",f.approval)).status,409);assert.equal(f.posts.length,0);
 });
 test("duplicate automatic addition blocked",async t=>{
- const f=await coachFixture(t,{duplicate:true});assert.equal((await f.post("/api/coach/request",f.request)).status,409);assert.equal(f.posts.length,0);
+ const f=await coachFixture(t,{duplicate:true});const response=await f.post("/api/coach/request",f.request);assert.equal(response.status,409);assert.deepEqual((await response.json()).conflicts,[{id:"issue-99",issue:99}]);assert.equal(f.posts.length,0);
+ assert.equal((await f.post("/api/coach/request",{...f.request,autoDelivery:false})).status,201);assert.match(f.posts[0].payload.body,/- \[ \] There is no Runna run/);
 });
 test("approval alone is not delivery evidence",async t=>{
  const f=await coachFixture(t);f.row.state="approved_manual";
@@ -194,4 +195,19 @@ for(const receipt of ["valid","wrong","bad"])test("delivery evidence: "+receipt,
  const f=await coachFixture(t,{receipt});f.row.state="approved_manual";
  const d=await (await f.get("/api/coach/review?id=issue-99")).json();
  assert.equal(d.receipt?.status??null,receipt==="valid"?"intervals_verified":null);
+});
+
+test("linked follow-up is review-only and preserves original date",async t=>{
+ const f=await coachFixture(t);f.row.state="responded";
+ const request={...f.request,autoDelivery:false,followupOf:"issue-99"};
+ assert.equal((await f.post("/api/coach/request",{...request,autoDelivery:true})).status,400);
+ assert.equal((await f.post("/api/coach/request",{...request,followupOf:"issue-4"})).status,400);
+ assert.equal((await f.post("/api/coach/request",{...request,date:new Date(Date.parse(request.date)+86400000).toISOString().slice(0,10)})).status,409);
+ assert.equal(f.posts.length,0);
+ assert.equal((await f.post("/api/coach/request",request)).status,201);
+ assert.match(f.posts[0].payload.body,/<!-- pacelab-followup:issue-99 -->/);
+ assert.match(f.posts[0].payload.body,/- \[ \] There is no Runna run/);
+});
+test("pending proposal must use its existing revision control",async t=>{
+ const f=await coachFixture(t);assert.equal((await f.post("/api/coach/request",{...f.request,autoDelivery:false,followupOf:"issue-99"})).status,409);assert.equal(f.posts.length,0);
 });
